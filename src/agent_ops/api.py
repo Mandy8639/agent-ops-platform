@@ -1,0 +1,395 @@
+"""FastAPI backend for the agent-ops platform.
+
+A JSON API over the platform agent and the fleet:
+
+- ``GET /api/health`` — liveness.
+- ``GET /api/clients`` — the three synthetic clients, with fleet rollups.
+- ``GET /api/agents`` — the agent fleet: every agent record with its
+  lifecycle stage and simulated production metrics (derived
+  deterministically from corpus facts, labelled simulated).
+- ``GET /api/agents/{agent_id}`` — one agent, with its exceptions.
+- ``GET /api/monitoring`` — per-agent simulated production metrics and
+  drift flags (accuracy below the domain threshold).
+- ``GET /api/exceptions`` — the exception queue: agents in alert stage
+  or below their accuracy threshold.
+- ``GET /api/cases`` — the deploy queue: every case the agent has seen
+  (the 48 frozen eval cases, seeded at startup, plus any case
+  submitted through the intake form), with its decision and gate state.
+- ``GET /api/cases/{case_id}`` — one case, with its draft if any.
+- ``POST /api/intake`` — submit a one-sentence ops request. The submit
+  is gate 1: a human ops lead confirms the plan may be prepared and
+  queued for the lead. Nothing is sent to the client.
+- ``POST /api/cases/{case_id}/apply`` — gate 2: a second explicit
+  confirmation before the production change is applied and the client
+  message is sent. Only a PROPOSE case can be applied.
+- ``POST /api/cases/{case_id}/rollback`` — gate 2: a second explicit
+  confirmation before an applied change is rolled back. Only an
+  applied case can be rolled back.
+- ``GET /api/audit`` — the real audit trail: every tool call, in order.
+
+The dashboard (``frontend/dist``) is served at ``/`` when built.
+
+Run: ``uvicorn agent_ops.api:app --reload`` (from the repo root, after
+``pip install -e .``).
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import asdict
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from agent_ops.agent import AgentResult, OpsAgent
+from agent_ops.inventory import (
+    AGENTS,
+    CLIENT_BY_ID,
+    DOMAIN_ACCURACY_THRESHOLD,
+    DOMAINS,
+    REQUESTER_BY_ID,
+)
+from agent_ops.tools import fitting_records
+
+ROOT = Path(__file__).resolve().parents[2]
+DIST = ROOT / "frontend" / "dist"
+
+app = FastAPI(title="agent-ops-platform")
+
+_AGENT = OpsAgent(mode="stub")
+_CASES: dict[str, dict] = {}
+_INTAKE_COUNTER = 0
+
+
+class IntakeRequest(BaseModel):
+    """A one-sentence ops request from the intake form."""
+
+    request_text: str
+    requester_id: str
+    domain: str
+    client: str
+    freshness_target_days: int
+
+
+def _simulated_metrics(record: dict) -> dict:
+    """Simulated production metrics for one agent record.
+
+    Deterministic: derived only from corpus facts, never invented.
+    Labelled simulated everywhere they are shown — they are not real
+    production evidence.
+    """
+    facts = record.get("facts", {})
+    daily_runs = facts.get("daily_runs") or 0
+    cost_per_run = facts.get("cost_per_run_usd") or 0.0
+    accuracy = facts.get("accuracy_pct")
+    threshold = DOMAIN_ACCURACY_THRESHOLD[record["domain"]]
+    return {
+        "daily_runs": daily_runs,
+        "accuracy_pct": accuracy,
+        "accuracy_threshold": threshold,
+        "drift": accuracy is not None and accuracy < threshold,
+        "latency_ms_p95": facts.get("latency_ms_p95"),
+        "cost_per_run_usd": cost_per_run,
+        "cost_per_day_usd": round(cost_per_run * daily_runs, 2),
+        "eval_score_pct": facts.get("eval_score_pct"),
+        "stage": facts.get("stage"),
+        "simulated": True,
+    }
+
+
+def _agent_view(record: dict) -> dict:
+    """The JSON view of one agent record for the fleet."""
+    client = CLIENT_BY_ID.get(record.get("client", ""), {})
+    view = {
+        "agent_id": record["id"],
+        "name": record["name"],
+        "domain": record["domain"],
+        "client": record.get("client", ""),
+        "client_name": client.get("name", record.get("client", "")),
+        "owner": record["owner"],
+        "freshness_days": record["freshness_days"],
+        "visible_to": record["visible_to"],
+    }
+    view.update(_simulated_metrics(record))
+    return view
+
+
+def _exceptions_for(record: dict) -> list[dict]:
+    """Open exceptions for one agent record (simulated)."""
+    facts = record.get("facts", {})
+    accuracy = facts.get("accuracy_pct")
+    threshold = DOMAIN_ACCURACY_THRESHOLD[record["domain"]]
+    exceptions = []
+    if facts.get("stage") == "alert":
+        exceptions.append(
+            {
+                "agent_id": record["id"],
+                "client": record.get("client", ""),
+                "name": record["name"],
+                "reason": "agent is in alert stage",
+                "accuracy_pct": accuracy,
+                "accuracy_threshold": threshold,
+                "stage": "alert",
+                "owner": record["owner"],
+            }
+        )
+    if accuracy is not None and accuracy < threshold:
+        exceptions.append(
+            {
+                "agent_id": record["id"],
+                "client": record.get("client", ""),
+                "name": record["name"],
+                "reason": (
+                    f"accuracy {accuracy}% below the {threshold}% threshold for {record['domain']}"
+                ),
+                "accuracy_pct": accuracy,
+                "accuracy_threshold": threshold,
+                "stage": facts.get("stage"),
+                "owner": record["owner"],
+            }
+        )
+    return exceptions
+
+
+def _summarise(case: dict, result: AgentResult, rolled_back: bool = False) -> dict:
+    """The JSON view of one case and its agent result."""
+    summary: dict = {
+        "case_id": case["id"],
+        "category": case["category"],
+        "domain": case["domain"],
+        "client": case.get("client", ""),
+        "request_text": case["request_text"],
+        "requester_id": case["requester_id"],
+        "requester_name": case["requester_name"],
+        "freshness_target_days": case["freshness_target_days"],
+        "decision": result.decision,
+        "published": result.published,
+        "applied": result.applied,
+        "sent": result.sent,
+        "rolled_back": rolled_back,
+        "spend_usd": result.spend_usd,
+        "gates_checked": result.gates_checked,
+        "refusal": result.refusal,
+        "flags": result.flags,
+        "provenance": result.provenance,
+        "guidance": asdict(result.guidance) if result.guidance is not None else None,
+    }
+    return summary
+
+
+def _load_seed() -> None:
+    """Seed the queue with the frozen 48-case eval set, drafted only.
+
+    Each case is run with gate 1 approved (the plan may be prepared
+    and queued) and gate 2 denied (no production change, nothing sent).
+    """
+    golden_path = ROOT / "eval" / "golden.json"
+    if not golden_path.exists():
+        return
+    cases = json.loads(golden_path.read_text(encoding="utf-8"))
+    for case in cases:
+        result = _AGENT.run(case, approve_guidance=True, approve_send=False)
+        _CASES[case["id"]] = {"case": case, "result": result, "rolled_back": False}
+
+
+_load_seed()
+
+
+@app.get("/api/health")
+def health() -> dict:
+    return {"status": "ok", "agent": "agent-ops-platform"}
+
+
+@app.get("/api/clients")
+def list_clients() -> list[dict]:
+    """The three synthetic clients, with fleet rollups."""
+    clients = []
+    for client in CLIENT_BY_ID.values():
+        agents = [a for a in AGENTS if a.get("client") == client["id"]]
+        stages: dict[str, int] = {}
+        total_cost = 0.0
+        open_exceptions = 0
+        for agent in agents:
+            stage = agent["facts"].get("stage", "unknown")
+            stages[stage] = stages.get(stage, 0) + 1
+            total_cost += _simulated_metrics(agent)["cost_per_day_usd"]
+            open_exceptions += len(_exceptions_for(agent))
+        clients.append(
+            {
+                "client_id": client["id"],
+                "name": client["name"],
+                "sector": client["sector"],
+                "location": client["location"],
+                "agent_count": len(agents),
+                "stages": stages,
+                "total_cost_per_day_usd": round(total_cost, 2),
+                "open_exceptions": open_exceptions,
+            }
+        )
+    return clients
+
+
+@app.get("/api/agents")
+def list_agents() -> list[dict]:
+    """The agent fleet across all clients."""
+    return [_agent_view(record) for record in AGENTS]
+
+
+@app.get("/api/agents/{agent_id}")
+def get_agent(agent_id: str) -> dict:
+    """One agent, with its open exceptions."""
+    record = next((a for a in AGENTS if a["id"] == agent_id), None)
+    if record is None:
+        raise HTTPException(status_code=404, detail=f"unknown agent: {agent_id}")
+    view = _agent_view(record)
+    view["exceptions"] = _exceptions_for(record)
+    view["description"] = record["description"]
+    return view
+
+
+@app.get("/api/monitoring")
+def monitoring() -> list[dict]:
+    """Per-agent simulated production metrics and drift flags."""
+    rows = []
+    for record in AGENTS:
+        metrics = _simulated_metrics(record)
+        rows.append(
+            {
+                "agent_id": record["id"],
+                "name": record["name"],
+                "domain": record["domain"],
+                "client": record.get("client", ""),
+                "client_name": CLIENT_BY_ID.get(record.get("client", ""), {}).get("name", ""),
+                **metrics,
+            }
+        )
+    return rows
+
+
+@app.get("/api/exceptions")
+def exceptions() -> list[dict]:
+    """The exception queue: agents in alert stage or below threshold."""
+    queue: list[dict] = []
+    for record in AGENTS:
+        queue.extend(_exceptions_for(record))
+    return queue
+
+
+@app.get("/api/cases")
+def list_cases() -> list[dict]:
+    return [
+        _summarise(entry["case"], entry["result"], entry["rolled_back"])
+        for entry in _CASES.values()
+    ]
+
+
+@app.get("/api/cases/{case_id}")
+def get_case(case_id: str) -> dict:
+    entry = _CASES.get(case_id)
+    if entry is None:
+        raise HTTPException(status_code=404, detail=f"unknown case: {case_id}")
+    summary = _summarise(entry["case"], entry["result"], entry["rolled_back"])
+    summary["records"] = entry["case"]["records"]
+    return summary
+
+
+@app.post("/api/intake", status_code=201)
+def submit_intake(payload: IntakeRequest) -> dict:
+    """Gate 1: submit an ops request; the agent drafts the plan.
+
+    The submit is the human ops lead confirming the plan may be
+    prepared and queued for the lead. Nothing is sent to the client by
+    this endpoint.
+    """
+    global _INTAKE_COUNTER
+    if not payload.request_text.strip():
+        raise HTTPException(status_code=422, detail="request_text must not be empty")
+    if payload.requester_id not in REQUESTER_BY_ID:
+        raise HTTPException(status_code=422, detail=f"unknown requester: {payload.requester_id!r}")
+    if payload.domain not in DOMAINS:
+        raise HTTPException(status_code=422, detail=f"unknown domain: {payload.domain!r}")
+    if payload.client not in CLIENT_BY_ID:
+        raise HTTPException(status_code=422, detail=f"unknown client: {payload.client!r}")
+    if payload.freshness_target_days <= 0:
+        raise HTTPException(status_code=422, detail="freshness_target_days must be positive")
+    _INTAKE_COUNTER += 1
+    case_id = f"UI-{_INTAKE_COUNTER:03d}"
+    requester = REQUESTER_BY_ID[payload.requester_id]
+    client = CLIENT_BY_ID[payload.client]
+    records = fitting_records(
+        payload.requester_id, payload.domain, payload.freshness_target_days, payload.client
+    )[:3]
+    case = {
+        "id": case_id,
+        "category": "intake",
+        "requester_id": payload.requester_id,
+        "requester_name": requester["name"],
+        "request_text": payload.request_text.strip(),
+        "domain": payload.domain,
+        "freshness_target_days": payload.freshness_target_days,
+        "client": payload.client,
+        "records": records,
+        "notes": [],
+        "claims": [
+            {
+                "text": f"{client['name']} has an active ops agreement covering this request.",
+                "source": f"agreement-{case_id}",
+            }
+        ],
+        "required_evidence": [],
+        "remediation_needed": [],
+        "required_metrics": [],
+    }
+    result = _AGENT.run(case, approve_guidance=True, approve_send=False)
+    _CASES[case_id] = {"case": case, "result": result, "rolled_back": False}
+    return _summarise(case, result)
+
+
+@app.post("/api/cases/{case_id}/apply")
+def apply_case(case_id: str) -> dict:
+    """Gate 2: a second explicit confirmation before the production
+    change is applied and the client message is sent. Only a PROPOSE
+    case can be applied."""
+    entry = _CASES.get(case_id)
+    if entry is None:
+        raise HTTPException(status_code=404, detail=f"unknown case: {case_id}")
+    if entry["result"].decision != "PROPOSE":
+        raise HTTPException(
+            status_code=409,
+            detail=f"case {case_id} is {entry['result'].decision}: "
+            "only a PROPOSE case can be applied",
+        )
+    result = _AGENT.run(entry["case"], approve_guidance=True, approve_send=True)
+    entry["result"] = result
+    entry["rolled_back"] = False
+    return _summarise(entry["case"], result)
+
+
+@app.post("/api/cases/{case_id}/rollback")
+def rollback_case(case_id: str) -> dict:
+    """Gate 2: a second explicit confirmation before an applied change
+    is rolled back. Only an applied case can be rolled back."""
+    entry = _CASES.get(case_id)
+    if entry is None:
+        raise HTTPException(status_code=404, detail=f"unknown case: {case_id}")
+    if not entry["result"].applied or entry["rolled_back"]:
+        raise HTTPException(
+            status_code=409,
+            detail=f"case {case_id} is not applied: only an applied case can be rolled back",
+        )
+    _AGENT.note("rollback", case_id, "applied change rolled back after gate 2 confirmation")
+    result = _AGENT.run(entry["case"], approve_guidance=True, approve_send=False)
+    entry["result"] = result
+    entry["rolled_back"] = True
+    return _summarise(entry["case"], result, rolled_back=True)
+
+
+@app.get("/api/audit")
+def audit() -> list[dict]:
+    return _AGENT.audit_log()
+
+
+if DIST.is_dir():
+    app.mount("/", StaticFiles(directory=DIST, html=True), name="dashboard")

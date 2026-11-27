@@ -1,0 +1,604 @@
+import { useCallback, useEffect, useState } from "react";
+import {
+  applyCase,
+  getAgent,
+  getCase,
+  listAgents,
+  listAudit,
+  listCases,
+  listClients,
+  listExceptions,
+  listMonitoring,
+  rollbackCase,
+  submitIntake,
+  type AgentView,
+  type AuditEntry,
+  type CaseSummary,
+  type ClientSummary,
+  type ExceptionItem,
+  type MonitoringRow,
+} from "./api";
+
+type Tab = "fleet" | "queue" | "monitoring" | "audit";
+
+const DECISION_CLASS: Record<string, string> = {
+  PROPOSE: "badge propose",
+  HOLD: "badge hold",
+  PAUSE: "badge pause",
+  BLOCK: "badge block",
+  REFUSED: "badge refused",
+};
+
+function decisionBadge(decision: string): string {
+  return DECISION_CLASS[decision] ?? "badge";
+}
+
+function flagList(flags: Record<string, unknown>): string[] {
+  const out: string[] = [];
+  for (const [key, value] of Object.entries(flags)) {
+    if (Array.isArray(value) && value.length > 0) {
+      out.push(`${key}: ${value.map((v) => String(v)).join("; ")}`);
+    } else if (typeof value === "string" && value) {
+      out.push(`${key}: ${value}`);
+    }
+  }
+  return out;
+}
+
+export default function App() {
+  const [tab, setTab] = useState<Tab>("fleet");
+  const [clients, setClients] = useState<ClientSummary[]>([]);
+  const [agents, setAgents] = useState<AgentView[]>([]);
+  const [cases, setCases] = useState<CaseSummary[]>([]);
+  const [monitoring, setMonitoring] = useState<MonitoringRow[]>([]);
+  const [exceptions, setExceptions] = useState<ExceptionItem[]>([]);
+  const [audit, setAudit] = useState<AuditEntry[]>([]);
+  const [clientFilter, setClientFilter] = useState<string>("all");
+  const [selectedAgent, setSelectedAgent] = useState<AgentView | null>(null);
+  const [selectedCase, setSelectedCase] = useState<CaseSummary | null>(null);
+  const [error, setError] = useState<string>("");
+  const [notice, setNotice] = useState<string>("");
+
+  const [intakeText, setIntakeText] = useState("");
+  const [intakeRequester, setIntakeRequester] = useState("REQ-01");
+  const [intakeDomain, setIntakeDomain] = useState("leads");
+  const [intakeClient, setIntakeClient] = useState("CL-01");
+  const [intakeFreshness, setIntakeFreshness] = useState(7);
+
+  const refresh = useCallback(async () => {
+    try {
+      const [c, a, cs, m, e, au] = await Promise.all([
+        listClients(),
+        listAgents(),
+        listCases(),
+        listMonitoring(),
+        listExceptions(),
+        listAudit(),
+      ]);
+      setClients(c);
+      setAgents(a);
+      setCases(cs);
+      setMonitoring(m);
+      setExceptions(e);
+      setAudit(au);
+      setError("");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    }
+  }, []);
+
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
+
+  async function openAgent(agentId: string) {
+    try {
+      setSelectedAgent(await getAgent(agentId));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  async function openCase(caseId: string) {
+    try {
+      setSelectedCase(await getCase(caseId));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  async function onIntake(event: React.FormEvent) {
+    event.preventDefault();
+    setNotice("");
+    try {
+      const created = await submitIntake({
+        request_text: intakeText,
+        requester_id: intakeRequester,
+        domain: intakeDomain,
+        client: intakeClient,
+        freshness_target_days: intakeFreshness,
+      });
+      setNotice(`Intake ${created.case_id} queued as ${created.decision}. Nothing was sent.`);
+      setIntakeText("");
+      await refresh();
+      await openCase(created.case_id);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  async function onApply(caseId: string) {
+    if (!window.confirm("Gate 2: confirm this production change and the client message?")) {
+      return;
+    }
+    try {
+      const updated = await applyCase(caseId);
+      setNotice(`${caseId} applied and the client message was sent.`);
+      await refresh();
+      setSelectedCase(updated);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  async function onRollback(caseId: string) {
+    if (!window.confirm("Gate 2: confirm rolling back this applied change?")) {
+      return;
+    }
+    try {
+      const updated = await rollbackCase(caseId);
+      setNotice(`${caseId} rolled back.`);
+      await refresh();
+      setSelectedCase(updated);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  const visibleAgents = agents.filter((a) => clientFilter === "all" || a.client === clientFilter);
+  const counts = {
+    propose: cases.filter((c) => c.decision === "PROPOSE").length,
+    hold: cases.filter((c) => c.decision === "HOLD").length,
+    pause: cases.filter((c) => c.decision === "PAUSE").length,
+    block: cases.filter((c) => c.decision === "BLOCK").length,
+  };
+
+  return (
+    <div className="app">
+      <header>
+        <div>
+          <h1>Agent Ops Platform</h1>
+          <p className="subtitle">
+            Multi-client agent deployment &amp; operations — onboard, eval, deploy, monitor, roll
+            back. Synthetic demo data; production metrics are simulated.
+          </p>
+        </div>
+        <div className="header-stats">
+          <span>{agents.length} agents</span>
+          <span>{clients.length} clients</span>
+          <span>{exceptions.length} open exceptions</span>
+          <span>
+            queue: {counts.propose} propose · {counts.hold} hold · {counts.pause} pause ·{" "}
+            {counts.block} block
+          </span>
+        </div>
+      </header>
+
+      {error && (
+        <div className="alert error" role="alert">
+          {error} <button onClick={() => setError("")}>Dismiss</button>
+        </div>
+      )}
+      {notice && (
+        <div className="alert ok" role="status">
+          {notice} <button onClick={() => setNotice("")}>Dismiss</button>
+        </div>
+      )}
+
+      <nav className="tabs">
+        {(
+          [
+            ["fleet", "Fleet"],
+            ["queue", "Deploy queue"],
+            ["monitoring", "Monitoring"],
+            ["audit", "Audit"],
+          ] as [Tab, string][]
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            className={tab === key ? "tab active" : "tab"}
+            onClick={() => setTab(key)}
+          >
+            {label}
+          </button>
+        ))}
+        <button className="tab refresh" onClick={refresh}>
+          Refresh
+        </button>
+      </nav>
+
+      {tab === "fleet" && (
+        <section>
+          <div className="cards">
+            {clients.map((c) => (
+              <div
+                key={c.client_id}
+                className="card"
+                onClick={() => setClientFilter(c.client_id)}
+                role="button"
+              >
+                <h3>{c.name}</h3>
+                <p>
+                  {c.sector} · {c.location}
+                </p>
+                <p>
+                  {c.agent_count} agents · ${c.total_cost_per_day_usd.toFixed(2)}/day simulated
+                </p>
+                <p>
+                  {c.open_exceptions} open exceptions · stages:{" "}
+                  {Object.entries(c.stages)
+                    .map(([stage, n]) => `${stage} ${n}`)
+                    .join(", ")}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="toolbar">
+            <label>
+              Client{" "}
+              <select value={clientFilter} onChange={(e) => setClientFilter(e.target.value)}>
+                <option value="all">All clients</option>
+                {clients.map((c) => (
+                  <option key={c.client_id} value={c.client_id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>Client</th>
+                <th>Domain</th>
+                <th>Stage</th>
+                <th>Eval</th>
+                <th>Accuracy</th>
+                <th>p95 latency</th>
+                <th>Cost/day*</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visibleAgents.map((a) => (
+                <tr
+                  key={a.agent_id}
+                  onClick={() => openAgent(a.agent_id)}
+                  className={a.drift ? "drift" : ""}
+                >
+                  <td>
+                    {a.name} <span className="muted">({a.agent_id})</span>
+                  </td>
+                  <td>{a.client_name}</td>
+                  <td>{a.domain}</td>
+                  <td>{a.stage}</td>
+                  <td>{a.eval_score_pct ?? "—"}%</td>
+                  <td>
+                    {a.accuracy_pct ?? "—"}% / {a.accuracy_threshold}%
+                    {a.drift && <span className="badge pause"> drift</span>}
+                  </td>
+                  <td>{a.latency_ms_p95 ?? "—"} ms</td>
+                  <td>${a.cost_per_day_usd.toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="muted">* Simulated cost, derived from corpus facts. Not real production data.</p>
+
+          {selectedAgent && (
+            <div className="detail">
+              <h2>
+                {selectedAgent.name} ({selectedAgent.agent_id})
+              </h2>
+              <p>{selectedAgent.description}</p>
+              <p>
+                Client: {selectedAgent.client_name} · Domain: {selectedAgent.domain} · Stage:{" "}
+                {selectedAgent.stage} · Owner: {selectedAgent.owner} · Freshness:{" "}
+                {selectedAgent.freshness_days ?? "unknown"}d · Visible to:{" "}
+                {selectedAgent.visible_to}
+              </p>
+              <p>
+                Eval {selectedAgent.eval_score_pct ?? "—"}% · Accuracy{" "}
+                {selectedAgent.accuracy_pct ?? "—"}% (threshold {selectedAgent.accuracy_threshold}
+                %) · p95 {selectedAgent.latency_ms_p95 ?? "—"} ms · {selectedAgent.daily_runs}{" "}
+                runs/day · ${selectedAgent.cost_per_run_usd.toFixed(2)}/run
+              </p>
+              <h3>Open exceptions</h3>
+              {selectedAgent.exceptions && selectedAgent.exceptions.length > 0 ? (
+                <ul>
+                  {selectedAgent.exceptions.map((e, i) => (
+                    <li key={i}>
+                      {e.reason} (stage {e.stage})
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>None.</p>
+              )}
+              <button onClick={() => setSelectedAgent(null)}>Close</button>
+            </div>
+          )}
+        </section>
+      )}
+
+      {tab === "queue" && (
+        <section>
+          <form className="intake" onSubmit={onIntake}>
+            <h2>Intake — gate 1</h2>
+            <p className="muted">
+              Submit a one-sentence ops request. Gate 1 confirms the plan may be prepared and
+              queued for the ops lead. Nothing is sent to the client from this form.
+            </p>
+            <label>
+              Request
+              <input
+                value={intakeText}
+                onChange={(e) => setIntakeText(e.target.value)}
+                placeholder="Deploy Lead Qualifier for Harbor Financial Group."
+                required
+              />
+            </label>
+            <label>
+              Requester
+              <select value={intakeRequester} onChange={(e) => setIntakeRequester(e.target.value)}>
+                <option value="REQ-01">Maya Lindqvist (Harbor ops lead)</option>
+                <option value="REQ-02">Tom Alvarez (Deployment Strategist)</option>
+                <option value="REQ-03">Sarah Kim (Cascade process owner)</option>
+                <option value="REQ-04">James Osei (Northgate support lead)</option>
+              </select>
+            </label>
+            <label>
+              Domain
+              <select value={intakeDomain} onChange={(e) => setIntakeDomain(e.target.value)}>
+                <option value="leads">leads</option>
+                <option value="intake">intake</option>
+                <option value="support">support</option>
+              </select>
+            </label>
+            <label>
+              Client
+              <select value={intakeClient} onChange={(e) => setIntakeClient(e.target.value)}>
+                <option value="CL-01">Harbor Financial Group</option>
+                <option value="CL-02">Cascade Care Network</option>
+                <option value="CL-03">Northgate Retail Group</option>
+              </select>
+            </label>
+            <label>
+              Freshness target (days)
+              <input
+                type="number"
+                min={1}
+                value={intakeFreshness}
+                onChange={(e) => setIntakeFreshness(Number(e.target.value))}
+              />
+            </label>
+            <button type="submit">Submit intake (gate 1)</button>
+          </form>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th>Category</th>
+                <th>Client</th>
+                <th>Domain</th>
+                <th>Decision</th>
+                <th>State</th>
+                <th>Request</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cases.map((c) => (
+                <tr key={c.case_id} onClick={() => openCase(c.case_id)}>
+                  <td>{c.case_id}</td>
+                  <td>{c.category}</td>
+                  <td>{c.client}</td>
+                  <td>{c.domain}</td>
+                  <td>
+                    <span className={decisionBadge(c.decision)}>{c.decision}</span>
+                  </td>
+                  <td>
+                    {c.rolled_back
+                      ? "rolled back"
+                      : c.applied
+                        ? "applied"
+                        : c.published
+                          ? "drafted"
+                          : "—"}
+                  </td>
+                  <td className="request">{c.request_text}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          {selectedCase && (
+            <div className="detail">
+              <h2>
+                {selectedCase.case_id} — {selectedCase.decision}
+              </h2>
+              <p>{selectedCase.request_text}</p>
+              <p>
+                Requester: {selectedCase.requester_name} ({selectedCase.requester_id}) · Client:{" "}
+                {selectedCase.client} · Domain: {selectedCase.domain} · Freshness target:{" "}
+                {selectedCase.freshness_target_days}d · Spend: ${selectedCase.spend_usd.toFixed(2)}
+              </p>
+              <p>
+                Gates checked: {selectedCase.gates_checked.join(", ") || "—"}
+                {selectedCase.refusal && ` · Refusal: ${selectedCase.refusal}`}
+              </p>
+              {flagList(selectedCase.flags).length > 0 && (
+                <>
+                  <h3>Flags</h3>
+                  <ul>
+                    {flagList(selectedCase.flags).map((f, i) => (
+                      <li key={i}>{f}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {selectedCase.guidance && (
+                <>
+                  <h3>Ops draft — {selectedCase.guidance.agent_id} (draft only)</h3>
+                  <p>{selectedCase.guidance.summary}</p>
+                  {selectedCase.guidance.plan && (
+                    <p>
+                      Plan {selectedCase.guidance.plan.plan_id}:{" "}
+                      {selectedCase.guidance.plan.plan_name} —{" "}
+                      {selectedCase.guidance.plan.phases} phases,{" "}
+                      {selectedCase.guidance.plan.steps} steps,{" "}
+                      {selectedCase.guidance.plan.duration_days} days,{" "}
+                      {selectedCase.guidance.plan.risk} risk, rollback in{" "}
+                      {selectedCase.guidance.plan.rollback_hours}h. Approval:{" "}
+                      {selectedCase.guidance.approval_id}.
+                    </p>
+                  )}
+                  <ol>
+                    {selectedCase.guidance.steps.map((s, i) => (
+                      <li key={i}>{s}</li>
+                    ))}
+                  </ol>
+                  <h3>Lead message (draft, not sent)</h3>
+                  <p>
+                    <strong>To:</strong> {selectedCase.guidance.lead_message.to_lead}
+                  </p>
+                  <p>
+                    <strong>Subject:</strong> {selectedCase.guidance.lead_message.subject}
+                  </p>
+                  <p>{selectedCase.guidance.lead_message.body}</p>
+                </>
+              )}
+              <div className="actions">
+                {selectedCase.decision === "PROPOSE" && !selectedCase.applied && (
+                  <button onClick={() => onApply(selectedCase.case_id)}>
+                    Apply — gate 2 confirmation
+                  </button>
+                )}
+                {selectedCase.applied && !selectedCase.rolled_back && (
+                  <button onClick={() => onRollback(selectedCase.case_id)}>
+                    Roll back — gate 2 confirmation
+                  </button>
+                )}
+                <button onClick={() => setSelectedCase(null)}>Close</button>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      {tab === "monitoring" && (
+        <section>
+          <h2>Exception queue ({exceptions.length} open)</h2>
+          {exceptions.length === 0 ? (
+            <p>No open exceptions.</p>
+          ) : (
+            <table>
+              <thead>
+                <tr>
+                  <th>Agent</th>
+                  <th>Reason</th>
+                  <th>Accuracy</th>
+                  <th>Stage</th>
+                  <th>Owner</th>
+                </tr>
+              </thead>
+              <tbody>
+                {exceptions.map((e, i) => (
+                  <tr key={i}>
+                    <td>
+                      {e.name} <span className="muted">({e.agent_id})</span>
+                    </td>
+                    <td>{e.reason}</td>
+                    <td>
+                      {e.accuracy_pct ?? "—"}% / {e.accuracy_threshold}%
+                    </td>
+                    <td>{e.stage}</td>
+                    <td>{e.owner}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+
+          <h2>Production metrics (simulated)</h2>
+          <p className="muted">
+            Deterministic derivations of corpus facts — traffic, latency, cost, accuracy. Not real
+            production evidence.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>Client</th>
+                <th>Stage</th>
+                <th>Runs/day</th>
+                <th>Accuracy</th>
+                <th>p95 latency</th>
+                <th>Cost/day</th>
+                <th>Eval</th>
+              </tr>
+            </thead>
+            <tbody>
+              {monitoring.map((m) => (
+                <tr key={m.agent_id} className={m.drift ? "drift" : ""}>
+                  <td>
+                    {m.name} <span className="muted">({m.agent_id})</span>
+                  </td>
+                  <td>{m.client_name}</td>
+                  <td>{m.stage}</td>
+                  <td>{m.daily_runs}</td>
+                  <td>
+                    {m.accuracy_pct ?? "—"}% / {m.accuracy_threshold}%
+                    {m.drift && <span className="badge pause"> drift</span>}
+                  </td>
+                  <td>{m.latency_ms_p95 ?? "—"} ms</td>
+                  <td>${m.cost_per_day_usd.toFixed(2)}</td>
+                  <td>{m.eval_score_pct ?? "—"}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      {tab === "audit" && (
+        <section>
+          <h2>Audit trail</h2>
+          <p className="muted">Every tool call, in order. Nothing is published without a gate.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Tool</th>
+                <th>Case</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              {audit.map((e) => (
+                <tr key={e.seq}>
+                  <td>{e.seq}</td>
+                  <td>{e.tool}</td>
+                  <td>{e.case_id}</td>
+                  <td>{e.detail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+    </div>
+  );
+}
