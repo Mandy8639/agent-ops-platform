@@ -1,0 +1,56 @@
+name: CI
+
+# R40 — Step 8 verification gate (pipeline rule, Dec 6, 2026).
+# Independent verification reads its execution evidence from THIS
+# workflow: every push runs the full test suite and every
+# locally-runnable frozen eval suite server-side against the pushed
+# HEAD. Each eval runner verifies its golden sha256 before running
+# and exits non-zero unless every frozen case is correct, so any
+# test/eval failure or golden-hash mismatch fails this job.
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the pushed HEAD
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install (per README "Verify")
+        run: pip install -e . pytest ruff==0.17.6
+
+      - name: Lint — ruff check + format
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Full test suite — pytest
+        run: pytest -q
+
+      - name: Frozen eval — original suite (eval/)
+        run: python eval/run_eval.py
+
+      - name: Frozen eval — engagement (eval_engagement/)
+        run: python eval_engagement/run_eval.py
+
+      - name: Frozen eval — RL tasks (eval_rl_tasks/)
+        run: python eval_rl_tasks/run_eval.py
+
+      - name: Frozen eval — sandbox (eval_sandbox/)
+        run: python eval_sandbox/run_eval.py
+
+      # EXCLUDED FROM CI — eval_allam/ (ALLaM cell): this suite
+      # scores a live ALLaM-7B-Instruct endpoint served with vLLM
+      # on Modal GPU infrastructure. A GitHub-hosted runner has no
+      # Modal endpoint and no GPU, so the suite cannot run here and
+      # is deliberately NOT a CI step. Its committed report.json is
+      # the carried-over result of the original Modal run and is
+      # not re-verified by this workflow.

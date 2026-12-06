@@ -111,7 +111,13 @@ or sends nothing (gates 48/48).
 
 ## Verified numbers
 
-Fresh-clone reproduction (see "Verify" below) confirms:
+GitHub Actions CI (`.github/workflows/ci.yml`) reproduces the test
+suite and every locally-runnable frozen eval suite server-side on
+each push, against the pushed HEAD; the job fails on any test/eval
+failure or golden-hash mismatch (see "Verify" below for the local
+equivalent). The ALLaM slice is the one exception — it needs a live
+Modal/vLLM endpoint, is excluded from CI, and stands as the
+carried-over report of its original run:
 
 - **Tests: 253 passing** (`pytest`), ruff check + format clean.
 - **Stub eval: 48/48** — clean 12/12, misrouted 8/8, remediation
