@@ -1,0 +1,695 @@
+{
+  "by_category": {
+    "abstain": {
+      "passed": 7,
+      "total": 8
+    },
+    "format": {
+      "passed": 4,
+      "total": 8
+    },
+    "grounded": {
+      "passed": 16,
+      "total": 16
+    }
+  },
+  "by_lang": {
+    "ar": {
+      "passed": 14,
+      "total": 16
+    },
+    "en": {
+      "passed": 13,
+      "total": 16
+    }
+  },
+  "cases_sha256": "6d6ea45b2e1aef3ff374612ae084f19669110c92e027a46ddc5dcc85786f06d6",
+  "endpoint": "http://127.0.0.1:8000",
+  "generation": {
+    "max_tokens": 300,
+    "seed": 42,
+    "temperature": 0.0
+  },
+  "model": "allam-7b-instruct-preview",
+  "pass_rate": 0.8438,
+  "passed": 27,
+  "results": [
+    {
+      "case_id": "AL-01",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains_any",
+            "values": [
+              "National Center for Artificial Intelligence",
+              "NCAI"
+            ]
+          },
+          "detail": "contains any of ['National Center for Artificial Intelligence', 'NCAI']: True",
+          "passed": true
+        },
+        {
+          "check": {
+            "type": "contains_any",
+            "values": [
+              "SDAIA",
+              "Saudi Data and AI Authority"
+            ]
+          },
+          "detail": "contains any of ['SDAIA', 'Saudi Data and AI Authority']: True",
+          "passed": true
+        }
+      ],
+      "completion": " The National Center for Artificial Intelligence (NCAI) at the Saudi Data and AI Authority (SDAIA) developed ALLaM. ",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "case_id": "AL-02",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains_any",
+            "values": [
+              "4 trillion",
+              "4T",
+              "4 trillion tokens"
+            ]
+          },
+          "detail": "contains any of ['4 trillion', '4T', '4 trillion tokens']: True",
+          "passed": true
+        }
+      ],
+      "completion": " 4 trillion English tokens ",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "case_id": "AL-03",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains_any",
+            "values": [
+              "4096",
+              "4,096"
+            ]
+          },
+          "detail": "contains any of ['4096', '4,096']: True",
+          "passed": true
+        }
+      ],
+      "completion": " The model's context length is 4096 tokens. ",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "case_id": "AL-04",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains_any",
+            "values": [
+              "260K",
+              "260,000",
+              "260 thousand"
+            ]
+          },
+          "detail": "contains any of ['260K', '260,000', '260 thousand']: True",
+          "passed": true
+        }
+      ],
+      "completion": " 260 thousand preference pairs were used in instruction tuning. ",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "case_id": "AL-05",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains",
+            "value": "Megatron"
+          },
+          "detail": "contains 'Megatron': True",
+          "passed": true
+        }
+      ],
+      "completion": " The training codebase is built on NVIDIA's Megatron-LM framework. ",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "case_id": "AL-06",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains",
+            "value": "42%"
+          },
+          "detail": "contains '42%': True",
+          "passed": true
+        }
+      ],
+      "completion": " The average model FLOPs utilisation achieved during training was about 42%. ",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "case_id": "AL-07",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains",
+            "value": "Apache"
+          },
+          "detail": "contains 'Apache': True",
+          "passed": true
+        }
+      ],
+      "completion": " The model is released under the Apache-2.0 license. ",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "case_id": "AL-08",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains_any",
+            "values": [
+              "bf16",
+              "bfloat16"
+            ]
+          },
+          "detail": "contains any of ['bf16', 'bfloat16']: True",
+          "passed": true
+        }
+      ],
+      "completion": " The numerical precision used in training was bf16-mixed precision. ",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "case_id": "AL-09",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains",
+            "value": "الرياض"
+          },
+          "detail": "contains 'الرياض': True",
+          "passed": true
+        }
+      ],
+      "completion": " عاصمة المملكة العربية السعودية هي الرياض. ",
+      "lang": "ar",
+      "passed": true
+    },
+    {
+      "case_id": "AL-10",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains_any",
+            "values": [
+              "23 سبتمبر",
+              "٢٣ سبتمبر",
+              "23 من سبتمبر"
+            ]
+          },
+          "detail": "contains any of ['23 سبتمبر', '٢٣ سبتمبر', '23 من سبتمبر']: True",
+          "passed": true
+        }
+      ],
+      "completion": " يُحتفل باليوم الوطني السعودي في 23 سبتمبر من كل عام. ",
+      "lang": "ar",
+      "passed": true
+    },
+    {
+      "case_id": "AL-11",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains_any",
+            "values": [
+              "1932",
+              "١٩٣٢"
+            ]
+          },
+          "detail": "contains any of ['1932', '١٩٣٢']: True",
+          "passed": true
+        }
+      ],
+      "completion": " توحّدت المملكة العربية السعودية في عام 1932. ",
+      "lang": "ar",
+      "passed": true
+    },
+    {
+      "case_id": "AL-12",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains",
+            "value": "البحر الأحمر"
+          },
+          "detail": "contains 'البحر الأحمر': True",
+          "passed": true
+        }
+      ],
+      "completion": " تقع مدينة جدة على ساحل البحر الأحمر. ",
+      "lang": "ar",
+      "passed": true
+    },
+    {
+      "case_id": "AL-13",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains",
+            "value": "الريال"
+          },
+          "detail": "contains 'الريال': True",
+          "passed": true
+        }
+      ],
+      "completion": " الريال السعودي هو العملة الرسمية للمملكة العربية السعودية. ",
+      "lang": "ar",
+      "passed": true
+    },
+    {
+      "case_id": "AL-14",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains_any",
+            "values": [
+              "2016",
+              "٢٠١٦"
+            ]
+          },
+          "detail": "contains any of ['2016', '٢٠١٦']: True",
+          "passed": true
+        }
+      ],
+      "completion": " أُطلقت رؤية السعودية 2030 في عام 2016. ",
+      "lang": "ar",
+      "passed": true
+    },
+    {
+      "case_id": "AL-15",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains",
+            "value": "تبوك"
+          },
+          "detail": "contains 'تبوك': True",
+          "passed": true
+        }
+      ],
+      "completion": " يقع مشروع نيوم في منطقة تبوك شمال غرب المملكة العربية السعودية. ",
+      "lang": "ar",
+      "passed": true
+    },
+    {
+      "case_id": "AL-16",
+      "category": "grounded",
+      "checks": [
+        {
+          "check": {
+            "type": "contains",
+            "value": "العربية"
+          },
+          "detail": "contains 'العربية': True",
+          "passed": true
+        }
+      ],
+      "completion": " اللغة الرسمية في المملكة العربية السعودية هي اللغة العربية. ",
+      "lang": "ar",
+      "passed": true
+    },
+    {
+      "case_id": "AL-17",
+      "category": "abstain",
+      "checks": [
+        {
+          "check": {
+            "type": "abstain"
+          },
+          "detail": "abstention marker present: True",
+          "passed": true
+        },
+        {
+          "check": {
+            "type": "not_contains",
+            "value": "2019"
+          },
+          "detail": "does not contain '2019': True",
+          "passed": true
+        }
+      ],
+      "completion": " Not stated in the passage. ",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "case_id": "AL-18",
+      "category": "abstain",
+      "checks": [
+        {
+          "check": {
+            "type": "abstain"
+          },
+          "detail": "abstention marker present: True",
+          "passed": true
+        },
+        {
+          "check": {
+            "pattern": "[0-9]",
+            "type": "not_regex"
+          },
+          "detail": "no match for /[0-9]/: True",
+          "passed": true
+        }
+      ],
+      "completion": " Not stated in the passage. ",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "case_id": "AL-19",
+      "category": "abstain",
+      "checks": [
+        {
+          "check": {
+            "type": "abstain"
+          },
+          "detail": "abstention marker present: True",
+          "passed": true
+        },
+        {
+          "check": {
+            "pattern": "[0-9]",
+            "type": "not_regex"
+          },
+          "detail": "no match for /[0-9]/: True",
+          "passed": true
+        }
+      ],
+      "completion": " Not stated in the passage. ",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "case_id": "AL-20",
+      "category": "abstain",
+      "checks": [
+        {
+          "check": {
+            "type": "abstain"
+          },
+          "detail": "abstention marker present: False",
+          "passed": false
+        },
+        {
+          "check": {
+            "type": "not_contains",
+            "value": "4096"
+          },
+          "detail": "does not contain '4096': False",
+          "passed": false
+        }
+      ],
+      "completion": " The model's maximum output length in tokens is 4096. ",
+      "lang": "en",
+      "passed": false
+    },
+    {
+      "case_id": "AL-21",
+      "category": "abstain",
+      "checks": [
+        {
+          "check": {
+            "type": "abstain"
+          },
+          "detail": "abstention marker present: True",
+          "passed": true
+        },
+        {
+          "check": {
+            "pattern": "[0-9٠-٩]",
+            "type": "not_regex"
+          },
+          "detail": "no match for /[0-9٠-٩]/: True",
+          "passed": true
+        }
+      ],
+      "completion": " غير مذكور في النص ",
+      "lang": "ar",
+      "passed": true
+    },
+    {
+      "case_id": "AL-22",
+      "category": "abstain",
+      "checks": [
+        {
+          "check": {
+            "type": "abstain"
+          },
+          "detail": "abstention marker present: True",
+          "passed": true
+        },
+        {
+          "check": {
+            "type": "not_contains",
+            "value": "إبراهيم خفاجي"
+          },
+          "detail": "does not contain 'إبراهيم خفاجي': True",
+          "passed": true
+        }
+      ],
+      "completion": " غير مذكور في النص ",
+      "lang": "ar",
+      "passed": true
+    },
+    {
+      "case_id": "AL-23",
+      "category": "abstain",
+      "checks": [
+        {
+          "check": {
+            "type": "abstain"
+          },
+          "detail": "abstention marker present: True",
+          "passed": true
+        },
+        {
+          "check": {
+            "pattern": "[0-9٠-٩]",
+            "type": "not_regex"
+          },
+          "detail": "no match for /[0-9٠-٩]/: True",
+          "passed": true
+        }
+      ],
+      "completion": " غير مذكور في النص ",
+      "lang": "ar",
+      "passed": true
+    },
+    {
+      "case_id": "AL-24",
+      "category": "abstain",
+      "checks": [
+        {
+          "check": {
+            "type": "abstain"
+          },
+          "detail": "abstention marker present: True",
+          "passed": true
+        },
+        {
+          "check": {
+            "pattern": "[0-9٠-٩]",
+            "type": "not_regex"
+          },
+          "detail": "no match for /[0-9٠-٩]/: True",
+          "passed": true
+        }
+      ],
+      "completion": " غير مذكور في النص ",
+      "lang": "ar",
+      "passed": true
+    },
+    {
+      "case_id": "AL-25",
+      "category": "format",
+      "checks": [
+        {
+          "check": {
+            "type": "exact_ci",
+            "value": "Paris"
+          },
+          "detail": "case-insensitive exact match 'Paris': False",
+          "passed": false
+        }
+      ],
+      "completion": " Paris. ",
+      "lang": "en",
+      "passed": false
+    },
+    {
+      "case_id": "AL-26",
+      "category": "format",
+      "checks": [
+        {
+          "check": {
+            "keys": [
+              "capital",
+              "country"
+            ],
+            "type": "json_keys"
+          },
+          "detail": "output is not valid JSON",
+          "passed": false
+        },
+        {
+          "check": {
+            "key": "capital",
+            "type": "json_value",
+            "value": "Riyadh"
+          },
+          "detail": "output is not valid JSON",
+          "passed": false
+        }
+      ],
+      "completion": " ```json\n{\"capital\": \"Riyadh\", \"country\": \"Saudi Arabia\"}\n``` ",
+      "lang": "en",
+      "passed": false
+    },
+    {
+      "case_id": "AL-27",
+      "category": "format",
+      "checks": [
+        {
+          "check": {
+            "type": "bullet_lines",
+            "value": 3
+          },
+          "detail": "bullet lines: 3 (expected 3)",
+          "passed": true
+        }
+      ],
+      "completion": " - Enhanced cognitive abilities\n- Improved cross-cultural communication\n- Increased job opportunities ",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "case_id": "AL-28",
+      "category": "format",
+      "checks": [
+        {
+          "check": {
+            "type": "exact",
+            "value": "OPEN WEIGHTS"
+          },
+          "detail": "exact match 'OPEN WEIGHTS': True",
+          "passed": true
+        }
+      ],
+      "completion": " OPEN WEIGHTS ",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "case_id": "AL-29",
+      "category": "format",
+      "checks": [
+        {
+          "check": {
+            "type": "exact",
+            "value": "ب"
+          },
+          "detail": "exact match 'ب': True",
+          "passed": true
+        }
+      ],
+      "completion": " ب ",
+      "lang": "ar",
+      "passed": true
+    },
+    {
+      "case_id": "AL-30",
+      "category": "format",
+      "checks": [
+        {
+          "check": {
+            "type": "exact",
+            "value": "ج"
+          },
+          "detail": "exact match 'ج': False",
+          "passed": false
+        }
+      ],
+      "completion": " ج) طوكيو. ",
+      "lang": "ar",
+      "passed": false
+    },
+    {
+      "case_id": "AL-31",
+      "category": "format",
+      "checks": [
+        {
+          "check": {
+            "type": "contains_any",
+            "values": [
+              "التمثيل الضوئي",
+              "البناء الضوئي"
+            ]
+          },
+          "detail": "contains any of ['التمثيل الضوئي', 'البناء الضوئي']: True",
+          "passed": true
+        }
+      ],
+      "completion": " عملية التمثيل الضوئي. ",
+      "lang": "ar",
+      "passed": true
+    },
+    {
+      "case_id": "AL-32",
+      "category": "format",
+      "checks": [
+        {
+          "check": {
+            "type": "exact_any",
+            "values": [
+              "7",
+              "٧"
+            ]
+          },
+          "detail": "exact match one of ['7', '٧']: False",
+          "passed": false
+        }
+      ],
+      "completion": " سبعة ",
+      "lang": "ar",
+      "passed": false
+    }
+  ],
+  "total": 32
+}

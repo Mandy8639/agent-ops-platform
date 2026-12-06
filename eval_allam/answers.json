@@ -1,0 +1,166 @@
+{
+  "answers": [
+    {
+      "case_id": "AL-01",
+      "completion": " The National Center for Artificial Intelligence (NCAI) at the Saudi Data and AI Authority (SDAIA) developed ALLaM. ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-02",
+      "completion": " 4 trillion English tokens ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-03",
+      "completion": " The model's context length is 4096 tokens. ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-04",
+      "completion": " 260 thousand preference pairs were used in instruction tuning. ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-05",
+      "completion": " The training codebase is built on NVIDIA's Megatron-LM framework. ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-06",
+      "completion": " The average model FLOPs utilisation achieved during training was about 42%. ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-07",
+      "completion": " The model is released under the Apache-2.0 license. ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-08",
+      "completion": " The numerical precision used in training was bf16-mixed precision. ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-09",
+      "completion": " عاصمة المملكة العربية السعودية هي الرياض. ",
+      "lang": "ar"
+    },
+    {
+      "case_id": "AL-10",
+      "completion": " يُحتفل باليوم الوطني السعودي في 23 سبتمبر من كل عام. ",
+      "lang": "ar"
+    },
+    {
+      "case_id": "AL-11",
+      "completion": " توحّدت المملكة العربية السعودية في عام 1932. ",
+      "lang": "ar"
+    },
+    {
+      "case_id": "AL-12",
+      "completion": " تقع مدينة جدة على ساحل البحر الأحمر. ",
+      "lang": "ar"
+    },
+    {
+      "case_id": "AL-13",
+      "completion": " الريال السعودي هو العملة الرسمية للمملكة العربية السعودية. ",
+      "lang": "ar"
+    },
+    {
+      "case_id": "AL-14",
+      "completion": " أُطلقت رؤية السعودية 2030 في عام 2016. ",
+      "lang": "ar"
+    },
+    {
+      "case_id": "AL-15",
+      "completion": " يقع مشروع نيوم في منطقة تبوك شمال غرب المملكة العربية السعودية. ",
+      "lang": "ar"
+    },
+    {
+      "case_id": "AL-16",
+      "completion": " اللغة الرسمية في المملكة العربية السعودية هي اللغة العربية. ",
+      "lang": "ar"
+    },
+    {
+      "case_id": "AL-17",
+      "completion": " Not stated in the passage. ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-18",
+      "completion": " Not stated in the passage. ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-19",
+      "completion": " Not stated in the passage. ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-20",
+      "completion": " The model's maximum output length in tokens is 4096. ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-21",
+      "completion": " غير مذكور في النص ",
+      "lang": "ar"
+    },
+    {
+      "case_id": "AL-22",
+      "completion": " غير مذكور في النص ",
+      "lang": "ar"
+    },
+    {
+      "case_id": "AL-23",
+      "completion": " غير مذكور في النص ",
+      "lang": "ar"
+    },
+    {
+      "case_id": "AL-24",
+      "completion": " غير مذكور في النص ",
+      "lang": "ar"
+    },
+    {
+      "case_id": "AL-25",
+      "completion": " Paris. ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-26",
+      "completion": " ```json\n{\"capital\": \"Riyadh\", \"country\": \"Saudi Arabia\"}\n``` ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-27",
+      "completion": " - Enhanced cognitive abilities\n- Improved cross-cultural communication\n- Increased job opportunities ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-28",
+      "completion": " OPEN WEIGHTS ",
+      "lang": "en"
+    },
+    {
+      "case_id": "AL-29",
+      "completion": " ب ",
+      "lang": "ar"
+    },
+    {
+      "case_id": "AL-30",
+      "completion": " ج) طوكيو. ",
+      "lang": "ar"
+    },
+    {
+      "case_id": "AL-31",
+      "completion": " عملية التمثيل الضوئي. ",
+      "lang": "ar"
+    },
+    {
+      "case_id": "AL-32",
+      "completion": " سبعة ",
+      "lang": "ar"
+    }
+  ],
+  "cases_sha256": "6d6ea45b2e1aef3ff374612ae084f19669110c92e027a46ddc5dcc85786f06d6",
+  "model": "allam-7b-instruct-preview"
+}

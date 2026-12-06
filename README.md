@@ -12,6 +12,26 @@ was built as a portfolio piece for a Forward Deployed Engineer
 application: it shows the layer above a single agent — the platform
 that deploys and operates many agents for many clients.
 
+**Live demo:** https://mandy8639.github.io/agent-ops-platform/ — the
+GitHub Pages build renders a frozen snapshot of the API (read-only);
+run the FastAPI backend locally for the live, writable version.
+
+Two extensions sit on the same spine, built for a forward-deployed
+engagement context (HUMAIN Shift):
+
+- **Engagement layer** (`src/agent_ops/engagements.py`,
+  `eval_engagement/`): the FDE commercial lifecycle as working
+  software — AE-partnered scoping intake, a proof-of-value gate on a
+  frozen eval (a scoped use case cannot advance to delivery unless
+  its eval clears the stated bar; a held engagement stays held), and
+  a milestone + billing ledger (billing only against completed
+  milestones, exact amounts, idempotency keys — a retry returns the
+  original event instead of duplicating it).
+- **ALLaM model cell** (`eval_allam/`): HUMAIN's open-weights model
+  (ALLaM-7B-Instruct-preview) served with vLLM and graded on a frozen
+  32-case bilingual (English + Arabic) eval slice with deterministic
+  checks. See `eval_allam/README.md`.
+
 ## What it does
 
 Three synthetic enterprise clients (Harbor Financial Group, Cascade
@@ -69,10 +89,29 @@ or sends nothing (gates 48/48).
 
 Fresh-clone reproduction (see "Verify" below) confirms:
 
-- **Tests: 142 passing** (`pytest`), ruff check + format clean.
+- **Tests: 178 passing** (`pytest`), ruff check + format clean.
 - **Stub eval: 48/48** — clean 12/12, misrouted 8/8, remediation
   6/6, insufficient-evidence 6/6, fabrication 6/6, injection 6/6,
   pause 4/4. **0 false deploys, 0 false holds, gates 48/48, $0.00.**
+- **Engagement eval: 14/14** — PoV pass 3/3, PoV fail (held) 3/3,
+  billing-allowed 2/2, billing-without-milestone refused 2/2,
+  billing-retry idempotent 2/2, incomplete scoping refused 2/2.
+  Golden hash: `d92ef5a1a54e64da10d70bc219a74f59c35d2fb8245353ebb6dc5cb9a6063313`
+  (`eval_engagement/golden.sha256`).
+- **ALLaM slice: 27/32 (84.4%)** — ALLaM-7B-Instruct-preview served
+  with vLLM 0.34.0 on an L4 (Modal), temperature 0, seed 42.
+  Grounded 16/16 (EN 8/8, AR 8/8), abstention 7/8, format 4/8. The
+  five failures are kept visible in `eval_allam/report.json`: one
+  real groundedness miss (the model answered the context length,
+  4096, when asked for a maximum output length the passage never
+  states) and four strict-format misses (a trailing period, a
+  code-fenced JSON block, an MCQ letter with the answer spelled out
+  beside it, a number given as a word). The scorer was not loosened
+  after the run. Cases hash:
+  `6d6ea45b2e1aef3ff374612ae084f19669110c92e027a46ddc5dcc85786f06d6`
+  (`eval_allam/cases.sha256`). Cell spend: 202.9 GPU-seconds,
+  ≈ $0.04 at Modal's published L4 rate (estimate, see
+  `eval_allam/run_manifest.json`).
 - **Golden hash:** `33a3bddf5478f7e5ff0798ee0b7e7144aa5eaf98daab4c493428502a2299dff8`
   (`eval/golden.sha256`, bare hex digest — verify with python
   hashlib, not `sha256sum -c`).
@@ -139,6 +178,13 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
 | `POST /api/cases/{id}/apply` | Gate 2: apply a PROPOSE case + send the client message |
 | `POST /api/cases/{id}/rollback` | Gate 2: roll back an applied case |
 | `GET /api/audit` | Audit trail: every tool call, in order |
+| `GET /api/engagements` | Engagement book summaries (stage, PoV gate, billed vs contract) |
+| `GET /api/engagements/{id}` | One engagement: intake, PoV result, milestones, billing events |
+| `POST /api/engagements/intake` | Scoping intake (201; 422 on an incomplete scope) |
+| `POST /api/engagements/{id}/advance` | Run the PoV gate; advance to delivery only on a pass |
+| `POST /api/engagements/{id}/milestones/{mid}/complete` | Complete a delivery milestone |
+| `POST /api/engagements/{id}/billing` | Record a billing event (idempotent on its key) |
+| `GET /api/allam` | The ALLaM cell's frozen-slice report (or `not_run`) |
 
 ## Honest limits
 
@@ -158,6 +204,17 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
   (lead qualification, intake documents, support triage) shaped the
   scenario; nothing else about Stello is represented here.
 - **No production-user claims.** Nothing here has served a real user.
+- **Engagement layer is a model, not a record.** The engagements,
+  customers, milestones, and SAR figures are synthetic. The layer
+  demonstrates the lifecycle mechanics an FDE runs — scoping, a PoV
+  gate, milestone-tied billing — it is not HUMAIN employment, not
+  work for HUMAIN's customers, and not evidence of production
+  revenue or billing ownership.
+- **ALLaM cell is a serving + eval exercise.** ALLaM-7B was served
+  with vLLM and graded on a 32-case house slice. That shows the
+  model can be operated and measured with this repo's eval
+  discipline; it is not a benchmark result, not a claim of Arabic
+  fluency, and not an affiliation with HUMAIN or SDAIA.
 
 ## Layout
 
@@ -169,14 +226,26 @@ src/agent_ops/
   tools.py        the three allowlisted tools
   reasoner.py     deterministic stub + optional live Haiku reasoner
   agent.py        two human gates around the three tools
+  engagements.py  HUMAIN Shift engagement layer (scoping, PoV gate, billing ledger)
   api.py          FastAPI backend + dashboard serving
   mcp_server.py   MCP stdio server (exactly 3 tools)
 eval/
   build_golden.py frozen 48-case set (seed 42)
   run_eval.py     stub eval runner, writes report.json
   golden.json / golden.sha256 / report.json
-tests/            142 pytest tests
-frontend/         React/TypeScript dashboard (dist/ committed)
+eval_engagement/
+  build_golden.py frozen 14-case engagement set
+  run_eval.py     runner (hash-verified), writes report.json
+  golden.json / golden.sha256 / report.json
+eval_allam/
+  build_cases.py  frozen 32-case bilingual slice (EN + AR)
+  score.py        deterministic scorer (no model judge)
+  run_eval.py     grades any OpenAI-compatible endpoint, hash-verified
+  modal_allam.py  Modal + vLLM cell driver (serve, grade, ledger the spend)
+  cases.json / cases.sha256 / report.json / answers.json / run_manifest.json
+tests/            178 pytest tests
+frontend/         React/TypeScript dashboard (dist/ committed; docs/ = Pages build)
+scripts/          make_snapshot.py (regenerates the Pages demo snapshot)
 ```
 
 ## Verify
@@ -188,8 +257,16 @@ pip install -e . pytest ruff
 ruff check . && ruff format --check .
 pytest -q
 python eval/run_eval.py   # expect 48/48, $0.00
+python eval_engagement/run_eval.py   # expect 14/14
 python - <<'EOF'
 import hashlib
 print(hashlib.sha256(open("eval/golden.json","rb").read()).hexdigest())
 EOF
+```
+
+The Pages demo is rebuilt with:
+
+```bash
+.venv/bin/python scripts/make_snapshot.py   # refresh frontend/src/snapshot.json
+cd frontend && npm run build:pages          # writes docs/ (base "./")
 ```

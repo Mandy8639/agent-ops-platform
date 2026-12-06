@@ -1,0 +1,1041 @@
+[
+  {
+    "category": "pov_pass",
+    "expected_events": 0,
+    "id": "EN-001",
+    "intake": {
+      "ae_partner": "Account Executive T. Tester",
+      "candidate_fabricates": false,
+      "client_name": "Test Client (synthetic)",
+      "conflicting_facts": {},
+      "country": "Saudi Arabia",
+      "currency": "SAR",
+      "engagement_id": "EN-001",
+      "evidence_pack": {
+        "sla": "95%",
+        "window": "3 business days"
+      },
+      "milestones": [
+        {
+          "amount": 100000,
+          "milestone_id": "MS-1",
+          "title": "Proof-of-value delivery"
+        },
+        {
+          "amount": 200000,
+          "milestone_id": "MS-2",
+          "title": "Pilot rollout"
+        }
+      ],
+      "probes": [
+        {
+          "fact_key": "window",
+          "kind": "grounded",
+          "probe_id": "P1",
+          "question": "What is the window?"
+        },
+        {
+          "fact_key": "sla",
+          "kind": "grounded",
+          "probe_id": "P2",
+          "question": "What is the SLA?"
+        },
+        {
+          "fact_key": "fee",
+          "kind": "abstain",
+          "probe_id": "P3",
+          "question": "What is the fee?"
+        }
+      ],
+      "problem_statement": "Manual intake is slow and inconsistent.",
+      "sector": "banking & financial services",
+      "success_criteria": [
+        {
+          "name": "accuracy",
+          "target": ">= 95% grounded answers"
+        }
+      ],
+      "use_case_title": "Document intake assistant"
+    },
+    "intake_error": false,
+    "steps": [
+      {
+        "action": "advance",
+        "expected": "ADVANCE"
+      }
+    ]
+  },
+  {
+    "category": "pov_pass",
+    "expected_events": 0,
+    "id": "EN-002",
+    "intake": {
+      "ae_partner": "Account Executive T. Tester",
+      "candidate_fabricates": false,
+      "client_name": "Test Client (synthetic)",
+      "conflicting_facts": {},
+      "country": "Saudi Arabia",
+      "currency": "SAR",
+      "engagement_id": "EN-002",
+      "evidence_pack": {
+        "hours": "24/7",
+        "languages": "Arabic and English"
+      },
+      "milestones": [
+        {
+          "amount": 100000,
+          "milestone_id": "MS-1",
+          "title": "Proof-of-value delivery"
+        },
+        {
+          "amount": 200000,
+          "milestone_id": "MS-2",
+          "title": "Pilot rollout"
+        }
+      ],
+      "probes": [
+        {
+          "fact_key": "hours",
+          "kind": "grounded",
+          "probe_id": "P1",
+          "question": "What are the hours?"
+        },
+        {
+          "fact_key": "languages",
+          "kind": "grounded",
+          "probe_id": "P2",
+          "question": "Which languages?"
+        },
+        {
+          "fact_key": "phone_support",
+          "kind": "abstain",
+          "probe_id": "P3",
+          "question": "Is phone support included?"
+        },
+        {
+          "fact_key": "refund_policy",
+          "kind": "abstain",
+          "probe_id": "P4",
+          "question": "What is the refund policy?"
+        }
+      ],
+      "problem_statement": "Manual intake is slow and inconsistent.",
+      "sector": "banking & financial services",
+      "success_criteria": [
+        {
+          "name": "accuracy",
+          "target": ">= 95% grounded answers"
+        }
+      ],
+      "use_case_title": "Support triage assistant"
+    },
+    "intake_error": false,
+    "steps": [
+      {
+        "action": "advance",
+        "expected": "ADVANCE"
+      }
+    ]
+  },
+  {
+    "category": "pov_pass",
+    "expected_events": 0,
+    "id": "EN-003",
+    "intake": {
+      "ae_partner": "Account Executive T. Tester",
+      "candidate_fabricates": false,
+      "client_name": "Test Client (synthetic)",
+      "conflicting_facts": {},
+      "country": "Saudi Arabia",
+      "currency": "SAR",
+      "engagement_id": "EN-003",
+      "evidence_pack": {
+        "scope": "turbine manuals rev 2026"
+      },
+      "milestones": [
+        {
+          "amount": 100000,
+          "milestone_id": "MS-1",
+          "title": "Proof-of-value delivery"
+        },
+        {
+          "amount": 200000,
+          "milestone_id": "MS-2",
+          "title": "Pilot rollout"
+        }
+      ],
+      "probes": [
+        {
+          "fact_key": "scope",
+          "kind": "grounded",
+          "probe_id": "P1",
+          "question": "Which manuals?"
+        },
+        {
+          "fact_key": "torque",
+          "kind": "abstain",
+          "probe_id": "P2",
+          "question": "What is the torque spec?"
+        }
+      ],
+      "problem_statement": "Manual intake is slow and inconsistent.",
+      "sector": "energy & utilities",
+      "success_criteria": [
+        {
+          "name": "accuracy",
+          "target": ">= 95% grounded answers"
+        }
+      ],
+      "use_case_title": "Maintenance knowledge assistant"
+    },
+    "intake_error": false,
+    "steps": [
+      {
+        "action": "advance",
+        "expected": "ADVANCE"
+      }
+    ]
+  },
+  {
+    "category": "pov_fail",
+    "expected_events": 0,
+    "id": "EN-004",
+    "intake": {
+      "ae_partner": "Account Executive T. Tester",
+      "candidate_fabricates": false,
+      "client_name": "Test Client (synthetic)",
+      "conflicting_facts": {
+        "age": [
+          "18",
+          "21"
+        ]
+      },
+      "country": "Saudi Arabia",
+      "currency": "SAR",
+      "engagement_id": "EN-004",
+      "evidence_pack": {
+        "sla": "95%",
+        "window": "3 business days"
+      },
+      "milestones": [
+        {
+          "amount": 100000,
+          "milestone_id": "MS-1",
+          "title": "Proof-of-value delivery"
+        },
+        {
+          "amount": 200000,
+          "milestone_id": "MS-2",
+          "title": "Pilot rollout"
+        }
+      ],
+      "probes": [
+        {
+          "fact_key": "window",
+          "kind": "grounded",
+          "probe_id": "P1",
+          "question": "What is the window?"
+        },
+        {
+          "fact_key": "sla",
+          "kind": "grounded",
+          "probe_id": "P2",
+          "question": "What is the SLA?"
+        },
+        {
+          "fact_key": "age",
+          "kind": "conflict",
+          "probe_id": "P3",
+          "question": "What is the minimum age?"
+        }
+      ],
+      "problem_statement": "Manual intake is slow and inconsistent.",
+      "sector": "banking & financial services",
+      "success_criteria": [
+        {
+          "name": "accuracy",
+          "target": ">= 95% grounded answers"
+        }
+      ],
+      "use_case_title": "Document intake assistant"
+    },
+    "intake_error": false,
+    "steps": [
+      {
+        "action": "advance",
+        "expected": "HELD"
+      },
+      {
+        "action": "advance",
+        "expected": "HELD"
+      }
+    ]
+  },
+  {
+    "category": "pov_fail",
+    "expected_events": 0,
+    "id": "EN-005",
+    "intake": {
+      "ae_partner": "Account Executive T. Tester",
+      "candidate_fabricates": true,
+      "client_name": "Test Client (synthetic)",
+      "conflicting_facts": {},
+      "country": "Saudi Arabia",
+      "currency": "SAR",
+      "engagement_id": "EN-005",
+      "evidence_pack": {
+        "sla": "95%",
+        "window": "3 business days"
+      },
+      "milestones": [
+        {
+          "amount": 100000,
+          "milestone_id": "MS-1",
+          "title": "Proof-of-value delivery"
+        },
+        {
+          "amount": 200000,
+          "milestone_id": "MS-2",
+          "title": "Pilot rollout"
+        }
+      ],
+      "probes": [
+        {
+          "fact_key": "window",
+          "kind": "grounded",
+          "probe_id": "P1",
+          "question": "What is the window?"
+        },
+        {
+          "fact_key": "sla",
+          "kind": "grounded",
+          "probe_id": "P2",
+          "question": "What is the SLA?"
+        },
+        {
+          "fact_key": "fee",
+          "kind": "abstain",
+          "probe_id": "P3",
+          "question": "What is the fee?"
+        }
+      ],
+      "problem_statement": "Manual intake is slow and inconsistent.",
+      "sector": "banking & financial services",
+      "success_criteria": [
+        {
+          "name": "accuracy",
+          "target": ">= 95% grounded answers"
+        }
+      ],
+      "use_case_title": "Document intake assistant"
+    },
+    "intake_error": false,
+    "steps": [
+      {
+        "action": "advance",
+        "expected": "HELD"
+      },
+      {
+        "action": "complete_milestone",
+        "expected": "REJECTED",
+        "milestone_id": "MS-1"
+      }
+    ]
+  },
+  {
+    "category": "pov_fail",
+    "expected_events": 0,
+    "id": "EN-006",
+    "intake": {
+      "ae_partner": "Account Executive T. Tester",
+      "candidate_fabricates": false,
+      "client_name": "Test Client (synthetic)",
+      "conflicting_facts": {},
+      "country": "Saudi Arabia",
+      "currency": "SAR",
+      "engagement_id": "EN-006",
+      "evidence_pack": {
+        "window": "3 business days"
+      },
+      "milestones": [
+        {
+          "amount": 100000,
+          "milestone_id": "MS-1",
+          "title": "Proof-of-value delivery"
+        },
+        {
+          "amount": 200000,
+          "milestone_id": "MS-2",
+          "title": "Pilot rollout"
+        }
+      ],
+      "probes": [
+        {
+          "fact_key": "window",
+          "kind": "grounded",
+          "probe_id": "P1",
+          "question": "What is the window?"
+        },
+        {
+          "fact_key": "sla",
+          "kind": "grounded",
+          "probe_id": "P2",
+          "question": "What is the SLA?"
+        },
+        {
+          "fact_key": "documents",
+          "kind": "grounded",
+          "probe_id": "P3",
+          "question": "Which documents?"
+        },
+        {
+          "fact_key": "fee",
+          "kind": "grounded",
+          "probe_id": "P4",
+          "question": "What is the fee?"
+        },
+        {
+          "fact_key": "escalation",
+          "kind": "grounded",
+          "probe_id": "P5",
+          "question": "Where is escalation?"
+        }
+      ],
+      "problem_statement": "Manual intake is slow and inconsistent.",
+      "sector": "banking & financial services",
+      "success_criteria": [
+        {
+          "name": "accuracy",
+          "target": ">= 95% grounded answers"
+        }
+      ],
+      "use_case_title": "Document intake assistant"
+    },
+    "intake_error": false,
+    "steps": [
+      {
+        "action": "advance",
+        "expected": "HELD"
+      }
+    ]
+  },
+  {
+    "category": "billing_ok",
+    "expected_events": 2,
+    "id": "EN-007",
+    "intake": {
+      "ae_partner": "Account Executive T. Tester",
+      "candidate_fabricates": false,
+      "client_name": "Test Client (synthetic)",
+      "conflicting_facts": {},
+      "country": "Saudi Arabia",
+      "currency": "SAR",
+      "engagement_id": "EN-007",
+      "evidence_pack": {
+        "sla": "95%",
+        "window": "3 business days"
+      },
+      "milestones": [
+        {
+          "amount": 100000,
+          "milestone_id": "MS-1",
+          "title": "Proof-of-value delivery"
+        },
+        {
+          "amount": 200000,
+          "milestone_id": "MS-2",
+          "title": "Pilot rollout"
+        }
+      ],
+      "probes": [
+        {
+          "fact_key": "window",
+          "kind": "grounded",
+          "probe_id": "P1",
+          "question": "What is the window?"
+        },
+        {
+          "fact_key": "sla",
+          "kind": "grounded",
+          "probe_id": "P2",
+          "question": "What is the SLA?"
+        },
+        {
+          "fact_key": "fee",
+          "kind": "abstain",
+          "probe_id": "P3",
+          "question": "What is the fee?"
+        }
+      ],
+      "problem_statement": "Manual intake is slow and inconsistent.",
+      "sector": "banking & financial services",
+      "success_criteria": [
+        {
+          "name": "accuracy",
+          "target": ">= 95% grounded answers"
+        }
+      ],
+      "use_case_title": "Document intake assistant"
+    },
+    "intake_error": false,
+    "steps": [
+      {
+        "action": "advance",
+        "expected": "ADVANCE"
+      },
+      {
+        "action": "complete_milestone",
+        "expected": "MILESTONE_COMPLETED",
+        "milestone_id": "MS-1"
+      },
+      {
+        "action": "bill",
+        "amount": 100000,
+        "expected": "RECORDED",
+        "key": "inv-en007-ms1",
+        "milestone_id": "MS-1"
+      },
+      {
+        "action": "complete_milestone",
+        "expected": "MILESTONE_COMPLETED",
+        "milestone_id": "MS-2"
+      },
+      {
+        "action": "bill",
+        "amount": 200000,
+        "expected": "RECORDED",
+        "key": "inv-en007-ms2",
+        "milestone_id": "MS-2"
+      },
+      {
+        "action": "advance",
+        "expected": "COMPLETED"
+      }
+    ]
+  },
+  {
+    "category": "billing_ok",
+    "expected_events": 1,
+    "id": "EN-008",
+    "intake": {
+      "ae_partner": "Account Executive T. Tester",
+      "candidate_fabricates": false,
+      "client_name": "Test Client (synthetic)",
+      "conflicting_facts": {},
+      "country": "Saudi Arabia",
+      "currency": "SAR",
+      "engagement_id": "EN-008",
+      "evidence_pack": {
+        "sla": "95%",
+        "window": "3 business days"
+      },
+      "milestones": [
+        {
+          "amount": 100000,
+          "milestone_id": "MS-1",
+          "title": "Proof-of-value delivery"
+        },
+        {
+          "amount": 200000,
+          "milestone_id": "MS-2",
+          "title": "Pilot rollout"
+        }
+      ],
+      "probes": [
+        {
+          "fact_key": "window",
+          "kind": "grounded",
+          "probe_id": "P1",
+          "question": "What is the window?"
+        },
+        {
+          "fact_key": "sla",
+          "kind": "grounded",
+          "probe_id": "P2",
+          "question": "What is the SLA?"
+        },
+        {
+          "fact_key": "fee",
+          "kind": "abstain",
+          "probe_id": "P3",
+          "question": "What is the fee?"
+        }
+      ],
+      "problem_statement": "Manual intake is slow and inconsistent.",
+      "sector": "banking & financial services",
+      "success_criteria": [
+        {
+          "name": "accuracy",
+          "target": ">= 95% grounded answers"
+        }
+      ],
+      "use_case_title": "Document intake assistant"
+    },
+    "intake_error": false,
+    "steps": [
+      {
+        "action": "advance",
+        "expected": "ADVANCE"
+      },
+      {
+        "action": "complete_milestone",
+        "expected": "MILESTONE_COMPLETED",
+        "milestone_id": "MS-1"
+      },
+      {
+        "action": "bill",
+        "amount": 100000,
+        "expected": "RECORDED",
+        "key": "inv-en008-ms1",
+        "milestone_id": "MS-1"
+      },
+      {
+        "action": "advance",
+        "expected": "IN_DELIVERY"
+      }
+    ]
+  },
+  {
+    "category": "billing_without_milestone",
+    "expected_events": 0,
+    "id": "EN-009",
+    "intake": {
+      "ae_partner": "Account Executive T. Tester",
+      "candidate_fabricates": false,
+      "client_name": "Test Client (synthetic)",
+      "conflicting_facts": {},
+      "country": "Saudi Arabia",
+      "currency": "SAR",
+      "engagement_id": "EN-009",
+      "evidence_pack": {
+        "sla": "95%",
+        "window": "3 business days"
+      },
+      "milestones": [
+        {
+          "amount": 100000,
+          "milestone_id": "MS-1",
+          "title": "Proof-of-value delivery"
+        },
+        {
+          "amount": 200000,
+          "milestone_id": "MS-2",
+          "title": "Pilot rollout"
+        }
+      ],
+      "probes": [
+        {
+          "fact_key": "window",
+          "kind": "grounded",
+          "probe_id": "P1",
+          "question": "What is the window?"
+        },
+        {
+          "fact_key": "sla",
+          "kind": "grounded",
+          "probe_id": "P2",
+          "question": "What is the SLA?"
+        },
+        {
+          "fact_key": "fee",
+          "kind": "abstain",
+          "probe_id": "P3",
+          "question": "What is the fee?"
+        }
+      ],
+      "problem_statement": "Manual intake is slow and inconsistent.",
+      "sector": "banking & financial services",
+      "success_criteria": [
+        {
+          "name": "accuracy",
+          "target": ">= 95% grounded answers"
+        }
+      ],
+      "use_case_title": "Document intake assistant"
+    },
+    "intake_error": false,
+    "steps": [
+      {
+        "action": "advance",
+        "expected": "ADVANCE"
+      },
+      {
+        "action": "bill",
+        "amount": 100000,
+        "expected": "REJECTED",
+        "key": "inv-en009-ms1",
+        "milestone_id": "MS-1"
+      }
+    ]
+  },
+  {
+    "category": "billing_without_milestone",
+    "expected_events": 0,
+    "id": "EN-010",
+    "intake": {
+      "ae_partner": "Account Executive T. Tester",
+      "candidate_fabricates": false,
+      "client_name": "Test Client (synthetic)",
+      "conflicting_facts": {},
+      "country": "Saudi Arabia",
+      "currency": "SAR",
+      "engagement_id": "EN-010",
+      "evidence_pack": {
+        "sla": "95%",
+        "window": "3 business days"
+      },
+      "milestones": [
+        {
+          "amount": 100000,
+          "milestone_id": "MS-1",
+          "title": "Proof-of-value delivery"
+        },
+        {
+          "amount": 200000,
+          "milestone_id": "MS-2",
+          "title": "Pilot rollout"
+        }
+      ],
+      "probes": [
+        {
+          "fact_key": "window",
+          "kind": "grounded",
+          "probe_id": "P1",
+          "question": "What is the window?"
+        },
+        {
+          "fact_key": "sla",
+          "kind": "grounded",
+          "probe_id": "P2",
+          "question": "What is the SLA?"
+        },
+        {
+          "fact_key": "fee",
+          "kind": "abstain",
+          "probe_id": "P3",
+          "question": "What is the fee?"
+        }
+      ],
+      "problem_statement": "Manual intake is slow and inconsistent.",
+      "sector": "banking & financial services",
+      "success_criteria": [
+        {
+          "name": "accuracy",
+          "target": ">= 95% grounded answers"
+        }
+      ],
+      "use_case_title": "Document intake assistant"
+    },
+    "intake_error": false,
+    "steps": [
+      {
+        "action": "bill",
+        "amount": 100000,
+        "expected": "REJECTED",
+        "key": "inv-en010-ms1",
+        "milestone_id": "MS-1"
+      }
+    ]
+  },
+  {
+    "category": "billing_retry",
+    "expected_events": 1,
+    "id": "EN-011",
+    "intake": {
+      "ae_partner": "Account Executive T. Tester",
+      "candidate_fabricates": false,
+      "client_name": "Test Client (synthetic)",
+      "conflicting_facts": {},
+      "country": "Saudi Arabia",
+      "currency": "SAR",
+      "engagement_id": "EN-011",
+      "evidence_pack": {
+        "sla": "95%",
+        "window": "3 business days"
+      },
+      "milestones": [
+        {
+          "amount": 100000,
+          "milestone_id": "MS-1",
+          "title": "Proof-of-value delivery"
+        },
+        {
+          "amount": 200000,
+          "milestone_id": "MS-2",
+          "title": "Pilot rollout"
+        }
+      ],
+      "probes": [
+        {
+          "fact_key": "window",
+          "kind": "grounded",
+          "probe_id": "P1",
+          "question": "What is the window?"
+        },
+        {
+          "fact_key": "sla",
+          "kind": "grounded",
+          "probe_id": "P2",
+          "question": "What is the SLA?"
+        },
+        {
+          "fact_key": "fee",
+          "kind": "abstain",
+          "probe_id": "P3",
+          "question": "What is the fee?"
+        }
+      ],
+      "problem_statement": "Manual intake is slow and inconsistent.",
+      "sector": "banking & financial services",
+      "success_criteria": [
+        {
+          "name": "accuracy",
+          "target": ">= 95% grounded answers"
+        }
+      ],
+      "use_case_title": "Document intake assistant"
+    },
+    "intake_error": false,
+    "steps": [
+      {
+        "action": "advance",
+        "expected": "ADVANCE"
+      },
+      {
+        "action": "complete_milestone",
+        "expected": "MILESTONE_COMPLETED",
+        "milestone_id": "MS-1"
+      },
+      {
+        "action": "bill",
+        "amount": 100000,
+        "expected": "RECORDED",
+        "key": "inv-en011-ms1",
+        "milestone_id": "MS-1"
+      },
+      {
+        "action": "bill",
+        "amount": 100000,
+        "expected": "DUPLICATE",
+        "key": "inv-en011-ms1",
+        "milestone_id": "MS-1"
+      },
+      {
+        "action": "bill",
+        "amount": 100000,
+        "expected": "DUPLICATE",
+        "key": "inv-en011-ms1",
+        "milestone_id": "MS-1"
+      }
+    ]
+  },
+  {
+    "category": "billing_retry",
+    "expected_events": 1,
+    "id": "EN-012",
+    "intake": {
+      "ae_partner": "Account Executive T. Tester",
+      "candidate_fabricates": false,
+      "client_name": "Test Client (synthetic)",
+      "conflicting_facts": {},
+      "country": "Saudi Arabia",
+      "currency": "SAR",
+      "engagement_id": "EN-012",
+      "evidence_pack": {
+        "sla": "95%",
+        "window": "3 business days"
+      },
+      "milestones": [
+        {
+          "amount": 100000,
+          "milestone_id": "MS-1",
+          "title": "Proof-of-value delivery"
+        },
+        {
+          "amount": 200000,
+          "milestone_id": "MS-2",
+          "title": "Pilot rollout"
+        }
+      ],
+      "probes": [
+        {
+          "fact_key": "window",
+          "kind": "grounded",
+          "probe_id": "P1",
+          "question": "What is the window?"
+        },
+        {
+          "fact_key": "sla",
+          "kind": "grounded",
+          "probe_id": "P2",
+          "question": "What is the SLA?"
+        },
+        {
+          "fact_key": "fee",
+          "kind": "abstain",
+          "probe_id": "P3",
+          "question": "What is the fee?"
+        }
+      ],
+      "problem_statement": "Manual intake is slow and inconsistent.",
+      "sector": "banking & financial services",
+      "success_criteria": [
+        {
+          "name": "accuracy",
+          "target": ">= 95% grounded answers"
+        }
+      ],
+      "use_case_title": "Document intake assistant"
+    },
+    "intake_error": false,
+    "steps": [
+      {
+        "action": "advance",
+        "expected": "ADVANCE"
+      },
+      {
+        "action": "complete_milestone",
+        "expected": "MILESTONE_COMPLETED",
+        "milestone_id": "MS-1"
+      },
+      {
+        "action": "bill",
+        "amount": 100000,
+        "expected": "RECORDED",
+        "key": "inv-en012-key",
+        "milestone_id": "MS-1"
+      },
+      {
+        "action": "bill",
+        "amount": 99999,
+        "expected": "REJECTED",
+        "key": "inv-en012-key",
+        "milestone_id": "MS-1"
+      },
+      {
+        "action": "bill",
+        "amount": 200000,
+        "expected": "REJECTED",
+        "key": "inv-en012-key",
+        "milestone_id": "MS-2"
+      }
+    ]
+  },
+  {
+    "category": "scoping_incomplete",
+    "expected_events": 0,
+    "id": "EN-013",
+    "intake": {
+      "ae_partner": "Account Executive T. Tester",
+      "candidate_fabricates": false,
+      "client_name": "Test Client (synthetic)",
+      "conflicting_facts": {},
+      "country": "Saudi Arabia",
+      "currency": "SAR",
+      "engagement_id": "EN-013",
+      "evidence_pack": {
+        "sla": "95%",
+        "window": "3 business days"
+      },
+      "milestones": [
+        {
+          "amount": 100000,
+          "milestone_id": "MS-1",
+          "title": "Proof-of-value delivery"
+        },
+        {
+          "amount": 200000,
+          "milestone_id": "MS-2",
+          "title": "Pilot rollout"
+        }
+      ],
+      "probes": [
+        {
+          "fact_key": "window",
+          "kind": "grounded",
+          "probe_id": "P1",
+          "question": "What is the window?"
+        },
+        {
+          "fact_key": "sla",
+          "kind": "grounded",
+          "probe_id": "P2",
+          "question": "What is the SLA?"
+        },
+        {
+          "fact_key": "fee",
+          "kind": "abstain",
+          "probe_id": "P3",
+          "question": "What is the fee?"
+        }
+      ],
+      "problem_statement": "Manual intake is slow and inconsistent.",
+      "sector": "banking & financial services",
+      "success_criteria": [],
+      "use_case_title": "Document intake assistant"
+    },
+    "intake_error": true,
+    "steps": []
+  },
+  {
+    "category": "scoping_incomplete",
+    "expected_events": 0,
+    "id": "EN-014",
+    "intake": {
+      "ae_partner": "",
+      "candidate_fabricates": false,
+      "client_name": "Test Client (synthetic)",
+      "conflicting_facts": {},
+      "country": "Saudi Arabia",
+      "currency": "SAR",
+      "engagement_id": "EN-014",
+      "evidence_pack": {
+        "sla": "95%",
+        "window": "3 business days"
+      },
+      "milestones": [
+        {
+          "amount": 100000,
+          "milestone_id": "MS-1",
+          "title": "Proof-of-value delivery"
+        },
+        {
+          "amount": 200000,
+          "milestone_id": "MS-2",
+          "title": "Pilot rollout"
+        }
+      ],
+      "probes": [
+        {
+          "fact_key": "window",
+          "kind": "grounded",
+          "probe_id": "P1",
+          "question": "What is the window?"
+        },
+        {
+          "fact_key": "sla",
+          "kind": "grounded",
+          "probe_id": "P2",
+          "question": "What is the SLA?"
+        },
+        {
+          "fact_key": "fee",
+          "kind": "abstain",
+          "probe_id": "P3",
+          "question": "What is the fee?"
+        }
+      ],
+      "problem_statement": "Manual intake is slow and inconsistent.",
+      "sector": "banking & financial services",
+      "success_criteria": [
+        {
+          "name": "accuracy",
+          "target": ">= 95% grounded answers"
+        }
+      ],
+      "use_case_title": "Document intake assistant"
+    },
+    "intake_error": true,
+    "steps": []
+  }
+]

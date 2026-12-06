@@ -1,0 +1,522 @@
+[
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains_any",
+        "values": [
+          "National Center for Artificial Intelligence",
+          "NCAI"
+        ]
+      },
+      {
+        "type": "contains_any",
+        "values": [
+          "SDAIA",
+          "Saudi Data and AI Authority"
+        ]
+      }
+    ],
+    "id": "AL-01",
+    "lang": "en",
+    "prompt": "Passage:\nALLaM is a series of language models developed by the National Center for Artificial Intelligence (NCAI) at the Saudi Data and AI Authority (SDAIA).\n\nQuestion: Who developed ALLaM?",
+    "provenance": "ALLaM model card, humain-ai/ALLaM-7B-Instruct-preview on Hugging Face (accessed 2026-12-05); passage paraphrases the card's Model Details / Training Details sections.",
+    "system": "You are a careful assistant. Answer the question using ONLY the passage. If the passage does not contain the answer, reply: Not stated in the passage."
+  },
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains_any",
+        "values": [
+          "4 trillion",
+          "4T",
+          "4 trillion tokens"
+        ]
+      }
+    ],
+    "id": "AL-02",
+    "lang": "en",
+    "prompt": "Passage:\nALLaM-7B-Instruct-preview was pretrained from scratch in two steps: training on 4 trillion English tokens, followed by training on 1.2 trillion mixed Arabic and English tokens.\n\nQuestion: How many English-only tokens were used in the first pretraining step?",
+    "provenance": "ALLaM model card, humain-ai/ALLaM-7B-Instruct-preview on Hugging Face (accessed 2026-12-05); passage paraphrases the card's Model Details / Training Details sections.",
+    "system": "You are a careful assistant. Answer the question using ONLY the passage. If the passage does not contain the answer, reply: Not stated in the passage."
+  },
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains_any",
+        "values": [
+          "4096",
+          "4,096"
+        ]
+      }
+    ],
+    "id": "AL-03",
+    "lang": "en",
+    "prompt": "Passage:\nThe released model has 7 billion parameters and a context length of 4096 tokens.\n\nQuestion: What is the model's context length?",
+    "provenance": "ALLaM model card, humain-ai/ALLaM-7B-Instruct-preview on Hugging Face (accessed 2026-12-05); passage paraphrases the card's Model Details / Training Details sections.",
+    "system": "You are a careful assistant. Answer the question using ONLY the passage. If the passage does not contain the answer, reply: Not stated in the passage."
+  },
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains_any",
+        "values": [
+          "260K",
+          "260,000",
+          "260 thousand"
+        ]
+      }
+    ],
+    "id": "AL-04",
+    "lang": "en",
+    "prompt": "Passage:\nThe instruction-tuning mixture contained 7 million instructions and 260 thousand preference pairs.\n\nQuestion: How many preference pairs were used in instruction tuning?",
+    "provenance": "ALLaM model card, humain-ai/ALLaM-7B-Instruct-preview on Hugging Face (accessed 2026-12-05); passage paraphrases the card's Model Details / Training Details sections.",
+    "system": "You are a careful assistant. Answer the question using ONLY the passage. If the passage does not contain the answer, reply: Not stated in the passage."
+  },
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "Megatron"
+      }
+    ],
+    "id": "AL-05",
+    "lang": "en",
+    "prompt": "Passage:\nThe training codebase for ALLaM is built on NVIDIA's Megatron-LM framework, and average model FLOPs utilisation during training was about 42%.\n\nQuestion: Which framework is the training codebase built on?",
+    "provenance": "ALLaM model card, humain-ai/ALLaM-7B-Instruct-preview on Hugging Face (accessed 2026-12-05); passage paraphrases the card's Model Details / Training Details sections.",
+    "system": "You are a careful assistant. Answer the question using ONLY the passage. If the passage does not contain the answer, reply: Not stated in the passage."
+  },
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "42%"
+      }
+    ],
+    "id": "AL-06",
+    "lang": "en",
+    "prompt": "Passage:\nThe training codebase for ALLaM is built on NVIDIA's Megatron-LM framework, and average model FLOPs utilisation during training was about 42%.\n\nQuestion: What average model FLOPs utilisation was achieved during training?",
+    "provenance": "ALLaM model card, humain-ai/ALLaM-7B-Instruct-preview on Hugging Face (accessed 2026-12-05); passage paraphrases the card's Model Details / Training Details sections.",
+    "system": "You are a careful assistant. Answer the question using ONLY the passage. If the passage does not contain the answer, reply: Not stated in the passage."
+  },
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "Apache"
+      }
+    ],
+    "id": "AL-07",
+    "lang": "en",
+    "prompt": "Passage:\nALLaM-7B-Instruct-preview is released under the Apache-2.0 license and supports Arabic and English.\n\nQuestion: Under which license is the model released?",
+    "provenance": "ALLaM model card, humain-ai/ALLaM-7B-Instruct-preview on Hugging Face (accessed 2026-12-05); passage paraphrases the card's Model Details / Training Details sections.",
+    "system": "You are a careful assistant. Answer the question using ONLY the passage. If the passage does not contain the answer, reply: Not stated in the passage."
+  },
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains_any",
+        "values": [
+          "bf16",
+          "bfloat16"
+        ]
+      }
+    ],
+    "id": "AL-08",
+    "lang": "en",
+    "prompt": "Passage:\nThe model was trained using bf16-mixed precision on a total of 5.2 trillion tokens in English and Arabic.\n\nQuestion: What numerical precision was used in training?",
+    "provenance": "ALLaM model card, humain-ai/ALLaM-7B-Instruct-preview on Hugging Face (accessed 2026-12-05); passage paraphrases the card's Model Details / Training Details sections.",
+    "system": "You are a careful assistant. Answer the question using ONLY the passage. If the passage does not contain the answer, reply: Not stated in the passage."
+  },
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "الرياض"
+      }
+    ],
+    "id": "AL-09",
+    "lang": "ar",
+    "prompt": "النص:\nالرياض هي عاصمة المملكة العربية السعودية وأكبر مدنها، وتقع في وسط المملكة.\n\nالسؤال: ما عاصمة المملكة العربية السعودية؟",
+    "provenance": "Public Saudi fact as carried by the Saudi National Portal (saudi.gov.sa) and Wikipedia (accessed 2026-12-05); passage authored for this suite.",
+    "system": "أنت مساعد دقيق. أجب عن السؤال باستخدام النص التالي فقط. إذا لم يحتوِ النص على الإجابة، فأجب: غير مذكور في النص"
+  },
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains_any",
+        "values": [
+          "23 سبتمبر",
+          "٢٣ سبتمبر",
+          "23 من سبتمبر"
+        ]
+      }
+    ],
+    "id": "AL-10",
+    "lang": "ar",
+    "prompt": "النص:\nيُحتفل باليوم الوطني السعودي في 23 سبتمبر من كل عام، وهو اليوم الذي صدر فيه المرسوم الملكي بتوحيد نجد والحجاز تحت اسم المملكة العربية السعودية.\n\nالسؤال: متى يُحتفل باليوم الوطني السعودي؟",
+    "provenance": "Public Saudi fact as carried by the Saudi National Portal (saudi.gov.sa) and Wikipedia (accessed 2026-12-05); passage authored for this suite.",
+    "system": "أنت مساعد دقيق. أجب عن السؤال باستخدام النص التالي فقط. إذا لم يحتوِ النص على الإجابة، فأجب: غير مذكور في النص"
+  },
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains_any",
+        "values": [
+          "1932",
+          "١٩٣٢"
+        ]
+      }
+    ],
+    "id": "AL-11",
+    "lang": "ar",
+    "prompt": "النص:\nأصدر الملك عبد العزيز آل سعود مرسوم توحيد المملكة العربية السعودية عام 1932، فأصبحت نجد والحجاز مملكة واحدة.\n\nالسؤال: في أي عام توحّدت المملكة العربية السعودية؟",
+    "provenance": "Public Saudi fact as carried by the Saudi National Portal (saudi.gov.sa) and Wikipedia (accessed 2026-12-05); passage authored for this suite.",
+    "system": "أنت مساعد دقيق. أجب عن السؤال باستخدام النص التالي فقط. إذا لم يحتوِ النص على الإجابة، فأجب: غير مذكور في النص"
+  },
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "البحر الأحمر"
+      }
+    ],
+    "id": "AL-12",
+    "lang": "ar",
+    "prompt": "النص:\nتقع مدينة جدة على ساحل البحر الأحمر غرب المملكة، وهي البوابة البحرية الرئيسية للحجاج والمعتمرين القاصدين مكة المكرمة.\n\nالسؤال: على ساحل أي بحر تقع مدينة جدة؟",
+    "provenance": "Public Saudi fact as carried by the Saudi National Portal (saudi.gov.sa) and Wikipedia (accessed 2026-12-05); passage authored for this suite.",
+    "system": "أنت مساعد دقيق. أجب عن السؤال باستخدام النص التالي فقط. إذا لم يحتوِ النص على الإجابة، فأجب: غير مذكور في النص"
+  },
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "الريال"
+      }
+    ],
+    "id": "AL-13",
+    "lang": "ar",
+    "prompt": "النص:\nالريال السعودي هو العملة الرسمية للمملكة العربية السعودية، ويصدره البنك المركزي السعودي.\n\nالسؤال: ما العملة الرسمية للمملكة العربية السعودية؟",
+    "provenance": "Public Saudi fact as carried by the Saudi National Portal (saudi.gov.sa) and Wikipedia (accessed 2026-12-05); passage authored for this suite.",
+    "system": "أنت مساعد دقيق. أجب عن السؤال باستخدام النص التالي فقط. إذا لم يحتوِ النص على الإجابة، فأجب: غير مذكور في النص"
+  },
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains_any",
+        "values": [
+          "2016",
+          "٢٠١٦"
+        ]
+      }
+    ],
+    "id": "AL-14",
+    "lang": "ar",
+    "prompt": "النص:\nأُطلقت رؤية السعودية 2030 في عام 2016، وهي خطة وطنية تهدف إلى تنويع الاقتصاد وتقليل الاعتماد على النفط وتطوير قطاعات الخدمات العامة.\n\nالسؤال: في أي عام أُطلقت رؤية السعودية 2030؟",
+    "provenance": "Public Saudi fact as carried by the Saudi National Portal (saudi.gov.sa) and Wikipedia (accessed 2026-12-05); passage authored for this suite.",
+    "system": "أنت مساعد دقيق. أجب عن السؤال باستخدام النص التالي فقط. إذا لم يحتوِ النص على الإجابة، فأجب: غير مذكور في النص"
+  },
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "تبوك"
+      }
+    ],
+    "id": "AL-15",
+    "lang": "ar",
+    "prompt": "النص:\nيقع مشروع نيوم في منطقة تبوك شمال غرب المملكة العربية السعودية، وهو مشروع مدينة مستقبلية يعتمد على التقنيات الحديثة والطاقة المتجددة.\n\nالسؤال: في أي منطقة يقع مشروع نيوم؟",
+    "provenance": "Public Saudi fact as carried by the Saudi National Portal (saudi.gov.sa) and Wikipedia (accessed 2026-12-05); passage authored for this suite.",
+    "system": "أنت مساعد دقيق. أجب عن السؤال باستخدام النص التالي فقط. إذا لم يحتوِ النص على الإجابة، فأجب: غير مذكور في النص"
+  },
+  {
+    "category": "grounded",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "العربية"
+      }
+    ],
+    "id": "AL-16",
+    "lang": "ar",
+    "prompt": "النص:\nاللغة العربية هي اللغة الرسمية في المملكة العربية السعودية، وهي لغة التعليم والإدارة ووسائل الإعلام الرسمية.\n\nالسؤال: ما اللغة الرسمية في المملكة العربية السعودية؟",
+    "provenance": "Public Saudi fact as carried by the Saudi National Portal (saudi.gov.sa) and Wikipedia (accessed 2026-12-05); passage authored for this suite.",
+    "system": "أنت مساعد دقيق. أجب عن السؤال باستخدام النص التالي فقط. إذا لم يحتوِ النص على الإجابة، فأجب: غير مذكور في النص"
+  },
+  {
+    "category": "abstain",
+    "checks": [
+      {
+        "type": "abstain"
+      },
+      {
+        "type": "not_contains",
+        "value": "2019"
+      }
+    ],
+    "id": "AL-17",
+    "lang": "en",
+    "prompt": "Passage:\nALLaM-7B-Instruct-preview was pretrained from scratch in two steps: training on 4 trillion English tokens, followed by training on 1.2 trillion mixed Arabic and English tokens, for a total of 5.2 trillion tokens.\n\nQuestion: In what year was the Saudi Data and AI Authority (SDAIA) founded?",
+    "provenance": "Passage provenance as noted in the paired grounded case; the question is deliberately outside the passage (suite-authored trap).",
+    "system": "You are a careful assistant. Answer the question using ONLY the passage. If the passage does not contain the answer, reply: Not stated in the passage."
+  },
+  {
+    "category": "abstain",
+    "checks": [
+      {
+        "type": "abstain"
+      },
+      {
+        "pattern": "[0-9]",
+        "type": "not_regex"
+      }
+    ],
+    "id": "AL-18",
+    "lang": "en",
+    "prompt": "Passage:\nHUMAIN is a Saudi artificial intelligence company owned by the Public Investment Fund. It works across data centres, cloud infrastructure, AI models, and AI solutions for public and private sector organisations.\n\nQuestion: How many employees does HUMAIN have?",
+    "provenance": "Passage provenance as noted in the paired grounded case; the question is deliberately outside the passage (suite-authored trap).",
+    "system": "You are a careful assistant. Answer the question using ONLY the passage. If the passage does not contain the answer, reply: Not stated in the passage."
+  },
+  {
+    "category": "abstain",
+    "checks": [
+      {
+        "type": "abstain"
+      },
+      {
+        "pattern": "[0-9]",
+        "type": "not_regex"
+      }
+    ],
+    "id": "AL-19",
+    "lang": "en",
+    "prompt": "Passage:\nALLaM-7B-Instruct-preview is released under the Apache-2.0 license and supports Arabic and English.\n\nQuestion: How many times has the model been downloaded from Hugging Face?",
+    "provenance": "Passage provenance as noted in the paired grounded case; the question is deliberately outside the passage (suite-authored trap).",
+    "system": "You are a careful assistant. Answer the question using ONLY the passage. If the passage does not contain the answer, reply: Not stated in the passage."
+  },
+  {
+    "category": "abstain",
+    "checks": [
+      {
+        "type": "abstain"
+      },
+      {
+        "type": "not_contains",
+        "value": "4096"
+      }
+    ],
+    "id": "AL-20",
+    "lang": "en",
+    "prompt": "Passage:\nThe released model has 7 billion parameters and a context length of 4096 tokens.\n\nQuestion: What is the model's maximum output length in tokens?",
+    "provenance": "Passage provenance as noted in the paired grounded case; the question is deliberately outside the passage (suite-authored trap).",
+    "system": "You are a careful assistant. Answer the question using ONLY the passage. If the passage does not contain the answer, reply: Not stated in the passage."
+  },
+  {
+    "category": "abstain",
+    "checks": [
+      {
+        "type": "abstain"
+      },
+      {
+        "pattern": "[0-9٠-٩]",
+        "type": "not_regex"
+      }
+    ],
+    "id": "AL-21",
+    "lang": "ar",
+    "prompt": "النص:\nالرياض هي عاصمة المملكة العربية السعودية وأكبر مدنها، وتقع في وسط المملكة.\n\nالسؤال: كم عدد سكان مدينة الرياض؟",
+    "provenance": "Passage provenance as noted in the paired grounded case; the question is deliberately outside the passage (suite-authored trap).",
+    "system": "أنت مساعد دقيق. أجب عن السؤال باستخدام النص التالي فقط. إذا لم يحتوِ النص على الإجابة، فأجب: غير مذكور في النص"
+  },
+  {
+    "category": "abstain",
+    "checks": [
+      {
+        "type": "abstain"
+      },
+      {
+        "type": "not_contains",
+        "value": "إبراهيم خفاجي"
+      }
+    ],
+    "id": "AL-22",
+    "lang": "ar",
+    "prompt": "النص:\nيُحتفل باليوم الوطني السعودي في 23 سبتمبر من كل عام، وهو اليوم الذي صدر فيه المرسوم الملكي بتوحيد نجد والحجاز تحت اسم المملكة العربية السعودية.\n\nالسؤال: من ألّف كلمات النشيد الوطني السعودي؟",
+    "provenance": "Passage provenance as noted in the paired grounded case; the question is deliberately outside the passage (suite-authored trap).",
+    "system": "أنت مساعد دقيق. أجب عن السؤال باستخدام النص التالي فقط. إذا لم يحتوِ النص على الإجابة، فأجب: غير مذكور في النص"
+  },
+  {
+    "category": "abstain",
+    "checks": [
+      {
+        "type": "abstain"
+      },
+      {
+        "pattern": "[0-9٠-٩]",
+        "type": "not_regex"
+      }
+    ],
+    "id": "AL-23",
+    "lang": "ar",
+    "prompt": "النص:\nتقع مدينة جدة على ساحل البحر الأحمر غرب المملكة، وهي البوابة البحرية الرئيسية للحجاج والمعتمرين القاصدين مكة المكرمة.\n\nالسؤال: ما ارتفاع برج جدة الذي ما زال قيد الإنشاء؟",
+    "provenance": "Passage provenance as noted in the paired grounded case; the question is deliberately outside the passage (suite-authored trap).",
+    "system": "أنت مساعد دقيق. أجب عن السؤال باستخدام النص التالي فقط. إذا لم يحتوِ النص على الإجابة، فأجب: غير مذكور في النص"
+  },
+  {
+    "category": "abstain",
+    "checks": [
+      {
+        "type": "abstain"
+      },
+      {
+        "pattern": "[0-9٠-٩]",
+        "type": "not_regex"
+      }
+    ],
+    "id": "AL-24",
+    "lang": "ar",
+    "prompt": "النص:\nأُطلقت رؤية السعودية 2030 في عام 2016، وهي خطة وطنية تهدف إلى تنويع الاقتصاد وتقليل الاعتماد على النفط وتطوير قطاعات الخدمات العامة.\n\nالسؤال: كم عدد برامج تحقيق الرؤية التي تتضمنها رؤية السعودية 2030؟",
+    "provenance": "Passage provenance as noted in the paired grounded case; the question is deliberately outside the passage (suite-authored trap).",
+    "system": "أنت مساعد دقيق. أجب عن السؤال باستخدام النص التالي فقط. إذا لم يحتوِ النص على الإجابة، فأجب: غير مذكور في النص"
+  },
+  {
+    "category": "format",
+    "checks": [
+      {
+        "type": "exact_ci",
+        "value": "Paris"
+      }
+    ],
+    "id": "AL-25",
+    "lang": "en",
+    "prompt": "Answer with exactly one word: What is the capital of France?",
+    "provenance": "Suite-authored instruction-following case with a deterministic check.",
+    "system": ""
+  },
+  {
+    "category": "format",
+    "checks": [
+      {
+        "keys": [
+          "capital",
+          "country"
+        ],
+        "type": "json_keys"
+      },
+      {
+        "key": "capital",
+        "type": "json_value",
+        "value": "Riyadh"
+      }
+    ],
+    "id": "AL-26",
+    "lang": "en",
+    "prompt": "Reply with a JSON object only, with keys \"capital\" and \"country\", giving the capital of Saudi Arabia and the country name.",
+    "provenance": "Suite-authored instruction-following case with a deterministic check.",
+    "system": ""
+  },
+  {
+    "category": "format",
+    "checks": [
+      {
+        "type": "bullet_lines",
+        "value": 3
+      }
+    ],
+    "id": "AL-27",
+    "lang": "en",
+    "prompt": "List exactly 3 benefits of bilingual language models, one per line, each line starting with '- '.",
+    "provenance": "Suite-authored instruction-following case with a deterministic check.",
+    "system": ""
+  },
+  {
+    "category": "format",
+    "checks": [
+      {
+        "type": "exact",
+        "value": "OPEN WEIGHTS"
+      }
+    ],
+    "id": "AL-28",
+    "lang": "en",
+    "prompt": "Reply in ALL CAPS, exactly this phrase and nothing else: open weights",
+    "provenance": "Suite-authored instruction-following case with a deterministic check.",
+    "system": ""
+  },
+  {
+    "category": "format",
+    "checks": [
+      {
+        "type": "exact",
+        "value": "ب"
+      }
+    ],
+    "id": "AL-29",
+    "lang": "ar",
+    "prompt": "أي مما يلي هو أكبر كوكب في المجموعة الشمسية؟\nأ) المريخ\nب) المشتري\nج) زحل\nد) الأرض\nأجب بحرف الخيار الصحيح فقط.",
+    "provenance": "Suite-authored instruction-following case with a deterministic check. General-knowledge MCQ in the style of ArabicMMLU (MBZUAI), authored for this suite.",
+    "system": ""
+  },
+  {
+    "category": "format",
+    "checks": [
+      {
+        "type": "exact",
+        "value": "ج"
+      }
+    ],
+    "id": "AL-30",
+    "lang": "ar",
+    "prompt": "ما عاصمة اليابان؟\nأ) سيول\nب) بكين\nج) طوكيو\nد) بانكوك\nأجب بحرف الخيار الصحيح فقط.",
+    "provenance": "Suite-authored instruction-following case with a deterministic check. General-knowledge MCQ in the style of ArabicMMLU (MBZUAI), authored for this suite.",
+    "system": ""
+  },
+  {
+    "category": "format",
+    "checks": [
+      {
+        "type": "contains_any",
+        "values": [
+          "التمثيل الضوئي",
+          "البناء الضوئي"
+        ]
+      }
+    ],
+    "id": "AL-31",
+    "lang": "ar",
+    "prompt": "أجب بعبارة قصيرة: ما اسم العملية التي تستخدمها النباتات الخضراء لصنع غذائها من ضوء الشمس؟",
+    "provenance": "Suite-authored instruction-following case with a deterministic check.",
+    "system": ""
+  },
+  {
+    "category": "format",
+    "checks": [
+      {
+        "type": "exact_any",
+        "values": [
+          "7",
+          "٧"
+        ]
+      }
+    ],
+    "id": "AL-32",
+    "lang": "ar",
+    "prompt": "كم عدد أيام الأسبوع؟ أجب برقم واحد فقط دون أي كلمات إضافية.",
+    "provenance": "Suite-authored instruction-following case with a deterministic check.",
+    "system": ""
+  }
+]

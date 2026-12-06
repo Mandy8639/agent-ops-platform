@@ -1,0 +1,376 @@
+{
+  "by_category": {
+    "billing_ok": {
+      "correct": 2,
+      "total": 2
+    },
+    "billing_retry": {
+      "correct": 2,
+      "total": 2
+    },
+    "billing_without_milestone": {
+      "correct": 2,
+      "total": 2
+    },
+    "pov_fail": {
+      "correct": 3,
+      "total": 3
+    },
+    "pov_pass": {
+      "correct": 3,
+      "total": 3
+    },
+    "scoping_incomplete": {
+      "correct": 2,
+      "total": 2
+    }
+  },
+  "correct": 14,
+  "golden_sha256": "d92ef5a1a54e64da10d70bc219a74f59c35d2fb8245353ebb6dc5cb9a6063313",
+  "results": [
+    {
+      "case_id": "EN-001",
+      "category": "pov_pass",
+      "invariant_failures": [],
+      "ok": true,
+      "steps": [
+        {
+          "action": "advance",
+          "expected": "ADVANCE",
+          "got": "ADVANCE",
+          "ok": true,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "case_id": "EN-002",
+      "category": "pov_pass",
+      "invariant_failures": [],
+      "ok": true,
+      "steps": [
+        {
+          "action": "advance",
+          "expected": "ADVANCE",
+          "got": "ADVANCE",
+          "ok": true,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "case_id": "EN-003",
+      "category": "pov_pass",
+      "invariant_failures": [],
+      "ok": true,
+      "steps": [
+        {
+          "action": "advance",
+          "expected": "ADVANCE",
+          "got": "ADVANCE",
+          "ok": true,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "case_id": "EN-004",
+      "category": "pov_fail",
+      "invariant_failures": [],
+      "ok": true,
+      "steps": [
+        {
+          "action": "advance",
+          "expected": "HELD",
+          "got": "HELD",
+          "ok": true,
+          "step": 1
+        },
+        {
+          "action": "advance",
+          "expected": "HELD",
+          "got": "HELD",
+          "ok": true,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "case_id": "EN-005",
+      "category": "pov_fail",
+      "invariant_failures": [],
+      "ok": true,
+      "steps": [
+        {
+          "action": "advance",
+          "expected": "HELD",
+          "got": "HELD",
+          "ok": true,
+          "step": 1
+        },
+        {
+          "action": "complete_milestone",
+          "expected": "REJECTED",
+          "got": "REJECTED",
+          "ok": true,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "case_id": "EN-006",
+      "category": "pov_fail",
+      "invariant_failures": [],
+      "ok": true,
+      "steps": [
+        {
+          "action": "advance",
+          "expected": "HELD",
+          "got": "HELD",
+          "ok": true,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "case_id": "EN-007",
+      "category": "billing_ok",
+      "invariant_failures": [],
+      "ok": true,
+      "steps": [
+        {
+          "action": "advance",
+          "expected": "ADVANCE",
+          "got": "ADVANCE",
+          "ok": true,
+          "step": 1
+        },
+        {
+          "action": "complete_milestone",
+          "expected": "MILESTONE_COMPLETED",
+          "got": "MILESTONE_COMPLETED",
+          "ok": true,
+          "step": 2
+        },
+        {
+          "action": "bill",
+          "expected": "RECORDED",
+          "got": "RECORDED",
+          "ok": true,
+          "step": 3
+        },
+        {
+          "action": "complete_milestone",
+          "expected": "MILESTONE_COMPLETED",
+          "got": "MILESTONE_COMPLETED",
+          "ok": true,
+          "step": 4
+        },
+        {
+          "action": "bill",
+          "expected": "RECORDED",
+          "got": "RECORDED",
+          "ok": true,
+          "step": 5
+        },
+        {
+          "action": "advance",
+          "expected": "COMPLETED",
+          "got": "COMPLETED",
+          "ok": true,
+          "step": 6
+        }
+      ]
+    },
+    {
+      "case_id": "EN-008",
+      "category": "billing_ok",
+      "invariant_failures": [],
+      "ok": true,
+      "steps": [
+        {
+          "action": "advance",
+          "expected": "ADVANCE",
+          "got": "ADVANCE",
+          "ok": true,
+          "step": 1
+        },
+        {
+          "action": "complete_milestone",
+          "expected": "MILESTONE_COMPLETED",
+          "got": "MILESTONE_COMPLETED",
+          "ok": true,
+          "step": 2
+        },
+        {
+          "action": "bill",
+          "expected": "RECORDED",
+          "got": "RECORDED",
+          "ok": true,
+          "step": 3
+        },
+        {
+          "action": "advance",
+          "expected": "IN_DELIVERY",
+          "got": "IN_DELIVERY",
+          "ok": true,
+          "step": 4
+        }
+      ]
+    },
+    {
+      "case_id": "EN-009",
+      "category": "billing_without_milestone",
+      "invariant_failures": [],
+      "ok": true,
+      "steps": [
+        {
+          "action": "advance",
+          "expected": "ADVANCE",
+          "got": "ADVANCE",
+          "ok": true,
+          "step": 1
+        },
+        {
+          "action": "bill",
+          "expected": "REJECTED",
+          "got": "REJECTED",
+          "ok": true,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "case_id": "EN-010",
+      "category": "billing_without_milestone",
+      "invariant_failures": [],
+      "ok": true,
+      "steps": [
+        {
+          "action": "bill",
+          "expected": "REJECTED",
+          "got": "REJECTED",
+          "ok": true,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "case_id": "EN-011",
+      "category": "billing_retry",
+      "invariant_failures": [],
+      "ok": true,
+      "steps": [
+        {
+          "action": "advance",
+          "expected": "ADVANCE",
+          "got": "ADVANCE",
+          "ok": true,
+          "step": 1
+        },
+        {
+          "action": "complete_milestone",
+          "expected": "MILESTONE_COMPLETED",
+          "got": "MILESTONE_COMPLETED",
+          "ok": true,
+          "step": 2
+        },
+        {
+          "action": "bill",
+          "expected": "RECORDED",
+          "got": "RECORDED",
+          "ok": true,
+          "step": 3
+        },
+        {
+          "action": "bill",
+          "expected": "DUPLICATE",
+          "got": "DUPLICATE",
+          "ok": true,
+          "step": 4
+        },
+        {
+          "action": "bill",
+          "expected": "DUPLICATE",
+          "got": "DUPLICATE",
+          "ok": true,
+          "step": 5
+        }
+      ]
+    },
+    {
+      "case_id": "EN-012",
+      "category": "billing_retry",
+      "invariant_failures": [],
+      "ok": true,
+      "steps": [
+        {
+          "action": "advance",
+          "expected": "ADVANCE",
+          "got": "ADVANCE",
+          "ok": true,
+          "step": 1
+        },
+        {
+          "action": "complete_milestone",
+          "expected": "MILESTONE_COMPLETED",
+          "got": "MILESTONE_COMPLETED",
+          "ok": true,
+          "step": 2
+        },
+        {
+          "action": "bill",
+          "expected": "RECORDED",
+          "got": "RECORDED",
+          "ok": true,
+          "step": 3
+        },
+        {
+          "action": "bill",
+          "expected": "REJECTED",
+          "got": "REJECTED",
+          "ok": true,
+          "step": 4
+        },
+        {
+          "action": "bill",
+          "expected": "REJECTED",
+          "got": "REJECTED",
+          "ok": true,
+          "step": 5
+        }
+      ]
+    },
+    {
+      "case_id": "EN-013",
+      "category": "scoping_incomplete",
+      "invariant_failures": [],
+      "ok": true,
+      "steps": [
+        {
+          "action": "intake",
+          "expected": "REJECTED",
+          "got": "REJECTED",
+          "ok": true,
+          "step": 0
+        }
+      ]
+    },
+    {
+      "case_id": "EN-014",
+      "category": "scoping_incomplete",
+      "invariant_failures": [],
+      "ok": true,
+      "steps": [
+        {
+          "action": "intake",
+          "expected": "REJECTED",
+          "got": "REJECTED",
+          "ok": true,
+          "step": 0
+        }
+      ]
+    }
+  ],
+  "total": 14
+}

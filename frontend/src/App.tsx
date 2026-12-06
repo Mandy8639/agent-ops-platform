@@ -2,24 +2,35 @@ import { useCallback, useEffect, useState } from "react";
 import {
   applyCase,
   getAgent,
+  getAllam,
   getCase,
+  getEngagement,
+  isSnapshotMode,
   listAgents,
   listAudit,
   listCases,
   listClients,
+  listEngagements,
   listExceptions,
   listMonitoring,
   rollbackCase,
   submitIntake,
   type AgentView,
+  type AllamReport,
   type AuditEntry,
   type CaseSummary,
   type ClientSummary,
+  type EngagementDetail,
+  type EngagementSummary,
   type ExceptionItem,
   type MonitoringRow,
 } from "./api";
 
-type Tab = "fleet" | "queue" | "monitoring" | "audit";
+type Tab = "fleet" | "queue" | "monitoring" | "audit" | "engagements" | "allam";
+
+function sar(amount: number): string {
+  return `SAR ${amount.toLocaleString("en-US")}`;
+}
 
 const DECISION_CLASS: Record<string, string> = {
   PROPOSE: "badge propose",
@@ -56,6 +67,9 @@ export default function App() {
   const [clientFilter, setClientFilter] = useState<string>("all");
   const [selectedAgent, setSelectedAgent] = useState<AgentView | null>(null);
   const [selectedCase, setSelectedCase] = useState<CaseSummary | null>(null);
+  const [engagements, setEngagements] = useState<EngagementSummary[]>([]);
+  const [selectedEngagement, setSelectedEngagement] = useState<EngagementDetail | null>(null);
+  const [allam, setAllam] = useState<AllamReport | null>(null);
   const [error, setError] = useState<string>("");
   const [notice, setNotice] = useState<string>("");
 
@@ -67,13 +81,15 @@ export default function App() {
 
   const refresh = useCallback(async () => {
     try {
-      const [c, a, cs, m, e, au] = await Promise.all([
+      const [c, a, cs, m, e, au, eng, al] = await Promise.all([
         listClients(),
         listAgents(),
         listCases(),
         listMonitoring(),
         listExceptions(),
         listAudit(),
+        listEngagements(),
+        getAllam(),
       ]);
       setClients(c);
       setAgents(a);
@@ -81,7 +97,14 @@ export default function App() {
       setMonitoring(m);
       setExceptions(e);
       setAudit(au);
+      setEngagements(eng);
+      setAllam(al);
       setError("");
+      if (isSnapshotMode()) {
+        setNotice(
+          "Frozen snapshot: the live API is not connected in this demo, so the data below is the committed snapshot and actions are read-only.",
+        );
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }
@@ -102,6 +125,14 @@ export default function App() {
   async function openCase(caseId: string) {
     try {
       setSelectedCase(await getCase(caseId));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  async function openEngagement(engagementId: string) {
+    try {
+      setSelectedEngagement(await getEngagement(engagementId));
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }
@@ -202,6 +233,8 @@ export default function App() {
             ["queue", "Deploy queue"],
             ["monitoring", "Monitoring"],
             ["audit", "Audit"],
+            ["engagements", "Engagements"],
+            ["allam", "ALLaM cell"],
           ] as [Tab, string][]
         ).map(([key, label]) => (
           <button
@@ -597,6 +630,197 @@ export default function App() {
               ))}
             </tbody>
           </table>
+        </section>
+      )}
+      {tab === "engagements" && (
+        <section>
+          <h2>HUMAIN Shift engagement layer</h2>
+          <p className="muted">
+            The forward-deployed commercial lifecycle as working software: AE-partnered scoping
+            intake, a proof-of-value gate on a frozen eval (a scoped use case cannot advance to
+            delivery unless its eval clears the bar, and a held engagement stays held), and a
+            milestone + billing ledger where billing exists only against completed milestones
+            and retries never duplicate. All customers and figures are synthetic — this models
+            the lifecycle; it is not HUMAIN employment or real revenue.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Engagement</th>
+                <th>Customer</th>
+                <th>Sector</th>
+                <th>Stage</th>
+                <th>PoV gate</th>
+                <th>Milestones</th>
+                <th>Billed / contract</th>
+              </tr>
+            </thead>
+            <tbody>
+              {engagements.map((e) => (
+                <tr key={e.engagement_id} onClick={() => openEngagement(e.engagement_id)}>
+                  <td>{e.engagement_id}</td>
+                  <td>{e.customer}</td>
+                  <td>{e.sector}</td>
+                  <td>{e.stage}</td>
+                  <td>
+                    {e.pov_status === "passed" && (
+                      <span className="badge propose">PoV passed {e.pov_score_pct}%</span>
+                    )}
+                    {e.pov_status === "held" && <span className="badge hold">PoV held</span>}
+                    {e.pov_status === "not_run" && <span className="badge">not run</span>}
+                  </td>
+                  <td>
+                    {e.milestones_completed}/{e.milestones_total}
+                  </td>
+                  <td>
+                    {sar(e.billed_sar)} / {sar(e.contract_value_sar)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          {selectedEngagement && (
+            <div className="detail">
+              <h2>
+                {selectedEngagement.engagement_id} — {selectedEngagement.customer}
+              </h2>
+              <p>
+                <strong>Need:</strong> {selectedEngagement.intake.customer_need}
+              </p>
+              <p>
+                <strong>Use case:</strong> {selectedEngagement.intake.use_case}
+              </p>
+              <p>
+                AE partner: {selectedEngagement.intake.ae_partner} · Data sources:{" "}
+                {selectedEngagement.intake.data_sources.join(", ")}
+              </p>
+              <h3>Success criteria (frozen at scoping)</h3>
+              <ul>
+                {selectedEngagement.intake.success_criteria.map((c, i) => (
+                  <li key={i}>{c}</li>
+                ))}
+              </ul>
+              <h3>Proof-of-value gate</h3>
+              {selectedEngagement.pov ? (
+                <>
+                  <p>
+                    {selectedEngagement.pov.passed}/{selectedEngagement.pov.total} probes passed
+                    ({selectedEngagement.pov.score_pct}%) · status {selectedEngagement.pov.status}
+                    {selectedEngagement.pov.critical_failures.length > 0 &&
+                      ` · critical failures: ${selectedEngagement.pov.critical_failures.join(", ")}`}
+                  </p>
+                  <ul>
+                    {selectedEngagement.pov.results.map((r) => (
+                      <li key={r.probe_id}>
+                        {r.probe_id} ({r.kind}): {r.passed ? "pass" : "FAIL"} — {r.detail}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <p>Not run yet — the engagement is still at scoping.</p>
+              )}
+              <h3>Milestones &amp; billing ledger</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Milestone</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {selectedEngagement.milestones.map((m) => (
+                    <tr key={m.milestone_id}>
+                      <td>
+                        {m.milestone_id} — {m.title}
+                      </td>
+                      <td>{sar(m.amount_sar)}</td>
+                      <td>{m.status}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {selectedEngagement.billing_events.length > 0 ? (
+                <ul>
+                  {selectedEngagement.billing_events.map((b) => (
+                    <li key={b.event_id}>
+                      #{b.seq} {b.event_id}: {sar(b.amount_sar)} against {b.milestone_id} (key{" "}
+                      {b.idempotency_key}) — {b.note}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>No billing events — billing exists only against completed milestones.</p>
+              )}
+              <button onClick={() => setSelectedEngagement(null)}>Close</button>
+            </div>
+          )}
+        </section>
+      )}
+
+      {tab === "allam" && (
+        <section>
+          <h2>ALLaM model cell</h2>
+          <p className="muted">
+            HUMAIN's open-weights model (ALLaM-7B-Instruct-preview, Apache-2.0) served with vLLM
+            and graded on a frozen 32-case bilingual slice — English and Arabic groundedness,
+            abstention, and answer format, all checked deterministically. The claim is narrow:
+            the model was served and evaluated with the house eval discipline. It is not a
+            benchmark result and not a claim of Arabic fluency.
+          </p>
+          {allam && allam.status === "complete" ? (
+            <>
+              <p>
+                <strong>
+                  {allam.passed}/{allam.total} passed ({((allam.pass_rate ?? 0) * 100).toFixed(1)}
+                  %)
+                </strong>{" "}
+                · model {allam.model} · temperature 0, seed 42
+              </p>
+              <p>
+                By category:{" "}
+                {Object.entries(allam.by_category ?? {})
+                  .map(([k, v]) => `${k} ${v.passed}/${v.total}`)
+                  .join(" · ")}{" "}
+                — by language:{" "}
+                {Object.entries(allam.by_lang ?? {})
+                  .map(([k, v]) => `${k} ${v.passed}/${v.total}`)
+                  .join(" · ")}
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Case</th>
+                    <th>Lang</th>
+                    <th>Category</th>
+                    <th>Result</th>
+                    <th>Model answer</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(allam.results ?? []).map((r) => (
+                    <tr key={r.case_id}>
+                      <td>{r.case_id}</td>
+                      <td>{r.lang}</td>
+                      <td>{r.category}</td>
+                      <td>
+                        {r.passed ? (
+                          <span className="badge propose">pass</span>
+                        ) : (
+                          <span className="badge block">fail</span>
+                        )}
+                      </td>
+                      <td className="request">{r.completion}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          ) : (
+            <p>The cell has not been run in this checkout yet (eval_allam/report.json is absent).</p>
+          )}
         </section>
       )}
     </div>

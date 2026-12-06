@@ -27,6 +27,26 @@ A JSON API over the platform agent and the fleet:
   applied case can be rolled back.
 - ``GET /api/audit`` — the real audit trail: every tool call, in order.
 
+Engagement layer (HUMAIN Shift extension):
+
+- ``GET /api/engagements`` — the synthetic engagement book: scoping
+  intakes, proof-of-value gate outcomes, milestones, billing events.
+- ``GET /api/engagements/{engagement_id}`` — one engagement.
+- ``POST /api/engagements/intake`` — scope a new engagement; the
+  intake is validated (success criteria, account partner, probes and
+  milestones are all required) before it enters the book.
+- ``POST /api/engagements/{engagement_id}/advance`` — run the
+  proof-of-value gate from scoping, or complete the engagement from
+  delivery when every milestone is completed.
+- ``POST /api/engagements/{engagement_id}/milestones/{milestone_id}/complete``
+  — mark a delivery milestone completed (delivery stage only).
+- ``POST /api/engagements/{engagement_id}/billing`` — record a billing
+  event against a completed milestone, idempotently.
+- ``GET /api/allam`` — the ALLaM model cell: the frozen bilingual
+  eval report for ``humain-ai/ALLaM-7B-Instruct-preview`` served with
+  vLLM, read from ``eval_allam/report.json`` (``status: not_run``
+  until the cell has been executed).
+
 The dashboard (``frontend/dist``) is served at ``/`` when built.
 
 Run: ``uvicorn agent_ops.api:app --reload`` (from the repo root, after
@@ -44,6 +64,13 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from agent_ops.agent import AgentResult, OpsAgent
+from agent_ops.engagements import (
+    BillingError,
+    EngagementBook,
+    EngagementError,
+    ScopeIntake,
+    seed_book,
+)
 from agent_ops.inventory import (
     AGENTS,
     CLIENT_BY_ID,
@@ -61,6 +88,15 @@ app = FastAPI(title="agent-ops-platform")
 _AGENT = OpsAgent(mode="stub")
 _CASES: dict[str, dict] = {}
 _INTAKE_COUNTER = 0
+_BOOK: EngagementBook = seed_book()
+
+
+class BillingRequest(BaseModel):
+    """A billing recording against one milestone, idempotency-keyed."""
+
+    milestone_id: str
+    amount: int
+    idempotency_key: str
 
 
 class IntakeRequest(BaseModel):
@@ -389,6 +425,96 @@ def rollback_case(case_id: str) -> dict:
 @app.get("/api/audit")
 def audit() -> list[dict]:
     return _AGENT.audit_log()
+
+
+def _engagement_or_404(engagement_id: str):
+    try:
+        return _BOOK.get(engagement_id)
+    except EngagementError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.get("/api/engagements")
+def list_engagements() -> list[dict]:
+    """The engagement book: every synthetic engagement with its PoV
+    gate outcome, milestones, and billing events."""
+    return [engagement.view() for engagement in _BOOK.engagements.values()]
+
+
+@app.get("/api/engagements/{engagement_id}")
+def get_engagement(engagement_id: str) -> dict:
+    return _engagement_or_404(engagement_id).view()
+
+
+@app.post("/api/engagements/intake", status_code=201)
+def scope_engagement(payload: ScopeIntake) -> dict:
+    """Scope a new engagement. The intake model validates first —
+    no success criteria, no account partner, no probes or no
+    milestones means FastAPI answers 422 before the book is touched."""
+    try:
+        engagement = _BOOK.add(payload)
+    except EngagementError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return engagement.view()
+
+
+@app.post("/api/engagements/{engagement_id}/advance")
+def advance_engagement(engagement_id: str) -> dict:
+    """Advance one stage: from scoping this runs the proof-of-value
+    gate (PASS advances, HELD stays); from delivery it completes the
+    engagement only when every milestone is completed."""
+    _engagement_or_404(engagement_id)
+    result = _BOOK.advance(engagement_id)
+    return {
+        "engagement_id": result.engagement_id,
+        "decision": result.decision,
+        "stage": result.stage,
+        "pov": result.pov.view() if result.pov is not None else None,
+    }
+
+
+@app.post("/api/engagements/{engagement_id}/milestones/{milestone_id}/complete")
+def complete_milestone(engagement_id: str, milestone_id: str) -> dict:
+    _engagement_or_404(engagement_id)
+    try:
+        _BOOK.complete_milestone(engagement_id, milestone_id)
+    except EngagementError as exc:
+        status = 404 if str(exc).startswith("unknown milestone") else 409
+        raise HTTPException(status_code=status, detail=str(exc)) from exc
+    return _BOOK.get(engagement_id).view()
+
+
+@app.post("/api/engagements/{engagement_id}/billing")
+def record_billing(engagement_id: str, payload: BillingRequest) -> dict:
+    """Record a billing event, idempotently. The ledger refuses —
+    409 — when the milestone is not completed, the amount differs
+    from the milestone commitment, or the idempotency key was already
+    used with different terms. A retry with the same key and terms
+    returns the original event with ``duplicate: true``."""
+    _engagement_or_404(engagement_id)
+    try:
+        event, duplicate = _BOOK.record_billing(
+            engagement_id, payload.milestone_id, payload.amount, payload.idempotency_key
+        )
+    except BillingError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except EngagementError as exc:
+        status = 404 if str(exc).startswith("unknown milestone") else 409
+        raise HTTPException(status_code=status, detail=str(exc)) from exc
+    return {"event": event.view(), "duplicate": duplicate}
+
+
+@app.get("/api/allam")
+def allam_cell() -> dict:
+    """The ALLaM model cell report, read from the committed eval
+    artifacts. ``status: not_run`` until the cell has been executed
+    against the served model (see eval_allam/)."""
+    report_path = ROOT / "eval_allam" / "report.json"
+    if not report_path.exists():
+        return {"status": "not_run", "model": "humain-ai/ALLaM-7B-Instruct-preview"}
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report["status"] = "complete"
+    return report
 
 
 if DIST.is_dir():
