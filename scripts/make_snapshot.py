@@ -35,6 +35,8 @@ LIST_PATHS = [
     "/api/audit",
     "/api/engagements",
     "/api/allam",
+    "/api/rl-tasks",
+    "/api/sandbox",
 ]
 
 

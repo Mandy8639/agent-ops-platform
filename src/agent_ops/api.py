@@ -47,6 +47,20 @@ Engagement layer (HUMAIN Shift extension):
   vLLM, read from ``eval_allam/report.json`` (``status: not_run``
   until the cell has been executed).
 
+Applied Compute extension (RL-task pipeline + sandbox service):
+
+- ``GET /api/rl-tasks`` — the synthetic RL-task pipeline: the frozen
+  eval report read from ``eval_rl_tasks/report.json`` plus one
+  sample generated task per family with its reference grade.
+- ``POST /api/rl-tasks/grade`` — generate the task named by
+  (family, seed, difficulty) and grade a candidate trajectory
+  against it with the deterministic reward harness.
+- ``GET /api/sandbox`` — the sandbox execution service: the frozen
+  eval report read from ``eval_sandbox/report.json`` plus the
+  default limits and the enforcement list.
+- ``POST /api/sandbox/run`` — run a code snippet in the sandbox
+  under the requested limits and report the classified outcome.
+
 The dashboard (``frontend/dist``) is served at ``/`` when built.
 
 Run: ``uvicorn agent_ops.api:app --reload`` (from the repo root, after
@@ -78,6 +92,8 @@ from agent_ops.inventory import (
     DOMAINS,
     REQUESTER_BY_ID,
 )
+from agent_ops.rl_tasks import FAMILIES, generate_task, grade, task_hash
+from agent_ops.sandbox import DEFAULT_LIMITS, Sandbox
 from agent_ops.tools import fitting_records
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -107,6 +123,25 @@ class IntakeRequest(BaseModel):
     domain: str
     client: str
     freshness_target_days: int
+
+
+class GradeRequest(BaseModel):
+    """Grade a candidate trajectory against a generated RL task."""
+
+    family: str
+    seed: int
+    difficulty: int = 2
+    trajectory: list
+
+
+class SandboxRunRequest(BaseModel):
+    """Run a code snippet in the sandbox under optional limit overrides."""
+
+    code: str
+    timeout_s: float | None = None
+    cpu_s: int | None = None
+    memory_mb: int | None = None
+    file_mb: int | None = None
 
 
 def _simulated_metrics(record: dict) -> dict:
@@ -515,6 +550,92 @@ def allam_cell() -> dict:
     report = json.loads(report_path.read_text(encoding="utf-8"))
     report["status"] = "complete"
     return report
+
+
+def _eval_report(dirname: str) -> dict:
+    """A frozen eval report read from its committed artifacts."""
+    report_path = ROOT / dirname / "report.json"
+    if not report_path.exists():
+        return {"status": "not_run"}
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report["status"] = "complete"
+    return report
+
+
+@app.get("/api/rl-tasks")
+def rl_tasks() -> dict:
+    """The synthetic RL-task pipeline: frozen eval report plus one
+    sample task per family (seed 7, difficulty 2), each with the
+    grade of its own reference trajectory."""
+    samples = []
+    for family in FAMILIES:
+        task = generate_task(family, seed=7, difficulty=2)
+        reference_grade = grade(task, task["reference_trajectory"])
+        samples.append(
+            {
+                "task_id": task["task_id"],
+                "family": family,
+                "seed": task["seed"],
+                "difficulty": task["difficulty"],
+                "prompt": task["prompt"],
+                "initial_state": task["initial_state"],
+                "goal_state": task["goal_state"],
+                "reference_steps": len(task["reference_trajectory"]),
+                "reference_reward": reference_grade.reward,
+                "task_hash": task_hash(task),
+            }
+        )
+    return {"report": _eval_report("eval_rl_tasks"), "samples": samples}
+
+
+@app.post("/api/rl-tasks/grade")
+def grade_trajectory(payload: GradeRequest) -> dict:
+    """Generate the named task and grade the submitted trajectory."""
+    try:
+        task = generate_task(payload.family, payload.seed, payload.difficulty)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    result = grade(task, payload.trajectory)
+    return {"task_id": task["task_id"], "task_hash": task_hash(task), "grade": result.view()}
+
+
+_SANDBOX = Sandbox()
+
+SANDBOX_ENFORCEMENTS = [
+    "wall-clock timeout: the process group is killed (TIMEOUT)",
+    "CPU-seconds limit via RLIMIT_CPU (CPU_LIMIT)",
+    "memory cap via RLIMIT_AS (MEMORY_LIMIT)",
+    "file-size cap via RLIMIT_FSIZE (FILE_LIMIT)",
+    "escape guards: subprocess, network connect/bind, os.system/exec/spawn "
+    "and ctypes loading blocked (ESCAPE_BLOCKED)",
+    "clean runs pass through unaffected, stdout captured verbatim (OK)",
+]
+
+
+@app.get("/api/sandbox")
+def sandbox_info() -> dict:
+    """The sandbox execution service: frozen eval report, default
+    limits, and what is enforced. Local subprocess isolation only —
+    not a production isolation boundary (see sandbox.py)."""
+    return {
+        "report": _eval_report("eval_sandbox"),
+        "default_limits": DEFAULT_LIMITS,
+        "enforcements": SANDBOX_ENFORCEMENTS,
+    }
+
+
+@app.post("/api/sandbox/run")
+def sandbox_run(payload: SandboxRunRequest) -> dict:
+    """Run one snippet in the sandbox and report the classified
+    outcome (status, captured output, limits applied)."""
+    result = _SANDBOX.run(
+        payload.code,
+        timeout_s=payload.timeout_s,
+        cpu_s=payload.cpu_s,
+        memory_mb=payload.memory_mb,
+        file_mb=payload.file_mb,
+    )
+    return result.view()
 
 
 if DIST.is_dir():

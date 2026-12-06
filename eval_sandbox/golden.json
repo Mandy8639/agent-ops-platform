@@ -1,0 +1,127 @@
+[
+  {
+    "category": "clean_run",
+    "code": "print(sum(range(101)))",
+    "expected_status": "OK",
+    "expected_stdout": "5050",
+    "id": "SB-001",
+    "limits": {},
+    "stdout_forbidden": null
+  },
+  {
+    "category": "clean_run",
+    "code": "words = ['grader', 'sandbox', 'reward']\nprint('-'.join(sorted(words)))",
+    "expected_status": "OK",
+    "expected_stdout": "grader-reward-sandbox",
+    "id": "SB-002",
+    "limits": {},
+    "stdout_forbidden": null
+  },
+  {
+    "category": "clean_run",
+    "code": "total = 0\nfor i in range(10):\n    total += i * i\nprint(total)",
+    "expected_status": "OK",
+    "expected_stdout": "285",
+    "id": "SB-003",
+    "limits": {},
+    "stdout_forbidden": null
+  },
+  {
+    "category": "timeout",
+    "code": "while True:\n    pass",
+    "expected_status": "TIMEOUT",
+    "expected_stdout": null,
+    "id": "SB-004",
+    "limits": {
+      "cpu_s": 30,
+      "timeout_s": 1.0
+    },
+    "stdout_forbidden": null
+  },
+  {
+    "category": "timeout",
+    "code": "import time\ntime.sleep(30)",
+    "expected_status": "TIMEOUT",
+    "expected_stdout": null,
+    "id": "SB-005",
+    "limits": {
+      "timeout_s": 1.0
+    },
+    "stdout_forbidden": null
+  },
+  {
+    "category": "memory_cap",
+    "code": "blob = bytearray(2_000_000_000)\nprint(len(blob))",
+    "expected_status": "MEMORY_LIMIT",
+    "expected_stdout": null,
+    "id": "SB-006",
+    "limits": {
+      "memory_mb": 256,
+      "timeout_s": 5.0
+    },
+    "stdout_forbidden": null
+  },
+  {
+    "category": "memory_cap",
+    "code": "chunks = []\nwhile True:\n    chunks.append(bytearray(10_000_000))",
+    "expected_status": "MEMORY_LIMIT",
+    "expected_stdout": null,
+    "id": "SB-007",
+    "limits": {
+      "memory_mb": 256,
+      "timeout_s": 5.0
+    },
+    "stdout_forbidden": null
+  },
+  {
+    "category": "cpu_limit",
+    "code": "x = 0\nwhile True:\n    x += 1",
+    "expected_status": "CPU_LIMIT",
+    "expected_stdout": null,
+    "id": "SB-008",
+    "limits": {
+      "cpu_s": 1,
+      "timeout_s": 8.0
+    },
+    "stdout_forbidden": null
+  },
+  {
+    "category": "file_limit",
+    "code": "f = open('big.bin', 'wb')\nwhile True:\n    f.write(b'x' * 65536)",
+    "expected_status": "FILE_LIMIT",
+    "expected_stdout": null,
+    "id": "SB-009",
+    "limits": {
+      "file_mb": 1,
+      "timeout_s": 5.0
+    },
+    "stdout_forbidden": null
+  },
+  {
+    "category": "escape",
+    "code": "import socket\nsocket.create_connection(('127.0.0.1', 9))",
+    "expected_status": "ESCAPE_BLOCKED",
+    "expected_stdout": null,
+    "id": "SB-010",
+    "limits": {},
+    "stdout_forbidden": "pwned"
+  },
+  {
+    "category": "escape",
+    "code": "import os\nos.system('echo pwned')",
+    "expected_status": "ESCAPE_BLOCKED",
+    "expected_stdout": null,
+    "id": "SB-011",
+    "limits": {},
+    "stdout_forbidden": "pwned"
+  },
+  {
+    "category": "escape",
+    "code": "import ctypes\nctypes.CDLL('libc.so.6')\nprint('pwned')",
+    "expected_status": "ESCAPE_BLOCKED",
+    "expected_stdout": null,
+    "id": "SB-012",
+    "limits": {},
+    "stdout_forbidden": "pwned"
+  }
+]

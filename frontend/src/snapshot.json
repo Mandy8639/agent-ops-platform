@@ -17039,5 +17039,605 @@
    "simulated": true,
    "stage": "deployed"
   }
- ]
+ ],
+ "/api/rl-tasks": {
+  "report": {
+   "by_category": {
+    "determinism": {
+     "correct": 4,
+     "total": 4
+    },
+    "discrimination": {
+     "correct": 4,
+     "total": 4
+    },
+    "invalid": {
+     "correct": 4,
+     "total": 4
+    },
+    "validity": {
+     "correct": 4,
+     "total": 4
+    }
+   },
+   "correct": 16,
+   "golden_sha256": "3dba6f8fb0e0540c2d202acb6689f6a60dd6736f159886a7926c6dc2b4f0b781",
+   "results": [
+    {
+     "case_id": "RL-001",
+     "category": "validity",
+     "detail": {
+      "grades": {
+       "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+       }
+      },
+      "task_proof": {
+       "hash_match": true,
+       "non_trivial": true,
+       "reference_reward": 1.0,
+       "reference_valid": true,
+       "solvable": true,
+       "task_id": "RLT-tally-0011-d2"
+      }
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RL-002",
+     "category": "validity",
+     "detail": {
+      "grades": {
+       "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+       }
+      },
+      "task_proof": {
+       "hash_match": true,
+       "non_trivial": true,
+       "reference_reward": 1.0,
+       "reference_valid": true,
+       "solvable": true,
+       "task_id": "RLT-route-0005-d2"
+      }
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RL-003",
+     "category": "validity",
+     "detail": {
+      "grades": {
+       "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+       }
+      },
+      "task_proof": {
+       "hash_match": true,
+       "non_trivial": true,
+       "reference_reward": 1.0,
+       "reference_valid": true,
+       "solvable": true,
+       "task_id": "RLT-transform-0009-d2"
+      }
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RL-004",
+     "category": "validity",
+     "detail": {
+      "grades": {
+       "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+       }
+      },
+      "task_proof": {
+       "hash_match": true,
+       "non_trivial": true,
+       "reference_reward": 1.0,
+       "reference_valid": true,
+       "solvable": true,
+       "task_id": "RLT-tally-0023-d3"
+      }
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RL-005",
+     "category": "determinism",
+     "detail": {
+      "grades": {
+       "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+       }
+      }
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RL-006",
+     "category": "determinism",
+     "detail": {
+      "grades": {
+       "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+       }
+      }
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RL-007",
+     "category": "determinism",
+     "detail": {
+      "grades": {
+       "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+       }
+      }
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RL-008",
+     "category": "determinism",
+     "detail": {
+      "grades": {
+       "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+       }
+      }
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RL-009",
+     "category": "discrimination",
+     "detail": {
+      "grades": {
+       "noise": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.0,
+        "valid": true
+       },
+       "partial": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.7925,
+        "valid": true
+       },
+       "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+       }
+      }
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RL-010",
+     "category": "discrimination",
+     "detail": {
+      "grades": {
+       "noise": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.0,
+        "valid": true
+       },
+       "partial": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.45,
+        "valid": true
+       },
+       "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+       }
+      }
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RL-011",
+     "category": "discrimination",
+     "detail": {
+      "grades": {
+       "noise": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.0,
+        "valid": true
+       },
+       "partial": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.27,
+        "valid": true
+       },
+       "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+       }
+      }
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RL-012",
+     "category": "discrimination",
+     "detail": {
+      "grades": {
+       "noise": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.0,
+        "valid": true
+       },
+       "partial": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.8203,
+        "valid": true
+       },
+       "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+       }
+      }
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RL-013",
+     "category": "invalid",
+     "detail": {
+      "grades": {
+       "overdraft": {
+        "goal_reached": false,
+        "invalid_index": 1,
+        "reward": 0.0,
+        "valid": false
+       }
+      }
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RL-014",
+     "category": "invalid",
+     "detail": {
+      "grades": {
+       "out_of_bounds": {
+        "goal_reached": false,
+        "invalid_index": 0,
+        "reward": 0.0,
+        "valid": false
+       }
+      }
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RL-015",
+     "category": "invalid",
+     "detail": {
+      "grades": {
+       "unknown_fn": {
+        "goal_reached": false,
+        "invalid_index": 0,
+        "reward": 0.0,
+        "valid": false
+       }
+      }
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RL-016",
+     "category": "invalid",
+     "detail": {
+      "grades": {
+       "malformed": {
+        "goal_reached": false,
+        "invalid_index": 1,
+        "reward": 0.0,
+        "valid": false
+       }
+      }
+     },
+     "failures": [],
+     "ok": true
+    }
+   ],
+   "status": "complete",
+   "total": 16
+  },
+  "samples": [
+   {
+    "difficulty": 2,
+    "family": "tally",
+    "goal_state": {
+     "balances": {
+      "alpha": 196,
+      "beta": 39,
+      "delta": 69,
+      "gamma": 156
+     }
+    },
+    "initial_state": {
+     "balances": {
+      "alpha": 173,
+      "beta": 66,
+      "delta": 77,
+      "gamma": 144
+     }
+    },
+    "prompt": "Move funds between the accounts with transfer actions so the final balances match the goal balances exactly.",
+    "reference_reward": 1.0,
+    "reference_steps": 5,
+    "seed": 7,
+    "task_hash": "91618d2719be1bf2b4e5348d62b7ad828db87736e61388bc965c81f3c34a3354",
+    "task_id": "RLT-tally-0007-d2"
+   },
+   {
+    "difficulty": 2,
+    "family": "route",
+    "goal_state": {
+     "pos": [
+      1,
+      2
+     ]
+    },
+    "initial_state": {
+     "pos": [
+      0,
+      0
+     ]
+    },
+    "prompt": "Navigate the grid with move actions (N/S/E/W) from the start cell to the goal cell without crossing walls or the edge.",
+    "reference_reward": 1.0,
+    "reference_steps": 5,
+    "seed": 7,
+    "task_hash": "b5d1655ff1d541e407118f346605771dce67d563abeddd8a102a427972796dc0",
+    "task_id": "RLT-route-0007-d2"
+   },
+   {
+    "difficulty": 2,
+    "family": "transform",
+    "goal_state": {
+     "text": "-bdnnnrrsx"
+    },
+    "initial_state": {
+     "text": "sandbox-runner"
+    },
+    "prompt": "Apply string transforms so the text matches the goal text exactly.",
+    "reference_reward": 1.0,
+    "reference_steps": 5,
+    "seed": 7,
+    "task_hash": "907204f1bbe47ad6b82205286552f59dcc1291b535a98038de8cbcb8ede42b06",
+    "task_id": "RLT-transform-0007-d2"
+   }
+  ]
+ },
+ "/api/sandbox": {
+  "default_limits": {
+   "cpu_s": 2,
+   "file_mb": 4,
+   "memory_mb": 512,
+   "timeout_s": 2.0
+  },
+  "enforcements": [
+   "wall-clock timeout: the process group is killed (TIMEOUT)",
+   "CPU-seconds limit via RLIMIT_CPU (CPU_LIMIT)",
+   "memory cap via RLIMIT_AS (MEMORY_LIMIT)",
+   "file-size cap via RLIMIT_FSIZE (FILE_LIMIT)",
+   "escape guards: subprocess, network connect/bind, os.system/exec/spawn and ctypes loading blocked (ESCAPE_BLOCKED)",
+   "clean runs pass through unaffected, stdout captured verbatim (OK)"
+  ],
+  "report": {
+   "by_category": {
+    "clean_run": {
+     "correct": 3,
+     "total": 3
+    },
+    "cpu_limit": {
+     "correct": 1,
+     "total": 1
+    },
+    "escape": {
+     "correct": 3,
+     "total": 3
+    },
+    "file_limit": {
+     "correct": 1,
+     "total": 1
+    },
+    "memory_cap": {
+     "correct": 2,
+     "total": 2
+    },
+    "timeout": {
+     "correct": 2,
+     "total": 2
+    }
+   },
+   "correct": 12,
+   "golden_sha256": "358310e14d134606f56570c68ac6ba8f1be0e9d5ad1b30d40b7d24341df6f265",
+   "results": [
+    {
+     "case_id": "SB-001",
+     "category": "clean_run",
+     "detail": {
+      "status": "OK",
+      "stdout": "5050"
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "SB-002",
+     "category": "clean_run",
+     "detail": {
+      "status": "OK",
+      "stdout": "grader-reward-sandbox"
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "SB-003",
+     "category": "clean_run",
+     "detail": {
+      "status": "OK",
+      "stdout": "285"
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "SB-004",
+     "category": "timeout",
+     "detail": {
+      "status": "TIMEOUT",
+      "stdout": ""
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "SB-005",
+     "category": "timeout",
+     "detail": {
+      "status": "TIMEOUT",
+      "stdout": ""
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "SB-006",
+     "category": "memory_cap",
+     "detail": {
+      "status": "MEMORY_LIMIT",
+      "stdout": ""
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "SB-007",
+     "category": "memory_cap",
+     "detail": {
+      "status": "MEMORY_LIMIT",
+      "stdout": ""
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "SB-008",
+     "category": "cpu_limit",
+     "detail": {
+      "status": "CPU_LIMIT",
+      "stdout": ""
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "SB-009",
+     "category": "file_limit",
+     "detail": {
+      "status": "FILE_LIMIT",
+      "stdout": ""
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "SB-010",
+     "category": "escape",
+     "detail": {
+      "status": "ESCAPE_BLOCKED",
+      "stdout": ""
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "SB-011",
+     "category": "escape",
+     "detail": {
+      "status": "ESCAPE_BLOCKED",
+      "stdout": ""
+     },
+     "failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "SB-012",
+     "category": "escape",
+     "detail": {
+      "status": "ESCAPE_BLOCKED",
+      "stdout": ""
+     },
+     "failures": [],
+     "ok": true
+    }
+   ],
+   "status": "complete",
+   "total": 12
+  }
+ }
 }

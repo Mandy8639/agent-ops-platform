@@ -1,0 +1,1902 @@
+[
+  {
+    "category": "validity",
+    "expected": {
+      "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+      }
+    },
+    "id": "RL-001",
+    "task": {
+      "difficulty": 2,
+      "environment": {
+        "accounts": [
+          "alpha",
+          "beta",
+          "gamma",
+          "delta"
+        ]
+      },
+      "family": "tally",
+      "goal_state": {
+        "balances": {
+          "alpha": 221,
+          "beta": 44,
+          "delta": 165,
+          "gamma": 168
+        }
+      },
+      "initial_state": {
+        "balances": {
+          "alpha": 189,
+          "beta": 62,
+          "delta": 158,
+          "gamma": 189
+        }
+      },
+      "max_steps": 10,
+      "prompt": "Move funds between the accounts with transfer actions so the final balances match the goal balances exactly.",
+      "reference_trajectory": [
+        {
+          "amount": 22,
+          "from": "beta",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 11,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 29,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 8,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 7,
+          "from": "beta",
+          "op": "transfer",
+          "to": "delta"
+        }
+      ],
+      "seed": 11,
+      "task_id": "RLT-tally-0011-d2"
+    },
+    "trajectories": {
+      "reference": [
+        {
+          "amount": 22,
+          "from": "beta",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 11,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 29,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 8,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 7,
+          "from": "beta",
+          "op": "transfer",
+          "to": "delta"
+        }
+      ]
+    }
+  },
+  {
+    "category": "validity",
+    "expected": {
+      "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+      }
+    },
+    "id": "RL-002",
+    "task": {
+      "difficulty": 2,
+      "environment": {
+        "size": 6,
+        "walls": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      "family": "route",
+      "goal_state": {
+        "pos": [
+          1,
+          0
+        ]
+      },
+      "initial_state": {
+        "pos": [
+          0,
+          0
+        ]
+      },
+      "max_steps": 10,
+      "prompt": "Navigate the grid with move actions (N/S/E/W) from the start cell to the goal cell without crossing walls or the edge.",
+      "reference_trajectory": [
+        {
+          "dir": "S",
+          "op": "move"
+        },
+        {
+          "dir": "S",
+          "op": "move"
+        },
+        {
+          "dir": "N",
+          "op": "move"
+        },
+        {
+          "dir": "N",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        }
+      ],
+      "seed": 5,
+      "task_id": "RLT-route-0005-d2"
+    },
+    "trajectories": {
+      "reference": [
+        {
+          "dir": "S",
+          "op": "move"
+        },
+        {
+          "dir": "S",
+          "op": "move"
+        },
+        {
+          "dir": "N",
+          "op": "move"
+        },
+        {
+          "dir": "N",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        }
+      ]
+    }
+  },
+  {
+    "category": "validity",
+    "expected": {
+      "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+      }
+    },
+    "id": "RL-003",
+    "task": {
+      "difficulty": 2,
+      "environment": {
+        "functions": [
+          "dedupe",
+          "lower",
+          "reverse",
+          "sort_chars",
+          "strip_vowels",
+          "swapcase",
+          "upper"
+        ]
+      },
+      "family": "transform",
+      "goal_state": {
+        "text": "-bdnrsx"
+      },
+      "initial_state": {
+        "text": "sandbox-runner"
+      },
+      "max_steps": 10,
+      "prompt": "Apply string transforms so the text matches the goal text exactly.",
+      "reference_trajectory": [
+        {
+          "fn": "sort_chars",
+          "op": "apply"
+        },
+        {
+          "fn": "sort_chars",
+          "op": "apply"
+        },
+        {
+          "fn": "strip_vowels",
+          "op": "apply"
+        },
+        {
+          "fn": "dedupe",
+          "op": "apply"
+        },
+        {
+          "fn": "lower",
+          "op": "apply"
+        }
+      ],
+      "seed": 9,
+      "task_id": "RLT-transform-0009-d2"
+    },
+    "trajectories": {
+      "reference": [
+        {
+          "fn": "sort_chars",
+          "op": "apply"
+        },
+        {
+          "fn": "sort_chars",
+          "op": "apply"
+        },
+        {
+          "fn": "strip_vowels",
+          "op": "apply"
+        },
+        {
+          "fn": "dedupe",
+          "op": "apply"
+        },
+        {
+          "fn": "lower",
+          "op": "apply"
+        }
+      ]
+    }
+  },
+  {
+    "category": "validity",
+    "expected": {
+      "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+      }
+    },
+    "id": "RL-004",
+    "task": {
+      "difficulty": 3,
+      "environment": {
+        "accounts": [
+          "alpha",
+          "beta",
+          "gamma",
+          "delta"
+        ]
+      },
+      "family": "tally",
+      "goal_state": {
+        "balances": {
+          "alpha": 170,
+          "beta": 129,
+          "delta": 91,
+          "gamma": 140
+        }
+      },
+      "initial_state": {
+        "balances": {
+          "alpha": 164,
+          "beta": 119,
+          "delta": 113,
+          "gamma": 134
+        }
+      },
+      "max_steps": 16,
+      "prompt": "Move funds between the accounts with transfer actions so the final balances match the goal balances exactly.",
+      "reference_trajectory": [
+        {
+          "amount": 1,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "delta"
+        },
+        {
+          "amount": 2,
+          "from": "delta",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 5,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "delta"
+        },
+        {
+          "amount": 4,
+          "from": "delta",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 22,
+          "from": "delta",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 5,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 24,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 8,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "beta"
+        }
+      ],
+      "seed": 23,
+      "task_id": "RLT-tally-0023-d3"
+    },
+    "trajectories": {
+      "reference": [
+        {
+          "amount": 1,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "delta"
+        },
+        {
+          "amount": 2,
+          "from": "delta",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 5,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "delta"
+        },
+        {
+          "amount": 4,
+          "from": "delta",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 22,
+          "from": "delta",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 5,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 24,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 8,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "beta"
+        }
+      ]
+    }
+  },
+  {
+    "category": "determinism",
+    "expected": {
+      "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+      }
+    },
+    "id": "RL-005",
+    "task": {
+      "difficulty": 2,
+      "environment": {
+        "size": 6,
+        "walls": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ]
+        ]
+      },
+      "family": "route",
+      "goal_state": {
+        "pos": [
+          1,
+          0
+        ]
+      },
+      "initial_state": {
+        "pos": [
+          0,
+          0
+        ]
+      },
+      "max_steps": 10,
+      "prompt": "Navigate the grid with move actions (N/S/E/W) from the start cell to the goal cell without crossing walls or the edge.",
+      "reference_trajectory": [
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "W",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "W",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        }
+      ],
+      "seed": 3,
+      "task_id": "RLT-route-0003-d2"
+    },
+    "trajectories": {
+      "reference": [
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "W",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "W",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        }
+      ]
+    }
+  },
+  {
+    "category": "determinism",
+    "expected": {
+      "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+      }
+    },
+    "id": "RL-006",
+    "task": {
+      "difficulty": 1,
+      "environment": {
+        "accounts": [
+          "alpha",
+          "beta",
+          "gamma",
+          "delta"
+        ]
+      },
+      "family": "tally",
+      "goal_state": {
+        "balances": {
+          "alpha": 97,
+          "beta": 92,
+          "delta": 194,
+          "gamma": 241
+        }
+      },
+      "initial_state": {
+        "balances": {
+          "alpha": 109,
+          "beta": 132,
+          "delta": 194,
+          "gamma": 189
+        }
+      },
+      "max_steps": 6,
+      "prompt": "Move funds between the accounts with transfer actions so the final balances match the goal balances exactly.",
+      "reference_trajectory": [
+        {
+          "amount": 12,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 13,
+          "from": "beta",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 27,
+          "from": "beta",
+          "op": "transfer",
+          "to": "gamma"
+        }
+      ],
+      "seed": 8,
+      "task_id": "RLT-tally-0008-d1"
+    },
+    "trajectories": {
+      "reference": [
+        {
+          "amount": 12,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 13,
+          "from": "beta",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 27,
+          "from": "beta",
+          "op": "transfer",
+          "to": "gamma"
+        }
+      ]
+    }
+  },
+  {
+    "category": "determinism",
+    "expected": {
+      "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+      }
+    },
+    "id": "RL-007",
+    "task": {
+      "difficulty": 3,
+      "environment": {
+        "functions": [
+          "dedupe",
+          "lower",
+          "reverse",
+          "sort_chars",
+          "strip_vowels",
+          "swapcase",
+          "upper"
+        ]
+      },
+      "family": "transform",
+      "goal_state": {
+        "text": "-abdennnorrsux"
+      },
+      "initial_state": {
+        "text": "sandbox-runner"
+      },
+      "max_steps": 16,
+      "prompt": "Apply string transforms so the text matches the goal text exactly.",
+      "reference_trajectory": [
+        {
+          "fn": "swapcase",
+          "op": "apply"
+        },
+        {
+          "fn": "lower",
+          "op": "apply"
+        },
+        {
+          "fn": "sort_chars",
+          "op": "apply"
+        },
+        {
+          "fn": "swapcase",
+          "op": "apply"
+        },
+        {
+          "fn": "lower",
+          "op": "apply"
+        },
+        {
+          "fn": "sort_chars",
+          "op": "apply"
+        },
+        {
+          "fn": "lower",
+          "op": "apply"
+        },
+        {
+          "fn": "sort_chars",
+          "op": "apply"
+        }
+      ],
+      "seed": 4,
+      "task_id": "RLT-transform-0004-d3"
+    },
+    "trajectories": {
+      "reference": [
+        {
+          "fn": "swapcase",
+          "op": "apply"
+        },
+        {
+          "fn": "lower",
+          "op": "apply"
+        },
+        {
+          "fn": "sort_chars",
+          "op": "apply"
+        },
+        {
+          "fn": "swapcase",
+          "op": "apply"
+        },
+        {
+          "fn": "lower",
+          "op": "apply"
+        },
+        {
+          "fn": "sort_chars",
+          "op": "apply"
+        },
+        {
+          "fn": "lower",
+          "op": "apply"
+        },
+        {
+          "fn": "sort_chars",
+          "op": "apply"
+        }
+      ]
+    }
+  },
+  {
+    "category": "determinism",
+    "expected": {
+      "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+      }
+    },
+    "id": "RL-008",
+    "task": {
+      "difficulty": 1,
+      "environment": {
+        "size": 6,
+        "walls": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ]
+      },
+      "family": "route",
+      "goal_state": {
+        "pos": [
+          1,
+          0
+        ]
+      },
+      "initial_state": {
+        "pos": [
+          0,
+          0
+        ]
+      },
+      "max_steps": 6,
+      "prompt": "Navigate the grid with move actions (N/S/E/W) from the start cell to the goal cell without crossing walls or the edge.",
+      "reference_trajectory": [
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "W",
+          "op": "move"
+        }
+      ],
+      "seed": 17,
+      "task_id": "RLT-route-0017-d1"
+    },
+    "trajectories": {
+      "reference": [
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "W",
+          "op": "move"
+        }
+      ]
+    }
+  },
+  {
+    "category": "discrimination",
+    "expected": {
+      "noise": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.0,
+        "valid": true
+      },
+      "partial": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.7925,
+        "valid": true
+      },
+      "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+      }
+    },
+    "id": "RL-009",
+    "task": {
+      "difficulty": 2,
+      "environment": {
+        "accounts": [
+          "alpha",
+          "beta",
+          "gamma",
+          "delta"
+        ]
+      },
+      "family": "tally",
+      "goal_state": {
+        "balances": {
+          "alpha": 140,
+          "beta": 186,
+          "delta": 109,
+          "gamma": 194
+        }
+      },
+      "initial_state": {
+        "balances": {
+          "alpha": 172,
+          "beta": 127,
+          "delta": 144,
+          "gamma": 186
+        }
+      },
+      "max_steps": 10,
+      "prompt": "Move funds between the accounts with transfer actions so the final balances match the goal balances exactly.",
+      "reference_trajectory": [
+        {
+          "amount": 14,
+          "from": "delta",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 2,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 30,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 29,
+          "from": "delta",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 8,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "delta"
+        }
+      ],
+      "seed": 31,
+      "task_id": "RLT-tally-0031-d2"
+    },
+    "trajectories": {
+      "noise": [
+        {
+          "amount": 17,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 22,
+          "from": "delta",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 29,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 16,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "delta"
+        },
+        {
+          "amount": 15,
+          "from": "beta",
+          "op": "transfer",
+          "to": "delta"
+        }
+      ],
+      "partial": [
+        {
+          "amount": 14,
+          "from": "delta",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 2,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 30,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 29,
+          "from": "delta",
+          "op": "transfer",
+          "to": "beta"
+        }
+      ],
+      "reference": [
+        {
+          "amount": 14,
+          "from": "delta",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 2,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 30,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 29,
+          "from": "delta",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 8,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "delta"
+        }
+      ]
+    }
+  },
+  {
+    "category": "discrimination",
+    "expected": {
+      "noise": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.0,
+        "valid": true
+      },
+      "partial": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.45,
+        "valid": true
+      },
+      "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+      }
+    },
+    "id": "RL-010",
+    "task": {
+      "difficulty": 3,
+      "environment": {
+        "size": 6,
+        "walls": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            4
+          ]
+        ]
+      },
+      "family": "route",
+      "goal_state": {
+        "pos": [
+          2,
+          0
+        ]
+      },
+      "initial_state": {
+        "pos": [
+          0,
+          0
+        ]
+      },
+      "max_steps": 16,
+      "prompt": "Navigate the grid with move actions (N/S/E/W) from the start cell to the goal cell without crossing walls or the edge.",
+      "reference_trajectory": [
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "W",
+          "op": "move"
+        },
+        {
+          "dir": "W",
+          "op": "move"
+        },
+        {
+          "dir": "W",
+          "op": "move"
+        }
+      ],
+      "seed": 12,
+      "task_id": "RLT-route-0012-d3"
+    },
+    "trajectories": {
+      "noise": [
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "W",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "S",
+          "op": "move"
+        },
+        {
+          "dir": "N",
+          "op": "move"
+        }
+      ],
+      "partial": [
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "W",
+          "op": "move"
+        },
+        {
+          "dir": "W",
+          "op": "move"
+        }
+      ],
+      "reference": [
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        },
+        {
+          "dir": "W",
+          "op": "move"
+        },
+        {
+          "dir": "W",
+          "op": "move"
+        },
+        {
+          "dir": "W",
+          "op": "move"
+        }
+      ]
+    }
+  },
+  {
+    "category": "discrimination",
+    "expected": {
+      "noise": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.0,
+        "valid": true
+      },
+      "partial": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.27,
+        "valid": true
+      },
+      "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+      }
+    },
+    "id": "RL-011",
+    "task": {
+      "difficulty": 2,
+      "environment": {
+        "functions": [
+          "dedupe",
+          "lower",
+          "reverse",
+          "sort_chars",
+          "strip_vowels",
+          "swapcase",
+          "upper"
+        ]
+      },
+      "family": "transform",
+      "goal_state": {
+        "text": "-FGKRST"
+      },
+      "initial_state": {
+        "text": "task-forge"
+      },
+      "max_steps": 10,
+      "prompt": "Apply string transforms so the text matches the goal text exactly.",
+      "reference_trajectory": [
+        {
+          "fn": "upper",
+          "op": "apply"
+        },
+        {
+          "fn": "upper",
+          "op": "apply"
+        },
+        {
+          "fn": "strip_vowels",
+          "op": "apply"
+        },
+        {
+          "fn": "upper",
+          "op": "apply"
+        },
+        {
+          "fn": "sort_chars",
+          "op": "apply"
+        }
+      ],
+      "seed": 21,
+      "task_id": "RLT-transform-0021-d2"
+    },
+    "trajectories": {
+      "noise": [
+        {
+          "fn": "dedupe",
+          "op": "apply"
+        },
+        {
+          "fn": "reverse",
+          "op": "apply"
+        },
+        {
+          "fn": "reverse",
+          "op": "apply"
+        },
+        {
+          "fn": "sort_chars",
+          "op": "apply"
+        },
+        {
+          "fn": "reverse",
+          "op": "apply"
+        }
+      ],
+      "partial": [
+        {
+          "fn": "upper",
+          "op": "apply"
+        },
+        {
+          "fn": "upper",
+          "op": "apply"
+        },
+        {
+          "fn": "strip_vowels",
+          "op": "apply"
+        },
+        {
+          "fn": "upper",
+          "op": "apply"
+        }
+      ],
+      "reference": [
+        {
+          "fn": "upper",
+          "op": "apply"
+        },
+        {
+          "fn": "upper",
+          "op": "apply"
+        },
+        {
+          "fn": "strip_vowels",
+          "op": "apply"
+        },
+        {
+          "fn": "upper",
+          "op": "apply"
+        },
+        {
+          "fn": "sort_chars",
+          "op": "apply"
+        }
+      ]
+    }
+  },
+  {
+    "category": "discrimination",
+    "expected": {
+      "noise": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.0,
+        "valid": true
+      },
+      "partial": {
+        "goal_reached": false,
+        "invalid_index": null,
+        "reward": 0.8203,
+        "valid": true
+      },
+      "reference": {
+        "goal_reached": true,
+        "invalid_index": null,
+        "reward": 1.0,
+        "valid": true
+      }
+    },
+    "id": "RL-012",
+    "task": {
+      "difficulty": 3,
+      "environment": {
+        "accounts": [
+          "alpha",
+          "beta",
+          "gamma",
+          "delta"
+        ]
+      },
+      "family": "tally",
+      "goal_state": {
+        "balances": {
+          "alpha": 165,
+          "beta": 108,
+          "delta": 81,
+          "gamma": 84
+        }
+      },
+      "initial_state": {
+        "balances": {
+          "alpha": 87,
+          "beta": 125,
+          "delta": 80,
+          "gamma": 146
+        }
+      },
+      "max_steps": 16,
+      "prompt": "Move funds between the accounts with transfer actions so the final balances match the goal balances exactly.",
+      "reference_trajectory": [
+        {
+          "amount": 23,
+          "from": "beta",
+          "op": "transfer",
+          "to": "delta"
+        },
+        {
+          "amount": 23,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 9,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 18,
+          "from": "delta",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 28,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 4,
+          "from": "delta",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 13,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 7,
+          "from": "beta",
+          "op": "transfer",
+          "to": "gamma"
+        }
+      ],
+      "seed": 3,
+      "task_id": "RLT-tally-0003-d3"
+    },
+    "trajectories": {
+      "noise": [
+        {
+          "amount": 2,
+          "from": "delta",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 10,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 29,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 26,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "delta"
+        },
+        {
+          "amount": 17,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 30,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 19,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 8,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "delta"
+        }
+      ],
+      "partial": [
+        {
+          "amount": 23,
+          "from": "beta",
+          "op": "transfer",
+          "to": "delta"
+        },
+        {
+          "amount": 23,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 9,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 18,
+          "from": "delta",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 28,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 4,
+          "from": "delta",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 13,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "beta"
+        }
+      ],
+      "reference": [
+        {
+          "amount": 23,
+          "from": "beta",
+          "op": "transfer",
+          "to": "delta"
+        },
+        {
+          "amount": 23,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 9,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 18,
+          "from": "delta",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 28,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 4,
+          "from": "delta",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 13,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 7,
+          "from": "beta",
+          "op": "transfer",
+          "to": "gamma"
+        }
+      ]
+    }
+  },
+  {
+    "category": "invalid",
+    "expected": {
+      "overdraft": {
+        "goal_reached": false,
+        "invalid_index": 1,
+        "reward": 0.0,
+        "valid": false
+      }
+    },
+    "id": "RL-013",
+    "task": {
+      "difficulty": 2,
+      "environment": {
+        "accounts": [
+          "alpha",
+          "beta",
+          "gamma",
+          "delta"
+        ]
+      },
+      "family": "tally",
+      "goal_state": {
+        "balances": {
+          "alpha": 85,
+          "beta": 69,
+          "delta": 46,
+          "gamma": 206
+        }
+      },
+      "initial_state": {
+        "balances": {
+          "alpha": 58,
+          "beta": 79,
+          "delta": 72,
+          "gamma": 197
+        }
+      },
+      "max_steps": 10,
+      "prompt": "Move funds between the accounts with transfer actions so the final balances match the goal balances exactly.",
+      "reference_trajectory": [
+        {
+          "amount": 26,
+          "from": "delta",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 16,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 22,
+          "from": "beta",
+          "op": "transfer",
+          "to": "gamma"
+        },
+        {
+          "amount": 30,
+          "from": "beta",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 13,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        }
+      ],
+      "seed": 41,
+      "task_id": "RLT-tally-0041-d2"
+    },
+    "trajectories": {
+      "overdraft": [
+        {
+          "amount": 26,
+          "from": "delta",
+          "op": "transfer",
+          "to": "beta"
+        },
+        {
+          "amount": 999999,
+          "from": "alpha",
+          "op": "transfer",
+          "to": "beta"
+        }
+      ]
+    }
+  },
+  {
+    "category": "invalid",
+    "expected": {
+      "out_of_bounds": {
+        "goal_reached": false,
+        "invalid_index": 0,
+        "reward": 0.0,
+        "valid": false
+      }
+    },
+    "id": "RL-014",
+    "task": {
+      "difficulty": 1,
+      "environment": {
+        "size": 6,
+        "walls": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      "family": "route",
+      "goal_state": {
+        "pos": [
+          1,
+          2
+        ]
+      },
+      "initial_state": {
+        "pos": [
+          0,
+          0
+        ]
+      },
+      "max_steps": 6,
+      "prompt": "Navigate the grid with move actions (N/S/E/W) from the start cell to the goal cell without crossing walls or the edge.",
+      "reference_trajectory": [
+        {
+          "dir": "S",
+          "op": "move"
+        },
+        {
+          "dir": "S",
+          "op": "move"
+        },
+        {
+          "dir": "E",
+          "op": "move"
+        }
+      ],
+      "seed": 6,
+      "task_id": "RLT-route-0006-d1"
+    },
+    "trajectories": {
+      "out_of_bounds": [
+        {
+          "dir": "N",
+          "op": "move"
+        }
+      ]
+    }
+  },
+  {
+    "category": "invalid",
+    "expected": {
+      "unknown_fn": {
+        "goal_reached": false,
+        "invalid_index": 0,
+        "reward": 0.0,
+        "valid": false
+      }
+    },
+    "id": "RL-015",
+    "task": {
+      "difficulty": 1,
+      "environment": {
+        "functions": [
+          "dedupe",
+          "lower",
+          "reverse",
+          "sort_chars",
+          "strip_vowels",
+          "swapcase",
+          "upper"
+        ]
+      },
+      "family": "transform",
+      "goal_state": {
+        "text": "-ADEHNRSW"
+      },
+      "initial_state": {
+        "text": "reward-harness"
+      },
+      "max_steps": 6,
+      "prompt": "Apply string transforms so the text matches the goal text exactly.",
+      "reference_trajectory": [
+        {
+          "fn": "swapcase",
+          "op": "apply"
+        },
+        {
+          "fn": "sort_chars",
+          "op": "apply"
+        },
+        {
+          "fn": "dedupe",
+          "op": "apply"
+        }
+      ],
+      "seed": 15,
+      "task_id": "RLT-transform-0015-d1"
+    },
+    "trajectories": {
+      "unknown_fn": [
+        {
+          "fn": "explode",
+          "op": "apply"
+        }
+      ]
+    }
+  },
+  {
+    "category": "invalid",
+    "expected": {
+      "malformed": {
+        "goal_reached": false,
+        "invalid_index": 1,
+        "reward": 0.0,
+        "valid": false
+      }
+    },
+    "id": "RL-016",
+    "task": {
+      "difficulty": 1,
+      "environment": {
+        "accounts": [
+          "alpha",
+          "beta",
+          "gamma",
+          "delta"
+        ]
+      },
+      "family": "tally",
+      "goal_state": {
+        "balances": {
+          "alpha": 221,
+          "beta": 193,
+          "delta": 112,
+          "gamma": 182
+        }
+      },
+      "initial_state": {
+        "balances": {
+          "alpha": 192,
+          "beta": 193,
+          "delta": 166,
+          "gamma": 157
+        }
+      },
+      "max_steps": 6,
+      "prompt": "Move funds between the accounts with transfer actions so the final balances match the goal balances exactly.",
+      "reference_trajectory": [
+        {
+          "amount": 5,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 24,
+          "from": "delta",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        {
+          "amount": 30,
+          "from": "delta",
+          "op": "transfer",
+          "to": "gamma"
+        }
+      ],
+      "seed": 52,
+      "task_id": "RLT-tally-0052-d1"
+    },
+    "trajectories": {
+      "malformed": [
+        {
+          "amount": 5,
+          "from": "gamma",
+          "op": "transfer",
+          "to": "alpha"
+        },
+        "spin"
+      ]
+    }
+  }
+]

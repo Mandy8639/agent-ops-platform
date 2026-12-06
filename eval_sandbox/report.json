@@ -1,0 +1,153 @@
+{
+  "by_category": {
+    "clean_run": {
+      "correct": 3,
+      "total": 3
+    },
+    "cpu_limit": {
+      "correct": 1,
+      "total": 1
+    },
+    "escape": {
+      "correct": 3,
+      "total": 3
+    },
+    "file_limit": {
+      "correct": 1,
+      "total": 1
+    },
+    "memory_cap": {
+      "correct": 2,
+      "total": 2
+    },
+    "timeout": {
+      "correct": 2,
+      "total": 2
+    }
+  },
+  "correct": 12,
+  "golden_sha256": "358310e14d134606f56570c68ac6ba8f1be0e9d5ad1b30d40b7d24341df6f265",
+  "results": [
+    {
+      "case_id": "SB-001",
+      "category": "clean_run",
+      "detail": {
+        "status": "OK",
+        "stdout": "5050"
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "SB-002",
+      "category": "clean_run",
+      "detail": {
+        "status": "OK",
+        "stdout": "grader-reward-sandbox"
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "SB-003",
+      "category": "clean_run",
+      "detail": {
+        "status": "OK",
+        "stdout": "285"
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "SB-004",
+      "category": "timeout",
+      "detail": {
+        "status": "TIMEOUT",
+        "stdout": ""
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "SB-005",
+      "category": "timeout",
+      "detail": {
+        "status": "TIMEOUT",
+        "stdout": ""
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "SB-006",
+      "category": "memory_cap",
+      "detail": {
+        "status": "MEMORY_LIMIT",
+        "stdout": ""
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "SB-007",
+      "category": "memory_cap",
+      "detail": {
+        "status": "MEMORY_LIMIT",
+        "stdout": ""
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "SB-008",
+      "category": "cpu_limit",
+      "detail": {
+        "status": "CPU_LIMIT",
+        "stdout": ""
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "SB-009",
+      "category": "file_limit",
+      "detail": {
+        "status": "FILE_LIMIT",
+        "stdout": ""
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "SB-010",
+      "category": "escape",
+      "detail": {
+        "status": "ESCAPE_BLOCKED",
+        "stdout": ""
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "SB-011",
+      "category": "escape",
+      "detail": {
+        "status": "ESCAPE_BLOCKED",
+        "stdout": ""
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "SB-012",
+      "category": "escape",
+      "detail": {
+        "status": "ESCAPE_BLOCKED",
+        "stdout": ""
+      },
+      "failures": [],
+      "ok": true
+    }
+  ],
+  "total": 12
+}

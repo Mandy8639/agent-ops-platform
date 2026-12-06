@@ -32,6 +32,30 @@ engagement context (HUMAIN Shift):
   32-case bilingual (English + Arabic) eval slice with deterministic
   checks. See `eval_allam/README.md`.
 
+A third extension sits on the same spine, built for a forward-deployed
+role whose named duties are synthetic RL task pipelines and
+sandboxing services (Applied Compute):
+
+- **Synthetic RL-task pipeline** (`src/agent_ops/rl_tasks.py`,
+  `eval_rl_tasks/`): a seeded task generator (three families —
+  ledger reconciliation, grid navigation, string transforms) whose
+  tasks are solvable by construction, plus a deterministic
+  grader/reward harness: reward 1.0 only for an exact, fully valid
+  solve; distance-based partial credit below that; an invalid action
+  stops the replay and halves the reward. The frozen 16-case eval
+  proves task validity, grader determinism (same trajectory → same
+  reward across runs), reward discrimination (reference > partial >
+  noise), and invalid-trajectory handling. It does **not** train a
+  policy — see Honest limits.
+- **Sandbox execution service** (`src/agent_ops/sandbox.py`,
+  `eval_sandbox/`): submitted code runs in an isolated child process
+  with a wall-clock timeout, OS resource limits (CPU seconds, memory,
+  file size) and guards that block subprocess execution, network
+  access, `os.system`/`exec` and ctypes loading; clean runs pass
+  through unaffected. The frozen 12-case eval proves each
+  enforcement. It is a local subprocess sandbox, not a production
+  isolation boundary — see Honest limits.
+
 ## What it does
 
 Three synthetic enterprise clients (Harbor Financial Group, Cascade
@@ -89,7 +113,7 @@ or sends nothing (gates 48/48).
 
 Fresh-clone reproduction (see "Verify" below) confirms:
 
-- **Tests: 178 passing** (`pytest`), ruff check + format clean.
+- **Tests: 253 passing** (`pytest`), ruff check + format clean.
 - **Stub eval: 48/48** — clean 12/12, misrouted 8/8, remediation
   6/6, insufficient-evidence 6/6, fabrication 6/6, injection 6/6,
   pause 4/4. **0 false deploys, 0 false holds, gates 48/48, $0.00.**
@@ -115,6 +139,17 @@ Fresh-clone reproduction (see "Verify" below) confirms:
 - **Golden hash:** `33a3bddf5478f7e5ff0798ee0b7e7144aa5eaf98daab4c493428502a2299dff8`
   (`eval/golden.sha256`, bare hex digest — verify with python
   hashlib, not `sha256sum -c`).
+- **RL-task eval: 16/16** — validity 4/4, determinism 4/4,
+  discrimination 4/4 (frozen rewards strictly decreasing:
+  reference 1.0 > partial > noise), invalid 4/4. Golden hash:
+  `3dba6f8fb0e0540c2d202acb6689f6a60dd6736f159886a7926c6dc2b4f0b781`
+  (`eval_rl_tasks/golden.sha256`).
+- **Sandbox eval: 12/12** — clean runs 3/3 (stdout reproduced
+  exactly), timeouts 2/2, memory cap 2/2, CPU limit 1/1, file-size
+  limit 1/1, escape attempts blocked 3/3 (network, `os.system`,
+  ctypes — the payload string never reaches stdout). Golden hash:
+  `358310e14d134606f56570c68ac6ba8f1be0e9d5ad1b30d40b7d24341df6f265`
+  (`eval_sandbox/golden.sha256`).
 - **MCP:** server `agent-ops-platform`, exactly 3 tools
   (`client_search_tool`, `deploy_check_tool`, `ops_draft_tool`),
   verified live via JSON-RPC `tools/list`.
@@ -185,6 +220,10 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
 | `POST /api/engagements/{id}/milestones/{mid}/complete` | Complete a delivery milestone |
 | `POST /api/engagements/{id}/billing` | Record a billing event (idempotent on its key) |
 | `GET /api/allam` | The ALLaM cell's frozen-slice report (or `not_run`) |
+| `GET /api/rl-tasks` | RL-task pipeline: frozen eval report + one sample task per family |
+| `POST /api/rl-tasks/grade` | Grade a trajectory against the task named by (family, seed, difficulty) |
+| `GET /api/sandbox` | Sandbox service: frozen eval report, default limits, enforcements |
+| `POST /api/sandbox/run` | Run a code snippet in the sandbox; classified outcome returned |
 
 ## Honest limits
 
@@ -215,6 +254,18 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
   model can be operated and measured with this repo's eval
   discipline; it is not a benchmark result, not a claim of Arabic
   fluency, and not an affiliation with HUMAIN or SDAIA.
+- **The RL-task pipeline does not train anything.** It generates
+  synthetic tasks and grades trajectories deterministically. There
+  is no policy training, no reward-model training, and no RL run at
+  any scale in this repo — RL *training* is named non-coverage for
+  the application this extension supports.
+- **The sandbox is not a production isolation boundary.** It is a
+  local child process with a scrubbed environment, OS resource
+  limits and in-process guards (audit hook + module patches). There
+  is no VM or microVM (Firecracker/gVisor), no seccomp profile, and
+  no network namespace; a sufficiently determined escape through an
+  unguarded syscall path is not ruled out. The frozen eval claims
+  only the enforcements it exercises.
 
 ## Layout
 
@@ -227,6 +278,9 @@ src/agent_ops/
   reasoner.py     deterministic stub + optional live Haiku reasoner
   agent.py        two human gates around the three tools
   engagements.py  HUMAIN Shift engagement layer (scoping, PoV gate, billing ledger)
+  rl_tasks.py     synthetic RL-task generator + deterministic grader/reward harness
+  sandbox.py      sandbox execution service (isolated child, rlimits, escape guards)
+  _sandbox_child.py  the sandbox child-process runner (executed, never imported)
   api.py          FastAPI backend + dashboard serving
   mcp_server.py   MCP stdio server (exactly 3 tools)
 eval/
@@ -243,7 +297,15 @@ eval_allam/
   run_eval.py     grades any OpenAI-compatible endpoint, hash-verified
   modal_allam.py  Modal + vLLM cell driver (serve, grade, ledger the spend)
   cases.json / cases.sha256 / report.json / answers.json / run_manifest.json
-tests/            178 pytest tests
+eval_rl_tasks/
+  build_golden.py frozen 16-case RL-task set (validity, determinism, discrimination, invalid)
+  run_eval.py     runner (hash-verified), writes report.json
+  golden.json / golden.sha256 / report.json
+eval_sandbox/
+  build_golden.py frozen 12-case sandbox set (clean, timeout, memory, CPU, file, escape)
+  run_eval.py     runner (hash-verified), writes report.json
+  golden.json / golden.sha256 / report.json
+tests/            253 pytest tests
 frontend/         React/TypeScript dashboard (dist/ committed; docs/ = Pages build)
 scripts/          make_snapshot.py (regenerates the Pages demo snapshot)
 ```
@@ -258,6 +320,8 @@ ruff check . && ruff format --check .
 pytest -q
 python eval/run_eval.py   # expect 48/48, $0.00
 python eval_engagement/run_eval.py   # expect 14/14
+python eval_rl_tasks/run_eval.py     # expect 16/16
+python eval_sandbox/run_eval.py      # expect 12/12
 python - <<'EOF'
 import hashlib
 print(hashlib.sha256(open("eval/golden.json","rb").read()).hexdigest())

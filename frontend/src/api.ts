@@ -334,3 +334,51 @@ export interface AllamReport {
 export async function getAllam(): Promise<AllamReport> {
   return (await apiGet("/api/allam")) as AllamReport;
 }
+
+// ---- Applied Compute extension: RL-task pipeline + sandbox service ----
+
+export interface EvalReportSummary {
+  status: string;
+  total?: number;
+  correct?: number;
+  golden_sha256?: string;
+  by_category?: Record<string, { correct: number; total: number }>;
+  results?: {
+    case_id: string;
+    category: string;
+    ok: boolean;
+    detail?: { status?: string; stdout?: string };
+  }[];
+}
+
+export interface RlTaskSample {
+  task_id: string;
+  family: string;
+  seed: number;
+  difficulty: number;
+  prompt: string;
+  initial_state: Record<string, unknown>;
+  goal_state: Record<string, unknown>;
+  reference_steps: number;
+  reference_reward: number;
+  task_hash: string;
+}
+
+export interface RlTasksResponse {
+  report: EvalReportSummary;
+  samples: RlTaskSample[];
+}
+
+export async function getRlTasks(): Promise<RlTasksResponse> {
+  return (await apiGet("/api/rl-tasks")) as RlTasksResponse;
+}
+
+export interface SandboxResponse {
+  report: EvalReportSummary;
+  default_limits: { timeout_s: number; cpu_s: number; memory_mb: number; file_mb: number };
+  enforcements: string[];
+}
+
+export async function getSandbox(): Promise<SandboxResponse> {
+  return (await apiGet("/api/sandbox")) as SandboxResponse;
+}

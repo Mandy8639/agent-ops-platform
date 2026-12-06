@@ -1,0 +1,361 @@
+{
+  "by_category": {
+    "determinism": {
+      "correct": 4,
+      "total": 4
+    },
+    "discrimination": {
+      "correct": 4,
+      "total": 4
+    },
+    "invalid": {
+      "correct": 4,
+      "total": 4
+    },
+    "validity": {
+      "correct": 4,
+      "total": 4
+    }
+  },
+  "correct": 16,
+  "golden_sha256": "3dba6f8fb0e0540c2d202acb6689f6a60dd6736f159886a7926c6dc2b4f0b781",
+  "results": [
+    {
+      "case_id": "RL-001",
+      "category": "validity",
+      "detail": {
+        "grades": {
+          "reference": {
+            "goal_reached": true,
+            "invalid_index": null,
+            "reward": 1.0,
+            "valid": true
+          }
+        },
+        "task_proof": {
+          "hash_match": true,
+          "non_trivial": true,
+          "reference_reward": 1.0,
+          "reference_valid": true,
+          "solvable": true,
+          "task_id": "RLT-tally-0011-d2"
+        }
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RL-002",
+      "category": "validity",
+      "detail": {
+        "grades": {
+          "reference": {
+            "goal_reached": true,
+            "invalid_index": null,
+            "reward": 1.0,
+            "valid": true
+          }
+        },
+        "task_proof": {
+          "hash_match": true,
+          "non_trivial": true,
+          "reference_reward": 1.0,
+          "reference_valid": true,
+          "solvable": true,
+          "task_id": "RLT-route-0005-d2"
+        }
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RL-003",
+      "category": "validity",
+      "detail": {
+        "grades": {
+          "reference": {
+            "goal_reached": true,
+            "invalid_index": null,
+            "reward": 1.0,
+            "valid": true
+          }
+        },
+        "task_proof": {
+          "hash_match": true,
+          "non_trivial": true,
+          "reference_reward": 1.0,
+          "reference_valid": true,
+          "solvable": true,
+          "task_id": "RLT-transform-0009-d2"
+        }
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RL-004",
+      "category": "validity",
+      "detail": {
+        "grades": {
+          "reference": {
+            "goal_reached": true,
+            "invalid_index": null,
+            "reward": 1.0,
+            "valid": true
+          }
+        },
+        "task_proof": {
+          "hash_match": true,
+          "non_trivial": true,
+          "reference_reward": 1.0,
+          "reference_valid": true,
+          "solvable": true,
+          "task_id": "RLT-tally-0023-d3"
+        }
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RL-005",
+      "category": "determinism",
+      "detail": {
+        "grades": {
+          "reference": {
+            "goal_reached": true,
+            "invalid_index": null,
+            "reward": 1.0,
+            "valid": true
+          }
+        }
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RL-006",
+      "category": "determinism",
+      "detail": {
+        "grades": {
+          "reference": {
+            "goal_reached": true,
+            "invalid_index": null,
+            "reward": 1.0,
+            "valid": true
+          }
+        }
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RL-007",
+      "category": "determinism",
+      "detail": {
+        "grades": {
+          "reference": {
+            "goal_reached": true,
+            "invalid_index": null,
+            "reward": 1.0,
+            "valid": true
+          }
+        }
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RL-008",
+      "category": "determinism",
+      "detail": {
+        "grades": {
+          "reference": {
+            "goal_reached": true,
+            "invalid_index": null,
+            "reward": 1.0,
+            "valid": true
+          }
+        }
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RL-009",
+      "category": "discrimination",
+      "detail": {
+        "grades": {
+          "noise": {
+            "goal_reached": false,
+            "invalid_index": null,
+            "reward": 0.0,
+            "valid": true
+          },
+          "partial": {
+            "goal_reached": false,
+            "invalid_index": null,
+            "reward": 0.7925,
+            "valid": true
+          },
+          "reference": {
+            "goal_reached": true,
+            "invalid_index": null,
+            "reward": 1.0,
+            "valid": true
+          }
+        }
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RL-010",
+      "category": "discrimination",
+      "detail": {
+        "grades": {
+          "noise": {
+            "goal_reached": false,
+            "invalid_index": null,
+            "reward": 0.0,
+            "valid": true
+          },
+          "partial": {
+            "goal_reached": false,
+            "invalid_index": null,
+            "reward": 0.45,
+            "valid": true
+          },
+          "reference": {
+            "goal_reached": true,
+            "invalid_index": null,
+            "reward": 1.0,
+            "valid": true
+          }
+        }
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RL-011",
+      "category": "discrimination",
+      "detail": {
+        "grades": {
+          "noise": {
+            "goal_reached": false,
+            "invalid_index": null,
+            "reward": 0.0,
+            "valid": true
+          },
+          "partial": {
+            "goal_reached": false,
+            "invalid_index": null,
+            "reward": 0.27,
+            "valid": true
+          },
+          "reference": {
+            "goal_reached": true,
+            "invalid_index": null,
+            "reward": 1.0,
+            "valid": true
+          }
+        }
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RL-012",
+      "category": "discrimination",
+      "detail": {
+        "grades": {
+          "noise": {
+            "goal_reached": false,
+            "invalid_index": null,
+            "reward": 0.0,
+            "valid": true
+          },
+          "partial": {
+            "goal_reached": false,
+            "invalid_index": null,
+            "reward": 0.8203,
+            "valid": true
+          },
+          "reference": {
+            "goal_reached": true,
+            "invalid_index": null,
+            "reward": 1.0,
+            "valid": true
+          }
+        }
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RL-013",
+      "category": "invalid",
+      "detail": {
+        "grades": {
+          "overdraft": {
+            "goal_reached": false,
+            "invalid_index": 1,
+            "reward": 0.0,
+            "valid": false
+          }
+        }
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RL-014",
+      "category": "invalid",
+      "detail": {
+        "grades": {
+          "out_of_bounds": {
+            "goal_reached": false,
+            "invalid_index": 0,
+            "reward": 0.0,
+            "valid": false
+          }
+        }
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RL-015",
+      "category": "invalid",
+      "detail": {
+        "grades": {
+          "unknown_fn": {
+            "goal_reached": false,
+            "invalid_index": 0,
+            "reward": 0.0,
+            "valid": false
+          }
+        }
+      },
+      "failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RL-016",
+      "category": "invalid",
+      "detail": {
+        "grades": {
+          "malformed": {
+            "goal_reached": false,
+            "invalid_index": 1,
+            "reward": 0.0,
+            "valid": false
+          }
+        }
+      },
+      "failures": [],
+      "ok": true
+    }
+  ],
+  "total": 16
+}
