@@ -499,3 +499,121 @@ export interface AtsExecutionResponse {
 export async function getAtsExecution(): Promise<AtsExecutionResponse> {
   return (await apiGet("/api/ats-execution")) as AtsExecutionResponse;
 }
+
+// ---- Referral Intake Pack (eval_referral_intake/ + referral_intake.py) ----
+
+export interface ReferralAcceptance {
+  customer_id: string;
+  documents: number;
+  fields_graded: number;
+  fields_correct: number;
+  field_accuracy: number;
+  accuracy_bar: number;
+  routing_correct: number;
+  routing_accuracy: number;
+  routing_bar: number;
+  phi_leaks: number;
+  passed: boolean;
+}
+
+export interface ReferralCustomer {
+  customer_id: string;
+  customer_name: string;
+  stage: string;
+  config_frozen: boolean;
+  config: {
+    document_types: string[];
+    field_schema: string[];
+    required_fields: string[];
+    review_threshold: number;
+  };
+  acceptance: ReferralAcceptance | null;
+  synthetic: boolean;
+}
+
+export interface ReferralFieldView {
+  field: string;
+  value: string | null;
+  confidence: number;
+  citation_line: number | null;
+  citation_text: string | null;
+  flags: string[];
+  phi: boolean;
+}
+
+export interface ReferralDocumentView {
+  doc_id: string;
+  customer_id: string;
+  doc_type: string;
+  route: string;
+  reasons: string[];
+  warnings: string[];
+  phi_findings: string[];
+  mean_confidence: number;
+  fields: ReferralFieldView[];
+  notes: string | null;
+  synthetic: boolean;
+}
+
+export interface ReferralQueueItem {
+  item_id: string;
+  doc_id: string;
+  customer_id: string;
+  reasons: string[];
+  status: string;
+  corrections: Record<string, string>;
+  reviewer: string | null;
+  candidate_id: string | null;
+}
+
+export interface ReferralHealth {
+  documents_processed: number;
+  auto_processed: number;
+  review_queued: number;
+  auto_process_rate: number;
+  review_backlog: number;
+  extraction_drift: number;
+  drift_threshold: number;
+  drift_flag: boolean;
+  exceptions: number;
+  exception_rate: number;
+  exception_rate_threshold: number;
+  rollback_recommended: boolean;
+  synthetic: boolean;
+}
+
+export interface ReferralCandidate {
+  candidate_id: string;
+  customer_id: string;
+  doc_id: string;
+  corrections: Record<string, string>;
+  expected_route: string;
+  reviewer: string;
+  amended_notes: string | null;
+  screened_phi_values: number;
+  synthetic: boolean;
+}
+
+export interface ReferralSuiteReport {
+  golden_sha256?: string;
+  total?: number;
+  correct?: number;
+  by_category?: Record<string, { correct: number; total: number }>;
+}
+
+export interface ReferralIntakeResponse {
+  pack: {
+    customers: ReferralCustomer[];
+    documents: Record<string, ReferralDocumentView[]>;
+    review_queue: ReferralQueueItem[];
+    health: Record<string, ReferralHealth>;
+    candidates: ReferralCandidate[];
+    logs: string[];
+    synthetic: boolean;
+  };
+  suite_report: ReferralSuiteReport | null;
+}
+
+export async function getReferralIntake(): Promise<ReferralIntakeResponse> {
+  return (await apiGet("/api/referral-intake")) as ReferralIntakeResponse;
+}

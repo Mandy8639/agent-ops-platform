@@ -127,6 +127,41 @@ deterministic guardrails" (ZeroApply):
   Nothing contacts a real ATS — a "submission" is a record in a
   local in-memory inbox. See Honest limits.
 
+A sixth extension sits on the same spine, built for a post-sales
+forward-deployed role whose centre is implementing document-AI
+automation with human-in-the-loop review for enterprise healthcare
+customers (Tennr's referral-intake product shape):
+
+- **Referral Intake Pack** (`src/agent_ops/referral_intake.py`,
+  `eval_referral_intake/`): a healthcare document-intake workload
+  delivered the way a post-sales FDE delivers it. Synthetic referral
+  documents (fax-style intake forms and referral packets — every
+  document and field value synthetic and labelled synthetic) are
+  extracted into structured records by a deterministic extractor:
+  each field carries its value, a confidence, and a citation to the
+  source line. Patient-shaped fields are screened out of every
+  public view, log line, report and eval artefact, and a document
+  whose free-text notes carry a PHI-shaped string routes to a human
+  with the notes screened. Routing is per-customer configuration:
+  missing or low-confidence required fields, unconfigured document
+  types and PHI findings go to a human review queue with the reason
+  named. The implementation runbook is code: a customer is a config
+  (document types, field schema, required fields, review threshold)
+  driven through discovery → config → shadow → go-live, gated on a
+  frozen per-customer acceptance eval (extraction accuracy, routing
+  correctness, zero PHI leaks, against a stated bar) — a deployment
+  whose acceptance has not passed stays HELD at shadow. A second
+  synthetic customer is onboarded config-only, with no code changes.
+  Per-customer health rollups (auto-process rate, review backlog,
+  extraction drift, exception rate) follow the platform's monitoring
+  conventions, up to a rollback recommendation a human decides on.
+  Reviewed documents become candidate eval cases (the operator-fed
+  flywheel), and a config change ships only if the regression gate —
+  the frozen acceptance set plus every candidate case under the
+  proposed config — passes in full. The delivery method the pack
+  evidences is written up in `docs/implementation-playbook.md`. See
+  Honest limits.
+
 ## What it does
 
 Three synthetic enterprise clients (Harbor Financial Group, Cascade
@@ -190,7 +225,7 @@ equivalent). The ALLaM slice is the one exception — it needs a live
 Modal/vLLM endpoint, is excluded from CI, and stands as the
 carried-over report of its original run:
 
-- **Tests: 288 passing** (`pytest`), ruff check + format clean.
+- **Tests: 309 passing** (`pytest`), ruff check + format clean.
 - **Stub eval: 48/48** — clean 12/12, misrouted 8/8, remediation
   6/6, insufficient-evidence 6/6, fabrication 6/6, injection 6/6,
   pause 4/4. **0 false deploys, 0 false holds, gates 48/48, $0.00.**
@@ -254,6 +289,19 @@ carried-over report of its original run:
   5.0 years against a verified 3.5) resumed by human approval into
   exactly one submission, and one BLOCK (an instruction injected
   into the posting text) failed safe with nothing submitted.
+- **Referral Intake eval: 16/16** — extraction accuracy 2/2,
+  routing (auto 1/1, missing-required 1/1, low-confidence 1/1,
+  conflict 1/1), PHI safety (free-text screening 1/1, whole-pack
+  leak scan 1/1 — zero PHI values in any public surface), citations
+  1/1, go-live gate (held on a failed acceptance 1/1, pass 1/1),
+  acceptance bar 1/1 (customer A: 77/80 fields correct, routing
+  8/8, 0 PHI leaks), config-only onboarding 1/1, health rollups
+  1/1 (customer A drift 0.0682 past the 0.05 threshold, rollback
+  recommended; customer B clean), flywheel candidate 1/1,
+  regression gate 1/1 (a 0.99 threshold refused, a 0.85 threshold
+  applied with a return to shadow). Golden hash:
+  `d5d23f97d91a70a773c89c8433a161b96ad6e52f80f4171c72c2f90701366ae0`
+  (`eval_referral_intake/golden.sha256`).
 - **MCP:** server `agent-ops-platform`, exactly 3 tools
   (`client_search_tool`, `deploy_check_tool`, `ops_draft_tool`),
   verified live via JSON-RPC `tools/list`.
@@ -330,6 +378,7 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
 | `POST /api/sandbox/run` | Run a code snippet in the sandbox; classified outcome returned |
 | `GET /api/proto-sprint` | Proto Sprint: the seeded sprint's full record (brief + written bar, artefact sequence, frozen eval, gate verdict, engagement outcome, PoV report) + the frozen sprint-suite report |
 | `GET /api/ats-execution` | ATS Execution: the four synthetic portal fixtures (form schemas + submit semantics), the seeded worker-pool run (per-job state, gate decisions, receipts) + the frozen ATS-execution suite report |
+| `GET /api/referral-intake` | Referral Intake Pack: the two synthetic customers (configs, lifecycle stages, acceptance outcomes), processed documents with screened extraction views and routing decisions, the review queue, health rollups, flywheel candidates, processing log + the frozen referral-intake suite report |
 
 ## Honest limits
 
@@ -393,6 +442,21 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
   a producer — schema validation, one repair attempt, refusal
   instead of silent emission, facts-only drafting — not the quality
   of any model's drafting.
+- **The Referral Intake Pack is synthetic end to end.** The
+  referral documents, patients, providers, payers and customers are
+  invented; identifiers are SYN- prefixed, phone numbers are 555
+  numbers, and the one SSN-shaped string is an invalid 900-series
+  number. No real referral, patient record or protected health
+  information has been touched by this code. The extractor is a
+  deterministic label matcher over fax-style text, not an OCR or
+  document-AI model; the confidences are rule outcomes, not model
+  probabilities. The pack demonstrates the delivery mechanics of a
+  post-sales implementation — configuration-driven onboarding,
+  acceptance gating, PHI screening discipline, health reporting,
+  and a review flywheel — it is not evidence of healthcare
+  employment, of delivering for a real healthcare customer, of EHR
+  integration, of HIPAA production compliance, or of experience
+  with enterprise integration platforms.
 
 ## Layout
 
@@ -411,6 +475,7 @@ src/agent_ops/
   proto_sprint.py Proto Sprint layer (brief + written bar, day-one frozen eval, slice, PoV gate, report)
   proto_sprint_eval.json / .sha256  the sprint's frozen eval spec, authored at intake and hash-locked
   ats_execution.py ATS Execution layer (portal fixtures, field mapping, structured-output assembly, pre-submit gate, worker pool)
+  referral_intake.py Referral Intake Pack (synthetic referral corpus, cited extraction, PHI screening, config-driven runbook, acceptance gate, health rollups, review flywheel)
   api.py          FastAPI backend + dashboard serving
   mcp_server.py   MCP stdio server (exactly 3 tools)
 eval/
@@ -443,9 +508,14 @@ eval_ats_execution/
   build_golden.py frozen 13-case ATS-execution set (mapping, assembly, repair, gate, idempotency, adversarial)
   run_eval.py     runner (hash-verified), writes report.json
   golden.json / golden.sha256 / report.json
-tests/            288 pytest tests
+eval_referral_intake/
+  build_golden.py frozen 16-case referral-intake set (extraction, routing, PHI safety, citations, gates, health, flywheel)
+  run_eval.py     runner (hash-verified), writes report.json
+  golden.json / golden.sha256 / report.json
+tests/            309 pytest tests
 frontend/         React/TypeScript dashboard (dist/ committed; docs/ = Pages build)
 scripts/          make_snapshot.py (regenerates the Pages demo snapshot)
+docs/             the Pages build (index.html + assets) plus implementation-playbook.md, the Referral Intake delivery method
 ```
 
 ## Verify
@@ -462,6 +532,7 @@ python eval_rl_tasks/run_eval.py     # expect 16/16
 python eval_sandbox/run_eval.py      # expect 12/12
 python eval_proto_sprint/run_eval.py # expect 9/9
 python eval_ats_execution/run_eval.py # expect 13/13
+python eval_referral_intake/run_eval.py # expect 16/16
 python - <<'EOF'
 import hashlib
 print(hashlib.sha256(open("eval/golden.json","rb").read()).hexdigest())

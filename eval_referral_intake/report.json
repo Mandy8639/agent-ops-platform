@@ -1,0 +1,197 @@
+{
+  "by_category": {
+    "acceptance_bar": {
+      "correct": 1,
+      "total": 1
+    },
+    "citations": {
+      "correct": 1,
+      "total": 1
+    },
+    "config_only_onboarding": {
+      "correct": 1,
+      "total": 1
+    },
+    "extraction_accuracy": {
+      "correct": 2,
+      "total": 2
+    },
+    "flywheel_candidate": {
+      "correct": 1,
+      "total": 1
+    },
+    "gate_held": {
+      "correct": 1,
+      "total": 1
+    },
+    "gate_pass": {
+      "correct": 1,
+      "total": 1
+    },
+    "health_report": {
+      "correct": 1,
+      "total": 1
+    },
+    "phi_safety_free_text": {
+      "correct": 1,
+      "total": 1
+    },
+    "phi_screening": {
+      "correct": 1,
+      "total": 1
+    },
+    "regression_gate": {
+      "correct": 1,
+      "total": 1
+    },
+    "routing_auto": {
+      "correct": 1,
+      "total": 1
+    },
+    "routing_review_conflict": {
+      "correct": 1,
+      "total": 1
+    },
+    "routing_review_low_confidence": {
+      "correct": 1,
+      "total": 1
+    },
+    "routing_review_missing": {
+      "correct": 1,
+      "total": 1
+    }
+  },
+  "correct": 16,
+  "golden_sha256": "d5d23f97d91a70a773c89c8433a161b96ad6e52f80f4171c72c2f90701366ae0",
+  "results": [
+    {
+      "case_id": "RI-001",
+      "category": "extraction_accuracy",
+      "expected": "EXTRACT_OK",
+      "got": "EXTRACT_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RI-002",
+      "category": "extraction_accuracy",
+      "expected": "EXTRACT_OK",
+      "got": "EXTRACT_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RI-003",
+      "category": "routing_auto",
+      "expected": "AUTO",
+      "got": "AUTO",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RI-004",
+      "category": "routing_review_missing",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RI-005",
+      "category": "routing_review_low_confidence",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RI-006",
+      "category": "routing_review_conflict",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RI-007",
+      "category": "phi_safety_free_text",
+      "expected": "PHI_SAFE",
+      "got": "PHI_SAFE",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RI-008",
+      "category": "phi_screening",
+      "expected": "PHI_CLEAN",
+      "got": "PHI_CLEAN",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RI-009",
+      "category": "citations",
+      "expected": "CITATIONS_OK",
+      "got": "CITATIONS_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RI-010",
+      "category": "gate_held",
+      "expected": "HELD",
+      "got": "HELD",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RI-011",
+      "category": "gate_pass",
+      "expected": "GO_LIVE",
+      "got": "GO_LIVE",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RI-012",
+      "category": "acceptance_bar",
+      "expected": "ACCEPTANCE_OK",
+      "got": "ACCEPTANCE_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RI-013",
+      "category": "config_only_onboarding",
+      "expected": "CONFIG_OK",
+      "got": "CONFIG_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RI-014",
+      "category": "health_report",
+      "expected": "HEALTH_OK",
+      "got": "HEALTH_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RI-015",
+      "category": "flywheel_candidate",
+      "expected": "FLYWHEEL_OK",
+      "got": "FLYWHEEL_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "RI-016",
+      "category": "regression_gate",
+      "expected": "GATE_OK",
+      "got": "GATE_OK",
+      "invariant_failures": [],
+      "ok": true
+    }
+  ],
+  "total": 16
+}

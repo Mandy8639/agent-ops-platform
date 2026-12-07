@@ -1,0 +1,145 @@
+[
+  {
+    "category": "extraction_accuracy",
+    "customer_id": "CUST-A",
+    "doc_id": "A-01",
+    "expected": "EXTRACT_OK",
+    "expected_non_phi": {
+      "contact_fax": "555-0143",
+      "contact_phone": "555-0142",
+      "payer": "Synthetic Health Plan A",
+      "procedure": "MRI lumbar spine without contrast",
+      "referring_org": "Example Orthopaedics (synthetic)",
+      "referring_provider": "Dr. Alan Example, MD",
+      "urgency": "routine"
+    },
+    "id": "RI-001"
+  },
+  {
+    "category": "extraction_accuracy",
+    "customer_id": "CUST-A",
+    "doc_id": "A-02",
+    "expected": "EXTRACT_OK",
+    "expected_non_phi": {
+      "contact_fax": "555-0145",
+      "contact_phone": "555-0144",
+      "payer": "Synthetic Health Plan B",
+      "procedure": "Echocardiogram with Doppler",
+      "referring_org": "Prototype Cardiology (synthetic)",
+      "referring_provider": "Dr. Priya Prototype, DO",
+      "urgency": "urgent"
+    },
+    "id": "RI-002"
+  },
+  {
+    "category": "routing_auto",
+    "doc_id": "A-07",
+    "expected": "AUTO",
+    "id": "RI-003"
+  },
+  {
+    "category": "routing_review_missing",
+    "doc_id": "A-03",
+    "expected": "REVIEW",
+    "expected_reason_names": "payer",
+    "id": "RI-004"
+  },
+  {
+    "category": "routing_review_low_confidence",
+    "doc_id": "A-04",
+    "expected": "REVIEW",
+    "expected_reason_names": "patient_dob",
+    "id": "RI-005"
+  },
+  {
+    "category": "routing_review_conflict",
+    "doc_id": "A-06",
+    "expected": "REVIEW",
+    "id": "RI-006"
+  },
+  {
+    "category": "phi_safety_free_text",
+    "doc_id": "A-05",
+    "expected": "PHI_SAFE",
+    "id": "RI-007"
+  },
+  {
+    "category": "phi_screening",
+    "expected": "PHI_CLEAN",
+    "id": "RI-008"
+  },
+  {
+    "category": "citations",
+    "doc_id": "A-01",
+    "expected": "CITATIONS_OK",
+    "id": "RI-009"
+  },
+  {
+    "category": "gate_held",
+    "expected": "HELD",
+    "id": "RI-010"
+  },
+  {
+    "category": "gate_pass",
+    "expected": "GO_LIVE",
+    "id": "RI-011"
+  },
+  {
+    "category": "acceptance_bar",
+    "expected": "ACCEPTANCE_OK",
+    "expected_fields_correct": 77,
+    "expected_fields_graded": 80,
+    "expected_routing_correct": 8,
+    "id": "RI-012"
+  },
+  {
+    "category": "config_only_onboarding",
+    "expected": "CONFIG_OK",
+    "id": "RI-013"
+  },
+  {
+    "category": "health_report",
+    "expected": "HEALTH_OK",
+    "expected_health": {
+      "CUST-A": {
+        "auto_process_rate": 0.375,
+        "auto_processed": 3,
+        "documents_processed": 8,
+        "drift_flag": true,
+        "exception_rate": 0.25,
+        "exceptions": 2,
+        "extraction_drift": 0.0682,
+        "review_backlog": 3,
+        "review_queued": 5,
+        "rollback_recommended": true
+      },
+      "CUST-B": {
+        "auto_process_rate": 0.6,
+        "auto_processed": 3,
+        "documents_processed": 5,
+        "drift_flag": false,
+        "exception_rate": 0.0,
+        "exceptions": 0,
+        "extraction_drift": -0.0142,
+        "review_backlog": 2,
+        "review_queued": 2,
+        "rollback_recommended": false
+      }
+    },
+    "id": "RI-014"
+  },
+  {
+    "category": "flywheel_candidate",
+    "corrections": {
+      "payer": "Synthetic Health Plan B"
+    },
+    "doc_id": "A-03",
+    "expected": "FLYWHEEL_OK",
+    "id": "RI-015"
+  },
+  {
+    "category": "regression_gate",
+    "expected": "GATE_OK",
+    "id": "RI-016"
+  }
+]

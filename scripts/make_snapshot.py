@@ -39,6 +39,7 @@ LIST_PATHS = [
     "/api/sandbox",
     "/api/proto-sprint",
     "/api/ats-execution",
+    "/api/referral-intake",
 ]
 
 

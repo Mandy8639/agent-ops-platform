@@ -7,6 +7,7 @@ import {
   getCase,
   getEngagement,
   getProtoSprint,
+  getReferralIntake,
   getRlTasks,
   getSandbox,
   isSnapshotMode,
@@ -30,6 +31,7 @@ import {
   type ExceptionItem,
   type MonitoringRow,
   type ProtoSprintResponse,
+  type ReferralIntakeResponse,
   type RlTasksResponse,
   type SandboxResponse,
 } from "./api";
@@ -44,7 +46,8 @@ type Tab =
   | "rl"
   | "sandbox"
   | "sprint"
-  | "ats";
+  | "ats"
+  | "referral";
 
 function sar(amount: number): string {
   return `SAR ${amount.toLocaleString("en-US")}`;
@@ -92,6 +95,7 @@ export default function App() {
   const [sandbox, setSandbox] = useState<SandboxResponse | null>(null);
   const [protoSprint, setProtoSprint] = useState<ProtoSprintResponse | null>(null);
   const [atsExecution, setAtsExecution] = useState<AtsExecutionResponse | null>(null);
+  const [referralIntake, setReferralIntake] = useState<ReferralIntakeResponse | null>(null);
   const [error, setError] = useState<string>("");
   const [notice, setNotice] = useState<string>("");
 
@@ -103,7 +107,7 @@ export default function App() {
 
   const refresh = useCallback(async () => {
     try {
-      const [c, a, cs, m, e, au, eng, al, rl, sb, ps, ax] = await Promise.all([
+      const [c, a, cs, m, e, au, eng, al, rl, sb, ps, ax, ri] = await Promise.all([
         listClients(),
         listAgents(),
         listCases(),
@@ -116,6 +120,7 @@ export default function App() {
         getSandbox(),
         getProtoSprint(),
         getAtsExecution(),
+        getReferralIntake(),
       ]);
       setClients(c);
       setAgents(a);
@@ -129,6 +134,7 @@ export default function App() {
       setSandbox(sb);
       setProtoSprint(ps);
       setAtsExecution(ax);
+      setReferralIntake(ri);
       setError("");
       if (isSnapshotMode()) {
         setNotice(
@@ -269,6 +275,7 @@ export default function App() {
             ["sandbox", "Sandbox"],
             ["sprint", "Proto Sprint"],
             ["ats", "ATS Execution"],
+            ["referral", "Referral Intake"],
           ] as [Tab, string][]
         ).map(([key, label]) => (
           <button
@@ -1264,6 +1271,244 @@ export default function App() {
             </>
           ) : (
             <p>The ATS execution record is not available in this checkout yet.</p>
+          )}
+        </section>
+      )}
+
+      {tab === "referral" && (
+        <section>
+          <h2>Referral Intake Pack — document AI delivered into healthcare operations</h2>
+          <p className="muted">
+            A post-sales implementation pack on the platform spine: synthetic referral
+            documents (fax-style intake forms and packets) are extracted into structured
+            records — every field with a value, a confidence, and a citation to its source
+            line — and routed by the customer's own configuration. Documents with missing
+            or low-confidence required fields, an unconfigured document type, or
+            PHI-shaped content in their free-text notes go to a human review queue with
+            the reason named; the rest auto-process. Patient-shaped fields are screened
+            in every view below, and the frozen suite scans all public surfaces for PHI
+            leaks. Every document and value is synthetic — invented names, SYN- prefixed
+            identifiers, 555 numbers — and nothing here is a real referral, a real
+            patient record, an EHR integration, or HIPAA production evidence.
+          </p>
+          {referralIntake ? (
+            <>
+              <p>
+                <strong>
+                  {referralIntake.pack.customers.length} synthetic customers
+                </strong>{" "}
+                ·{" "}
+                {Object.values(referralIntake.pack.documents).reduce(
+                  (n, docs) => n + docs.length,
+                  0,
+                )}{" "}
+                documents processed · {referralIntake.pack.review_queue.length} routed to
+                human review · {referralIntake.pack.candidates.length} flywheel candidate
+                cases
+                {referralIntake.suite_report
+                  ? ` · frozen referral-intake suite ${referralIntake.suite_report.correct}/${referralIntake.suite_report.total} cases`
+                  : ""}
+              </p>
+              <h3>Customers — the runbook as configuration</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Stage</th>
+                    <th>Document types</th>
+                    <th>Required fields</th>
+                    <th>Review threshold</th>
+                    <th>Acceptance eval</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {referralIntake.pack.customers.map((customer) => (
+                    <tr key={customer.customer_id}>
+                      <td>{customer.customer_name}</td>
+                      <td>
+                        <span
+                          className={
+                            customer.stage === "go_live"
+                              ? "badge propose"
+                              : customer.stage === "shadow"
+                                ? "badge hold"
+                                : "badge pause"
+                          }
+                        >
+                          {customer.stage.replace("_", " ")}
+                        </span>
+                      </td>
+                      <td>{customer.config.document_types.join(", ")}</td>
+                      <td>{customer.config.required_fields.join(", ")}</td>
+                      <td>{customer.config.review_threshold.toFixed(2)}</td>
+                      <td>
+                        {customer.acceptance
+                          ? `${customer.acceptance.fields_correct}/${customer.acceptance.fields_graded} fields · routing ${(customer.acceptance.routing_accuracy * 100).toFixed(0)}% · ${customer.acceptance.phi_leaks} PHI leaks · ${customer.acceptance.passed ? "PASS" : "FAIL"}`
+                          : "not run yet — held at shadow"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <h3>Deployment health &amp; adoption</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Processed</th>
+                    <th>Auto-process rate</th>
+                    <th>Review backlog</th>
+                    <th>Extraction drift</th>
+                    <th>Exception rate</th>
+                    <th>Rollback recommended</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {referralIntake.pack.customers.map((customer) => {
+                    const health = referralIntake.pack.health[customer.customer_id];
+                    return (
+                      <tr key={customer.customer_id}>
+                        <td>{customer.customer_name}</td>
+                        <td>{health.documents_processed}</td>
+                        <td>{(health.auto_process_rate * 100).toFixed(1)}%</td>
+                        <td>{health.review_backlog}</td>
+                        <td>
+                          {health.extraction_drift.toFixed(4)}
+                          {health.drift_flag ? " — drift flag" : ""}
+                        </td>
+                        <td>{(health.exception_rate * 100).toFixed(0)}%</td>
+                        <td>
+                          {health.rollback_recommended ? (
+                            <span className="badge block">yes — human decision</span>
+                          ) : (
+                            "no"
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              <h3>Documents — extraction and routing</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Document</th>
+                    <th>Customer</th>
+                    <th>Type</th>
+                    <th>Route</th>
+                    <th>Reasons / warnings</th>
+                    <th>Mean confidence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.values(referralIntake.pack.documents)
+                    .flat()
+                    .map((doc) => (
+                      <tr key={doc.doc_id}>
+                        <td>{doc.doc_id}</td>
+                        <td>{doc.customer_id}</td>
+                        <td>{doc.doc_type}</td>
+                        <td>
+                          <span
+                            className={
+                              doc.route === "auto_processed"
+                                ? "badge propose"
+                                : "badge hold"
+                            }
+                          >
+                            {doc.route.replace("_", " ")}
+                          </span>
+                        </td>
+                        <td>
+                          {[...doc.reasons, ...doc.warnings].join("; ") || "—"}
+                          {doc.phi_findings.length > 0
+                            ? ` · PHI in free text: ${doc.phi_findings.join(", ")}`
+                            : ""}
+                        </td>
+                        <td>{doc.mean_confidence.toFixed(2)}</td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+              <h3>Human review queue</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Document</th>
+                    <th>Reasons</th>
+                    <th>Status</th>
+                    <th>Reviewer correction</th>
+                    <th>Candidate case</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {referralIntake.pack.review_queue.map((item) => (
+                    <tr key={item.item_id}>
+                      <td>{item.item_id}</td>
+                      <td>{item.doc_id}</td>
+                      <td>{item.reasons.join("; ")}</td>
+                      <td>
+                        <span
+                          className={
+                            item.status === "reviewed" ? "badge propose" : "badge hold"
+                          }
+                        >
+                          {item.status}
+                        </span>
+                      </td>
+                      <td>
+                        {Object.entries(item.corrections)
+                          .map(([k, v]) => `${k}: ${v}`)
+                          .join("; ") || "—"}
+                      </td>
+                      <td>{item.candidate_id ?? "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <h3>Flywheel — reviews become candidate eval cases</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Candidate</th>
+                    <th>Document</th>
+                    <th>Correction</th>
+                    <th>Amended record routes to</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {referralIntake.pack.candidates.map((candidate) => (
+                    <tr key={candidate.candidate_id}>
+                      <td>{candidate.candidate_id}</td>
+                      <td>{candidate.doc_id}</td>
+                      <td>
+                        {Object.entries(candidate.corrections)
+                          .map(([k, v]) => `${k}: ${v}`)
+                          .join("; ")}
+                      </td>
+                      <td>{candidate.expected_route.replace("_", " ")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="muted">
+                Northgate's stream degrades the way real fax intake does — the clean
+                early documents first, then an unknown payer label, a smudged date of
+                birth, a conflicting provider line, and an SSN-shaped string quoted in
+                one document's notes — so its extraction drift crosses the 0.05
+                threshold and the rollup recommends a rollback for a human to decide.
+                Harborview was onboarded with a configuration and a corpus only, no
+                code changes, and is held at shadow until its acceptance eval is run:
+                the go-live gate does not clear on configuration alone. A config change
+                for either customer must first pass the regression gate — the frozen
+                acceptance set plus every flywheel candidate case, re-run under the
+                proposed config.
+              </p>
+            </>
+          ) : (
+            <p>The Referral Intake Pack record is not available in this checkout yet.</p>
           )}
         </section>
       )}

@@ -53,6 +53,9 @@ jobs:
       - name: Frozen eval — ATS execution (eval_ats_execution/)
         run: python eval_ats_execution/run_eval.py
 
+      - name: Frozen eval — referral intake (eval_referral_intake/)
+        run: python eval_referral_intake/run_eval.py
+
       # EXCLUDED FROM CI — eval_allam/ (ALLaM cell): this suite
       # scores a live ALLaM-7B-Instruct endpoint served with vLLM
       # on Modal GPU infrastructure. A GitHub-hosted runner has no

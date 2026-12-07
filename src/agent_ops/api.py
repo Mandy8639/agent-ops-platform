@@ -83,6 +83,19 @@ ATS Execution layer (ZeroApply FDE extension):
   "submission" is a record in a local synthetic inbox — no real ATS
   is contacted.
 
+Referral Intake Pack (Tennr post-sales FDE extension):
+
+- ``GET /api/referral-intake`` — the Referral Intake Pack: the two
+  seeded synthetic customers (one taken through the runbook to
+  go-live, one onboarded config-only and held at shadow), their
+  configurations and lifecycle stages, the processed documents with
+  screened extraction views and routing decisions, the human review
+  queue, the per-customer health rollups, the flywheel candidate
+  cases, the processing log, and the frozen referral-intake suite
+  report read from ``eval_referral_intake/report.json``. Every
+  document and field value is synthetic; PHI-shaped fields are
+  screened in every view this endpoint returns.
+
 The dashboard (``frontend/dist``) is served at ``/`` when built.
 
 Run: ``uvicorn agent_ops.api:app --reload`` (from the repo root, after
@@ -117,6 +130,7 @@ from agent_ops.inventory import (
     REQUESTER_BY_ID,
 )
 from agent_ops.proto_sprint import seeded_sprint
+from agent_ops.referral_intake import seed_workspace as referral_seed_workspace
 from agent_ops.rl_tasks import FAMILIES, generate_task, grade, task_hash
 from agent_ops.sandbox import DEFAULT_LIMITS, Sandbox
 from agent_ops.tools import fitting_records
@@ -694,6 +708,22 @@ def ats_execution() -> dict:
         ],
         "run": ats_seeded_run(),
         "suite_report": _eval_report("eval_ats_execution"),
+    }
+
+
+@app.get("/api/referral-intake")
+def referral_intake() -> dict:
+    """The Referral Intake Pack: the seeded synthetic workspace —
+    both customers with their configs, stages and acceptance
+    outcomes, the processed documents (screened extraction views,
+    routing decisions and reasons), the review queue, the health
+    rollups, the flywheel candidates and the processing log — plus
+    the frozen referral-intake suite report from
+    ``eval_referral_intake/report.json``. All data is synthetic; no
+    real referral or patient record exists anywhere in this layer."""
+    return {
+        "pack": referral_seed_workspace().view(),
+        "suite_report": _eval_report("eval_referral_intake"),
     }
 
 

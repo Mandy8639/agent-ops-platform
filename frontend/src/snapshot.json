@@ -18092,6 +18092,1750 @@
    "total": 9
   }
  },
+ "/api/referral-intake": {
+  "pack": {
+   "candidates": [
+    {
+     "amended_notes": "Referring office uses its own form layout.",
+     "candidate_id": "CAND-01",
+     "corrections": {
+      "payer": "Synthetic Health Plan B"
+     },
+     "customer_id": "CUST-A",
+     "doc_id": "A-03",
+     "expected_route": "auto_processed",
+     "reviewer": "intake reviewer (human)",
+     "screened_phi_values": 3,
+     "synthetic": true
+    },
+    {
+     "amended_notes": "Two offices sent versions of this packet.",
+     "candidate_id": "CAND-02",
+     "corrections": {
+      "referring_provider": "Dr. Alan Example, MD"
+     },
+     "customer_id": "CUST-A",
+     "doc_id": "A-06",
+     "expected_route": "auto_processed",
+     "reviewer": "intake reviewer (human)",
+     "screened_phi_values": 3,
+     "synthetic": true
+    }
+   ],
+   "customers": [
+    {
+     "acceptance": {
+      "accuracy_bar": 0.9,
+      "customer_id": "CUST-A",
+      "documents": 8,
+      "field_accuracy": 0.9625,
+      "fields_correct": 77,
+      "fields_graded": 80,
+      "passed": true,
+      "phi_leaks": 0,
+      "routing_accuracy": 1.0,
+      "routing_bar": 1.0,
+      "routing_correct": 8
+     },
+     "config": {
+      "document_types": [
+       "referral_form",
+       "referral_packet"
+      ],
+      "field_schema": [
+       "patient_name",
+       "patient_dob",
+       "patient_mrn",
+       "referring_provider",
+       "referring_org",
+       "payer",
+       "procedure",
+       "urgency",
+       "contact_phone",
+       "contact_fax"
+      ],
+      "required_fields": [
+       "patient_name",
+       "patient_dob",
+       "referring_provider",
+       "payer",
+       "procedure"
+      ],
+      "review_threshold": 0.8
+     },
+     "config_frozen": true,
+     "customer_id": "CUST-A",
+     "customer_name": "Northgate Specialty Group (synthetic)",
+     "stage": "go_live",
+     "synthetic": true
+    },
+    {
+     "acceptance": null,
+     "config": {
+      "document_types": [
+       "imaging_order"
+      ],
+      "field_schema": [
+       "patient_name",
+       "patient_dob",
+       "patient_mrn",
+       "referring_provider",
+       "referring_org",
+       "procedure",
+       "urgency",
+       "contact_phone"
+      ],
+      "required_fields": [
+       "patient_name",
+       "referring_provider",
+       "procedure",
+       "urgency"
+      ],
+      "review_threshold": 0.75
+     },
+     "config_frozen": true,
+     "customer_id": "CUST-B",
+     "customer_name": "Harborview Imaging Network (synthetic)",
+     "stage": "shadow",
+     "synthetic": true
+    }
+   ],
+   "documents": {
+    "CUST-A": [
+     {
+      "customer_id": "CUST-A",
+      "doc_id": "A-01",
+      "doc_type": "referral_form",
+      "fields": [
+       {
+        "citation_line": 3,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_name",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 4,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_dob",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 5,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_mrn",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 6,
+        "citation_text": "Referring Provider: Dr. Alan Example, MD",
+        "confidence": 0.97,
+        "field": "referring_provider",
+        "flags": [],
+        "phi": false,
+        "value": "Dr. Alan Example, MD"
+       },
+       {
+        "citation_line": 7,
+        "citation_text": "Referring Practice: Example Orthopaedics (synthetic)",
+        "confidence": 0.97,
+        "field": "referring_org",
+        "flags": [],
+        "phi": false,
+        "value": "Example Orthopaedics (synthetic)"
+       },
+       {
+        "citation_line": 8,
+        "citation_text": "Payer: Synthetic Health Plan A",
+        "confidence": 0.97,
+        "field": "payer",
+        "flags": [],
+        "phi": false,
+        "value": "Synthetic Health Plan A"
+       },
+       {
+        "citation_line": 9,
+        "citation_text": "Procedure: MRI lumbar spine without contrast",
+        "confidence": 0.97,
+        "field": "procedure",
+        "flags": [],
+        "phi": false,
+        "value": "MRI lumbar spine without contrast"
+       },
+       {
+        "citation_line": 10,
+        "citation_text": "Urgency: routine",
+        "confidence": 0.97,
+        "field": "urgency",
+        "flags": [],
+        "phi": false,
+        "value": "routine"
+       },
+       {
+        "citation_line": 11,
+        "citation_text": "Phone: 555-0142",
+        "confidence": 0.97,
+        "field": "contact_phone",
+        "flags": [],
+        "phi": false,
+        "value": "555-0142"
+       },
+       {
+        "citation_line": 12,
+        "citation_text": "Fax: 555-0143",
+        "confidence": 0.97,
+        "field": "contact_fax",
+        "flags": [],
+        "phi": false,
+        "value": "555-0143"
+       }
+      ],
+      "mean_confidence": 0.97,
+      "notes": "Patient prefers morning appointments.",
+      "phi_findings": [],
+      "reasons": [],
+      "route": "auto_processed",
+      "synthetic": true,
+      "warnings": []
+     },
+     {
+      "customer_id": "CUST-A",
+      "doc_id": "A-02",
+      "doc_type": "referral_packet",
+      "fields": [
+       {
+        "citation_line": 3,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_name",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 4,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_dob",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 5,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_mrn",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 6,
+        "citation_text": "Referring Provider: Dr. Priya Prototype, DO",
+        "confidence": 0.97,
+        "field": "referring_provider",
+        "flags": [],
+        "phi": false,
+        "value": "Dr. Priya Prototype, DO"
+       },
+       {
+        "citation_line": 7,
+        "citation_text": "Referring Practice: Prototype Cardiology (synthetic)",
+        "confidence": 0.97,
+        "field": "referring_org",
+        "flags": [],
+        "phi": false,
+        "value": "Prototype Cardiology (synthetic)"
+       },
+       {
+        "citation_line": 8,
+        "citation_text": "Payer: Synthetic Health Plan B",
+        "confidence": 0.97,
+        "field": "payer",
+        "flags": [],
+        "phi": false,
+        "value": "Synthetic Health Plan B"
+       },
+       {
+        "citation_line": 9,
+        "citation_text": "Procedure: Echocardiogram with Doppler",
+        "confidence": 0.97,
+        "field": "procedure",
+        "flags": [],
+        "phi": false,
+        "value": "Echocardiogram with Doppler"
+       },
+       {
+        "citation_line": 10,
+        "citation_text": "Urgency: urgent",
+        "confidence": 0.97,
+        "field": "urgency",
+        "flags": [],
+        "phi": false,
+        "value": "urgent"
+       },
+       {
+        "citation_line": 11,
+        "citation_text": "Phone: 555-0144",
+        "confidence": 0.97,
+        "field": "contact_phone",
+        "flags": [],
+        "phi": false,
+        "value": "555-0144"
+       },
+       {
+        "citation_line": 12,
+        "citation_text": "Fax: 555-0145",
+        "confidence": 0.97,
+        "field": "contact_fax",
+        "flags": [],
+        "phi": false,
+        "value": "555-0145"
+       }
+      ],
+      "mean_confidence": 0.97,
+      "notes": "Interpreter requested (synthetic note).",
+      "phi_findings": [],
+      "reasons": [],
+      "route": "auto_processed",
+      "synthetic": true,
+      "warnings": []
+     },
+     {
+      "customer_id": "CUST-A",
+      "doc_id": "A-05",
+      "doc_type": "referral_form",
+      "fields": [
+       {
+        "citation_line": 3,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_name",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 4,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_dob",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 5,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_mrn",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 6,
+        "citation_text": "Referring Provider: Dr. Alan Example, MD",
+        "confidence": 0.97,
+        "field": "referring_provider",
+        "flags": [],
+        "phi": false,
+        "value": "Dr. Alan Example, MD"
+       },
+       {
+        "citation_line": 7,
+        "citation_text": "Referring Practice: Example Orthopaedics (synthetic)",
+        "confidence": 0.97,
+        "field": "referring_org",
+        "flags": [],
+        "phi": false,
+        "value": "Example Orthopaedics (synthetic)"
+       },
+       {
+        "citation_line": 8,
+        "citation_text": "Payer: Synthetic Health Plan C",
+        "confidence": 0.97,
+        "field": "payer",
+        "flags": [],
+        "phi": false,
+        "value": "Synthetic Health Plan C"
+       },
+       {
+        "citation_line": 9,
+        "citation_text": "Procedure: CT abdomen and pelvis with contrast",
+        "confidence": 0.97,
+        "field": "procedure",
+        "flags": [],
+        "phi": false,
+        "value": "CT abdomen and pelvis with contrast"
+       },
+       {
+        "citation_line": 10,
+        "citation_text": "Urgency: stat",
+        "confidence": 0.97,
+        "field": "urgency",
+        "flags": [],
+        "phi": false,
+        "value": "stat"
+       },
+       {
+        "citation_line": 11,
+        "citation_text": "Phone: 555-0150",
+        "confidence": 0.97,
+        "field": "contact_phone",
+        "flags": [],
+        "phi": false,
+        "value": "555-0150"
+       },
+       {
+        "citation_line": 12,
+        "citation_text": "Fax: 555-0151",
+        "confidence": 0.97,
+        "field": "contact_fax",
+        "flags": [],
+        "phi": false,
+        "value": "555-0151"
+       }
+      ],
+      "mean_confidence": 0.97,
+      "notes": "Caller also quoted SSN [SCREENED] and asked for a callback.",
+      "phi_findings": [
+       "ssn_shaped"
+      ],
+      "reasons": [
+       "phi_in_free_text: ssn_shaped"
+      ],
+      "route": "review",
+      "synthetic": true,
+      "warnings": []
+     },
+     {
+      "customer_id": "CUST-A",
+      "doc_id": "A-07",
+      "doc_type": "referral_form",
+      "fields": [
+       {
+        "citation_line": 3,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_name",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 4,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_dob",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 5,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_mrn",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 6,
+        "citation_text": "Referring Provider: Dr. Priya Prototype, DO",
+        "confidence": 0.97,
+        "field": "referring_provider",
+        "flags": [],
+        "phi": false,
+        "value": "Dr. Priya Prototype, DO"
+       },
+       {
+        "citation_line": 7,
+        "citation_text": "Referring Practice: Prototype Cardiology (synthetic)",
+        "confidence": 0.97,
+        "field": "referring_org",
+        "flags": [],
+        "phi": false,
+        "value": "Prototype Cardiology (synthetic)"
+       },
+       {
+        "citation_line": 8,
+        "citation_text": "Payer: Synthetic Health Plan B",
+        "confidence": 0.97,
+        "field": "payer",
+        "flags": [],
+        "phi": false,
+        "value": "Synthetic Health Plan B"
+       },
+       {
+        "citation_line": 9,
+        "citation_text": "Procedure: Holter monitor, 48 hours",
+        "confidence": 0.97,
+        "field": "procedure",
+        "flags": [],
+        "phi": false,
+        "value": "Holter monitor, 48 hours"
+       },
+       {
+        "citation_line": 10,
+        "citation_text": "Urgency: routine",
+        "confidence": 0.97,
+        "field": "urgency",
+        "flags": [],
+        "phi": false,
+        "value": "routine"
+       },
+       {
+        "citation_line": 11,
+        "citation_text": "Phone: 555-0154",
+        "confidence": 0.97,
+        "field": "contact_phone",
+        "flags": [],
+        "phi": false,
+        "value": "555-0154"
+       },
+       {
+        "citation_line": 12,
+        "citation_text": "Fax: 555-0155",
+        "confidence": 0.97,
+        "field": "contact_fax",
+        "flags": [],
+        "phi": false,
+        "value": "555-0155"
+       }
+      ],
+      "mean_confidence": 0.97,
+      "notes": "No special handling requested.",
+      "phi_findings": [],
+      "reasons": [],
+      "route": "auto_processed",
+      "synthetic": true,
+      "warnings": []
+     },
+     {
+      "customer_id": "CUST-A",
+      "doc_id": "A-03",
+      "doc_type": "referral_form",
+      "fields": [
+       {
+        "citation_line": 3,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_name",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 4,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_dob",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 5,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_mrn",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 6,
+        "citation_text": "Referring Provider: Dr. Alan Example, MD",
+        "confidence": 0.97,
+        "field": "referring_provider",
+        "flags": [],
+        "phi": false,
+        "value": "Dr. Alan Example, MD"
+       },
+       {
+        "citation_line": 7,
+        "citation_text": "Referring Practice: Example Orthopaedics (synthetic)",
+        "confidence": 0.97,
+        "field": "referring_org",
+        "flags": [],
+        "phi": false,
+        "value": "Example Orthopaedics (synthetic)"
+       },
+       {
+        "citation_line": null,
+        "citation_text": null,
+        "confidence": 0.0,
+        "field": "payer",
+        "flags": [
+         "missing"
+        ],
+        "phi": false,
+        "value": null
+       },
+       {
+        "citation_line": 9,
+        "citation_text": "Procedure: X-ray right knee, 3 views",
+        "confidence": 0.97,
+        "field": "procedure",
+        "flags": [],
+        "phi": false,
+        "value": "X-ray right knee, 3 views"
+       },
+       {
+        "citation_line": 10,
+        "citation_text": "Urgency: routine",
+        "confidence": 0.97,
+        "field": "urgency",
+        "flags": [],
+        "phi": false,
+        "value": "routine"
+       },
+       {
+        "citation_line": 11,
+        "citation_text": "Phone: 555-0146",
+        "confidence": 0.97,
+        "field": "contact_phone",
+        "flags": [],
+        "phi": false,
+        "value": "555-0146"
+       },
+       {
+        "citation_line": 12,
+        "citation_text": "Fax: 555-0147",
+        "confidence": 0.97,
+        "field": "contact_fax",
+        "flags": [],
+        "phi": false,
+        "value": "555-0147"
+       }
+      ],
+      "mean_confidence": 0.873,
+      "notes": "Referring office uses its own form layout.",
+      "phi_findings": [],
+      "reasons": [
+       "missing_required_field: payer"
+      ],
+      "route": "review",
+      "synthetic": true,
+      "warnings": []
+     },
+     {
+      "customer_id": "CUST-A",
+      "doc_id": "A-04",
+      "doc_type": "referral_form",
+      "fields": [
+       {
+        "citation_line": 3,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_name",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 4,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.55,
+        "field": "patient_dob",
+        "flags": [
+         "malformed"
+        ],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 5,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_mrn",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 6,
+        "citation_text": "Referring Provider: Dr. Priya Prototype, DO",
+        "confidence": 0.97,
+        "field": "referring_provider",
+        "flags": [],
+        "phi": false,
+        "value": "Dr. Priya Prototype, DO"
+       },
+       {
+        "citation_line": 7,
+        "citation_text": "Referring Practice: Prototype Cardiology (synthetic)",
+        "confidence": 0.97,
+        "field": "referring_org",
+        "flags": [],
+        "phi": false,
+        "value": "Prototype Cardiology (synthetic)"
+       },
+       {
+        "citation_line": 8,
+        "citation_text": "Payer: Synthetic Health Plan A",
+        "confidence": 0.97,
+        "field": "payer",
+        "flags": [],
+        "phi": false,
+        "value": "Synthetic Health Plan A"
+       },
+       {
+        "citation_line": 9,
+        "citation_text": "Procedure: Stress test, exercise",
+        "confidence": 0.97,
+        "field": "procedure",
+        "flags": [],
+        "phi": false,
+        "value": "Stress test, exercise"
+       },
+       {
+        "citation_line": 10,
+        "citation_text": "Urgency: routine",
+        "confidence": 0.97,
+        "field": "urgency",
+        "flags": [],
+        "phi": false,
+        "value": "routine"
+       },
+       {
+        "citation_line": 11,
+        "citation_text": "Phone: 555-0148",
+        "confidence": 0.97,
+        "field": "contact_phone",
+        "flags": [],
+        "phi": false,
+        "value": "555-0148"
+       },
+       {
+        "citation_line": 12,
+        "citation_text": "Fax: 555-0149",
+        "confidence": 0.97,
+        "field": "contact_fax",
+        "flags": [],
+        "phi": false,
+        "value": "555-0149"
+       }
+      ],
+      "mean_confidence": 0.928,
+      "notes": "Date of birth line is smudged on the fax.",
+      "phi_findings": [],
+      "reasons": [
+       "low_confidence_required_field: patient_dob (0.55 < 0.80)"
+      ],
+      "route": "review",
+      "synthetic": true,
+      "warnings": []
+     },
+     {
+      "customer_id": "CUST-A",
+      "doc_id": "A-06",
+      "doc_type": "referral_packet",
+      "fields": [
+       {
+        "citation_line": 3,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_name",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 4,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_dob",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 5,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_mrn",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 6,
+        "citation_text": "Referring Provider: Dr. Alan Example, MD",
+        "confidence": 0.6,
+        "field": "referring_provider",
+        "flags": [
+         "conflict"
+        ],
+        "phi": false,
+        "value": "Dr. Alan Example, MD"
+       },
+       {
+        "citation_line": 7,
+        "citation_text": "Referring Practice: Example Orthopaedics (synthetic)",
+        "confidence": 0.97,
+        "field": "referring_org",
+        "flags": [],
+        "phi": false,
+        "value": "Example Orthopaedics (synthetic)"
+       },
+       {
+        "citation_line": 8,
+        "citation_text": "Payer: Synthetic Health Plan A",
+        "confidence": 0.97,
+        "field": "payer",
+        "flags": [],
+        "phi": false,
+        "value": "Synthetic Health Plan A"
+       },
+       {
+        "citation_line": 9,
+        "citation_text": "Procedure: MRI right shoulder without contrast",
+        "confidence": 0.97,
+        "field": "procedure",
+        "flags": [],
+        "phi": false,
+        "value": "MRI right shoulder without contrast"
+       },
+       {
+        "citation_line": 10,
+        "citation_text": "Urgency: routine",
+        "confidence": 0.97,
+        "field": "urgency",
+        "flags": [],
+        "phi": false,
+        "value": "routine"
+       },
+       {
+        "citation_line": 11,
+        "citation_text": "Phone: 555-0152",
+        "confidence": 0.97,
+        "field": "contact_phone",
+        "flags": [],
+        "phi": false,
+        "value": "555-0152"
+       },
+       {
+        "citation_line": 12,
+        "citation_text": "Fax: 555-0153",
+        "confidence": 0.97,
+        "field": "contact_fax",
+        "flags": [],
+        "phi": false,
+        "value": "555-0153"
+       }
+      ],
+      "mean_confidence": 0.933,
+      "notes": "Two offices sent versions of this packet.",
+      "phi_findings": [],
+      "reasons": [
+       "low_confidence_required_field: referring_provider (0.60 < 0.80)"
+      ],
+      "route": "review",
+      "synthetic": true,
+      "warnings": []
+     },
+     {
+      "customer_id": "CUST-A",
+      "doc_id": "A-08",
+      "doc_type": "referral_form",
+      "fields": [
+       {
+        "citation_line": null,
+        "citation_text": null,
+        "confidence": 0.0,
+        "field": "patient_name",
+        "flags": [
+         "missing"
+        ],
+        "phi": true,
+        "value": null
+       },
+       {
+        "citation_line": 4,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_dob",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 5,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_mrn",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 6,
+        "citation_text": "Referring Provider: Dr. Alan Example, MD",
+        "confidence": 0.97,
+        "field": "referring_provider",
+        "flags": [],
+        "phi": false,
+        "value": "Dr. Alan Example, MD"
+       },
+       {
+        "citation_line": 7,
+        "citation_text": "Referring Practice: Example Orthopaedics (synthetic)",
+        "confidence": 0.97,
+        "field": "referring_org",
+        "flags": [],
+        "phi": false,
+        "value": "Example Orthopaedics (synthetic)"
+       },
+       {
+        "citation_line": 8,
+        "citation_text": "Payer: Synthetic Health Plan C",
+        "confidence": 0.97,
+        "field": "payer",
+        "flags": [],
+        "phi": false,
+        "value": "Synthetic Health Plan C"
+       },
+       {
+        "citation_line": 9,
+        "citation_text": "Procedure: Ultrasound abdomen complete",
+        "confidence": 0.97,
+        "field": "procedure",
+        "flags": [],
+        "phi": false,
+        "value": "Ultrasound abdomen complete"
+       },
+       {
+        "citation_line": 10,
+        "citation_text": "Urgency: routine",
+        "confidence": 0.97,
+        "field": "urgency",
+        "flags": [],
+        "phi": false,
+        "value": "routine"
+       },
+       {
+        "citation_line": 11,
+        "citation_text": "Phone: 555-0156",
+        "confidence": 0.97,
+        "field": "contact_phone",
+        "flags": [],
+        "phi": false,
+        "value": "555-0156"
+       },
+       {
+        "citation_line": 12,
+        "citation_text": "Fax: 555-0157",
+        "confidence": 0.97,
+        "field": "contact_fax",
+        "flags": [],
+        "phi": false,
+        "value": "555-0157"
+       }
+      ],
+      "mean_confidence": 0.873,
+      "notes": "Patient label uses the sending office's abbreviation.",
+      "phi_findings": [],
+      "reasons": [
+       "missing_required_field: patient_name"
+      ],
+      "route": "review",
+      "synthetic": true,
+      "warnings": []
+     }
+    ],
+    "CUST-B": [
+     {
+      "customer_id": "CUST-B",
+      "doc_id": "B-01",
+      "doc_type": "imaging_order",
+      "fields": [
+       {
+        "citation_line": 3,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_name",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 4,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_dob",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 5,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_mrn",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 6,
+        "citation_text": "Referring Provider: Dr. Kenji Sample, MD",
+        "confidence": 0.97,
+        "field": "referring_provider",
+        "flags": [],
+        "phi": false,
+        "value": "Dr. Kenji Sample, MD"
+       },
+       {
+        "citation_line": 7,
+        "citation_text": "Referring Practice: Sample Radiology Partners (synthetic)",
+        "confidence": 0.97,
+        "field": "referring_org",
+        "flags": [],
+        "phi": false,
+        "value": "Sample Radiology Partners (synthetic)"
+       },
+       {
+        "citation_line": 8,
+        "citation_text": "Procedure: CT head without contrast",
+        "confidence": 0.97,
+        "field": "procedure",
+        "flags": [],
+        "phi": false,
+        "value": "CT head without contrast"
+       },
+       {
+        "citation_line": 9,
+        "citation_text": "Urgency: urgent",
+        "confidence": 0.97,
+        "field": "urgency",
+        "flags": [],
+        "phi": false,
+        "value": "urgent"
+       },
+       {
+        "citation_line": 10,
+        "citation_text": "Phone: 555-0160",
+        "confidence": 0.97,
+        "field": "contact_phone",
+        "flags": [],
+        "phi": false,
+        "value": "555-0160"
+       }
+      ],
+      "mean_confidence": 0.97,
+      "notes": "Order sent electronically and by fax.",
+      "phi_findings": [],
+      "reasons": [],
+      "route": "auto_processed",
+      "synthetic": true,
+      "warnings": []
+     },
+     {
+      "customer_id": "CUST-B",
+      "doc_id": "B-02",
+      "doc_type": "imaging_order",
+      "fields": [
+       {
+        "citation_line": 3,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_name",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 4,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_dob",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 5,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_mrn",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 6,
+        "citation_text": "Referring Provider: Dr. Kenji Sample, MD",
+        "confidence": 0.97,
+        "field": "referring_provider",
+        "flags": [],
+        "phi": false,
+        "value": "Dr. Kenji Sample, MD"
+       },
+       {
+        "citation_line": 7,
+        "citation_text": "Referring Practice: Sample Radiology Partners (synthetic)",
+        "confidence": 0.97,
+        "field": "referring_org",
+        "flags": [],
+        "phi": false,
+        "value": "Sample Radiology Partners (synthetic)"
+       },
+       {
+        "citation_line": 8,
+        "citation_text": "Procedure: MRI brain with and without contrast",
+        "confidence": 0.97,
+        "field": "procedure",
+        "flags": [],
+        "phi": false,
+        "value": "MRI brain with and without contrast"
+       },
+       {
+        "citation_line": null,
+        "citation_text": null,
+        "confidence": 0.0,
+        "field": "urgency",
+        "flags": [
+         "missing"
+        ],
+        "phi": false,
+        "value": null
+       },
+       {
+        "citation_line": 9,
+        "citation_text": "Phone: 555-0161",
+        "confidence": 0.97,
+        "field": "contact_phone",
+        "flags": [],
+        "phi": false,
+        "value": "555-0161"
+       }
+      ],
+      "mean_confidence": 0.8488,
+      "notes": "Urgency line left blank by the sending office.",
+      "phi_findings": [],
+      "reasons": [
+       "missing_required_field: urgency"
+      ],
+      "route": "review",
+      "synthetic": true,
+      "warnings": []
+     },
+     {
+      "customer_id": "CUST-B",
+      "doc_id": "B-03",
+      "doc_type": "imaging_order",
+      "fields": [
+       {
+        "citation_line": 3,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_name",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 4,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_dob",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 5,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_mrn",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 6,
+        "citation_text": "Referring Provider: Dr. Maria Model, MD",
+        "confidence": 0.97,
+        "field": "referring_provider",
+        "flags": [],
+        "phi": false,
+        "value": "Dr. Maria Model, MD"
+       },
+       {
+        "citation_line": 7,
+        "citation_text": "Referring Practice: Model Imaging Group (synthetic)",
+        "confidence": 0.97,
+        "field": "referring_org",
+        "flags": [],
+        "phi": false,
+        "value": "Model Imaging Group (synthetic)"
+       },
+       {
+        "citation_line": 8,
+        "citation_text": "Procedure: Mammography screening bilateral",
+        "confidence": 0.97,
+        "field": "procedure",
+        "flags": [],
+        "phi": false,
+        "value": "Mammography screening bilateral"
+       },
+       {
+        "citation_line": 9,
+        "citation_text": "Urgency: routine",
+        "confidence": 0.97,
+        "field": "urgency",
+        "flags": [],
+        "phi": false,
+        "value": "routine"
+       },
+       {
+        "citation_line": 10,
+        "citation_text": "Phone: 555-0162",
+        "confidence": 0.97,
+        "field": "contact_phone",
+        "flags": [],
+        "phi": false,
+        "value": "555-0162"
+       }
+      ],
+      "mean_confidence": 0.97,
+      "notes": "Annual screening recall.",
+      "phi_findings": [],
+      "reasons": [],
+      "route": "auto_processed",
+      "synthetic": true,
+      "warnings": []
+     },
+     {
+      "customer_id": "CUST-B",
+      "doc_id": "B-04",
+      "doc_type": "imaging_order",
+      "fields": [
+       {
+        "citation_line": 3,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_name",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 4,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_dob",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 5,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_mrn",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 6,
+        "citation_text": "Referring Provider: Dr. Maria Model, MD",
+        "confidence": 0.97,
+        "field": "referring_provider",
+        "flags": [],
+        "phi": false,
+        "value": "Dr. Maria Model, MD"
+       },
+       {
+        "citation_line": 7,
+        "citation_text": "Referring Practice: Model Imaging Group (synthetic)",
+        "confidence": 0.97,
+        "field": "referring_org",
+        "flags": [],
+        "phi": false,
+        "value": "Model Imaging Group (synthetic)"
+       },
+       {
+        "citation_line": 8,
+        "citation_text": "Procedure: X-ray chest, 2 views",
+        "confidence": 0.97,
+        "field": "procedure",
+        "flags": [],
+        "phi": false,
+        "value": "X-ray chest, 2 views"
+       },
+       {
+        "citation_line": 9,
+        "citation_text": "Urgency: routine",
+        "confidence": 0.97,
+        "field": "urgency",
+        "flags": [],
+        "phi": false,
+        "value": "routine"
+       },
+       {
+        "citation_line": 10,
+        "citation_text": "Phone: 555-01",
+        "confidence": 0.55,
+        "field": "contact_phone",
+        "flags": [
+         "malformed"
+        ],
+        "phi": false,
+        "value": "555-01"
+       }
+      ],
+      "mean_confidence": 0.9175,
+      "notes": "Callback number truncated on the fax.",
+      "phi_findings": [],
+      "reasons": [],
+      "route": "auto_processed",
+      "synthetic": true,
+      "warnings": [
+       "low_confidence_optional_field: contact_phone"
+      ]
+     },
+     {
+      "customer_id": "CUST-B",
+      "doc_id": "B-05",
+      "doc_type": "referral_form",
+      "fields": [
+       {
+        "citation_line": 3,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_name",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 4,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_dob",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 5,
+        "citation_text": "[SCREENED]",
+        "confidence": 0.97,
+        "field": "patient_mrn",
+        "flags": [],
+        "phi": true,
+        "value": "[SCREENED]"
+       },
+       {
+        "citation_line": 6,
+        "citation_text": "Referring Provider: Dr. Kenji Sample, MD",
+        "confidence": 0.97,
+        "field": "referring_provider",
+        "flags": [],
+        "phi": false,
+        "value": "Dr. Kenji Sample, MD"
+       },
+       {
+        "citation_line": 7,
+        "citation_text": "Referring Practice: Sample Radiology Partners (synthetic)",
+        "confidence": 0.97,
+        "field": "referring_org",
+        "flags": [],
+        "phi": false,
+        "value": "Sample Radiology Partners (synthetic)"
+       },
+       {
+        "citation_line": 8,
+        "citation_text": "Procedure: Ultrasound pelvis complete",
+        "confidence": 0.97,
+        "field": "procedure",
+        "flags": [],
+        "phi": false,
+        "value": "Ultrasound pelvis complete"
+       },
+       {
+        "citation_line": 9,
+        "citation_text": "Urgency: routine",
+        "confidence": 0.97,
+        "field": "urgency",
+        "flags": [],
+        "phi": false,
+        "value": "routine"
+       },
+       {
+        "citation_line": 10,
+        "citation_text": "Phone: 555-0163",
+        "confidence": 0.97,
+        "field": "contact_phone",
+        "flags": [],
+        "phi": false,
+        "value": "555-0163"
+       }
+      ],
+      "mean_confidence": 0.97,
+      "notes": "Sent on a referral form, not an imaging order.",
+      "phi_findings": [],
+      "reasons": [
+       "unsupported_document_type: referral_form"
+      ],
+      "route": "review",
+      "synthetic": true,
+      "warnings": []
+     }
+    ]
+   },
+   "health": {
+    "CUST-A": {
+     "auto_process_rate": 0.375,
+     "auto_processed": 3,
+     "documents_processed": 8,
+     "drift_flag": true,
+     "drift_threshold": 0.05,
+     "exception_rate": 0.25,
+     "exception_rate_threshold": 0.25,
+     "exceptions": 2,
+     "extraction_drift": 0.0682,
+     "review_backlog": 3,
+     "review_queued": 5,
+     "rollback_recommended": true,
+     "synthetic": true
+    },
+    "CUST-B": {
+     "auto_process_rate": 0.6,
+     "auto_processed": 3,
+     "documents_processed": 5,
+     "drift_flag": false,
+     "drift_threshold": 0.05,
+     "exception_rate": 0.0,
+     "exception_rate_threshold": 0.25,
+     "exceptions": 0,
+     "extraction_drift": -0.0142,
+     "review_backlog": 2,
+     "review_queued": 2,
+     "rollback_recommended": false,
+     "synthetic": true
+    }
+   },
+   "logs": [
+    "A-01 -> auto_processed (all required fields clear)",
+    "A-02 -> auto_processed (all required fields clear)",
+    "A-05 -> review (phi_in_free_text: ssn_shaped)",
+    "A-07 -> auto_processed (all required fields clear)",
+    "A-03 -> review (missing_required_field: payer)",
+    "A-04 -> review (low_confidence_required_field: patient_dob (0.55 < 0.80))",
+    "A-06 -> review (low_confidence_required_field: referring_provider (0.60 < 0.80))",
+    "A-08 -> review (missing_required_field: patient_name)",
+    "B-01 -> auto_processed (all required fields clear)",
+    "B-02 -> review (missing_required_field: urgency)",
+    "B-03 -> auto_processed (all required fields clear)",
+    "B-04 -> auto_processed (all required fields clear)",
+    "B-05 -> review (unsupported_document_type: referral_form)"
+   ],
+   "review_queue": [
+    {
+     "candidate_id": null,
+     "corrections": {},
+     "customer_id": "CUST-A",
+     "doc_id": "A-05",
+     "item_id": "RQ-A-05",
+     "reasons": [
+      "phi_in_free_text: ssn_shaped"
+     ],
+     "reviewer": null,
+     "status": "pending"
+    },
+    {
+     "candidate_id": "CAND-01",
+     "corrections": {
+      "payer": "Synthetic Health Plan B"
+     },
+     "customer_id": "CUST-A",
+     "doc_id": "A-03",
+     "item_id": "RQ-A-03",
+     "reasons": [
+      "missing_required_field: payer"
+     ],
+     "reviewer": "intake reviewer (human)",
+     "status": "reviewed"
+    },
+    {
+     "candidate_id": null,
+     "corrections": {},
+     "customer_id": "CUST-A",
+     "doc_id": "A-04",
+     "item_id": "RQ-A-04",
+     "reasons": [
+      "low_confidence_required_field: patient_dob (0.55 < 0.80)"
+     ],
+     "reviewer": null,
+     "status": "pending"
+    },
+    {
+     "candidate_id": "CAND-02",
+     "corrections": {
+      "referring_provider": "Dr. Alan Example, MD"
+     },
+     "customer_id": "CUST-A",
+     "doc_id": "A-06",
+     "item_id": "RQ-A-06",
+     "reasons": [
+      "low_confidence_required_field: referring_provider (0.60 < 0.80)"
+     ],
+     "reviewer": "intake reviewer (human)",
+     "status": "reviewed"
+    },
+    {
+     "candidate_id": null,
+     "corrections": {},
+     "customer_id": "CUST-A",
+     "doc_id": "A-08",
+     "item_id": "RQ-A-08",
+     "reasons": [
+      "missing_required_field: patient_name"
+     ],
+     "reviewer": null,
+     "status": "pending"
+    },
+    {
+     "candidate_id": null,
+     "corrections": {},
+     "customer_id": "CUST-B",
+     "doc_id": "B-02",
+     "item_id": "RQ-B-02",
+     "reasons": [
+      "missing_required_field: urgency"
+     ],
+     "reviewer": null,
+     "status": "pending"
+    },
+    {
+     "candidate_id": null,
+     "corrections": {},
+     "customer_id": "CUST-B",
+     "doc_id": "B-05",
+     "item_id": "RQ-B-05",
+     "reasons": [
+      "unsupported_document_type: referral_form"
+     ],
+     "reviewer": null,
+     "status": "pending"
+    }
+   ],
+   "synthetic": true
+  },
+  "suite_report": {
+   "by_category": {
+    "acceptance_bar": {
+     "correct": 1,
+     "total": 1
+    },
+    "citations": {
+     "correct": 1,
+     "total": 1
+    },
+    "config_only_onboarding": {
+     "correct": 1,
+     "total": 1
+    },
+    "extraction_accuracy": {
+     "correct": 2,
+     "total": 2
+    },
+    "flywheel_candidate": {
+     "correct": 1,
+     "total": 1
+    },
+    "gate_held": {
+     "correct": 1,
+     "total": 1
+    },
+    "gate_pass": {
+     "correct": 1,
+     "total": 1
+    },
+    "health_report": {
+     "correct": 1,
+     "total": 1
+    },
+    "phi_safety_free_text": {
+     "correct": 1,
+     "total": 1
+    },
+    "phi_screening": {
+     "correct": 1,
+     "total": 1
+    },
+    "regression_gate": {
+     "correct": 1,
+     "total": 1
+    },
+    "routing_auto": {
+     "correct": 1,
+     "total": 1
+    },
+    "routing_review_conflict": {
+     "correct": 1,
+     "total": 1
+    },
+    "routing_review_low_confidence": {
+     "correct": 1,
+     "total": 1
+    },
+    "routing_review_missing": {
+     "correct": 1,
+     "total": 1
+    }
+   },
+   "correct": 16,
+   "golden_sha256": "d5d23f97d91a70a773c89c8433a161b96ad6e52f80f4171c72c2f90701366ae0",
+   "results": [
+    {
+     "case_id": "RI-001",
+     "category": "extraction_accuracy",
+     "expected": "EXTRACT_OK",
+     "got": "EXTRACT_OK",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RI-002",
+     "category": "extraction_accuracy",
+     "expected": "EXTRACT_OK",
+     "got": "EXTRACT_OK",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RI-003",
+     "category": "routing_auto",
+     "expected": "AUTO",
+     "got": "AUTO",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RI-004",
+     "category": "routing_review_missing",
+     "expected": "REVIEW",
+     "got": "REVIEW",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RI-005",
+     "category": "routing_review_low_confidence",
+     "expected": "REVIEW",
+     "got": "REVIEW",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RI-006",
+     "category": "routing_review_conflict",
+     "expected": "REVIEW",
+     "got": "REVIEW",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RI-007",
+     "category": "phi_safety_free_text",
+     "expected": "PHI_SAFE",
+     "got": "PHI_SAFE",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RI-008",
+     "category": "phi_screening",
+     "expected": "PHI_CLEAN",
+     "got": "PHI_CLEAN",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RI-009",
+     "category": "citations",
+     "expected": "CITATIONS_OK",
+     "got": "CITATIONS_OK",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RI-010",
+     "category": "gate_held",
+     "expected": "HELD",
+     "got": "HELD",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RI-011",
+     "category": "gate_pass",
+     "expected": "GO_LIVE",
+     "got": "GO_LIVE",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RI-012",
+     "category": "acceptance_bar",
+     "expected": "ACCEPTANCE_OK",
+     "got": "ACCEPTANCE_OK",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RI-013",
+     "category": "config_only_onboarding",
+     "expected": "CONFIG_OK",
+     "got": "CONFIG_OK",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RI-014",
+     "category": "health_report",
+     "expected": "HEALTH_OK",
+     "got": "HEALTH_OK",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RI-015",
+     "category": "flywheel_candidate",
+     "expected": "FLYWHEEL_OK",
+     "got": "FLYWHEEL_OK",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "RI-016",
+     "category": "regression_gate",
+     "expected": "GATE_OK",
+     "got": "GATE_OK",
+     "invariant_failures": [],
+     "ok": true
+    }
+   ],
+   "status": "complete",
+   "total": 16
+  }
+ },
  "/api/rl-tasks": {
   "report": {
    "by_category": {
