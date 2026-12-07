@@ -5,6 +5,7 @@ import {
   getAllam,
   getCase,
   getEngagement,
+  getProtoSprint,
   getRlTasks,
   getSandbox,
   isSnapshotMode,
@@ -26,6 +27,7 @@ import {
   type EngagementSummary,
   type ExceptionItem,
   type MonitoringRow,
+  type ProtoSprintResponse,
   type RlTasksResponse,
   type SandboxResponse,
 } from "./api";
@@ -38,7 +40,8 @@ type Tab =
   | "engagements"
   | "allam"
   | "rl"
-  | "sandbox";
+  | "sandbox"
+  | "sprint";
 
 function sar(amount: number): string {
   return `SAR ${amount.toLocaleString("en-US")}`;
@@ -84,6 +87,7 @@ export default function App() {
   const [allam, setAllam] = useState<AllamReport | null>(null);
   const [rlTasks, setRlTasks] = useState<RlTasksResponse | null>(null);
   const [sandbox, setSandbox] = useState<SandboxResponse | null>(null);
+  const [protoSprint, setProtoSprint] = useState<ProtoSprintResponse | null>(null);
   const [error, setError] = useState<string>("");
   const [notice, setNotice] = useState<string>("");
 
@@ -95,7 +99,7 @@ export default function App() {
 
   const refresh = useCallback(async () => {
     try {
-      const [c, a, cs, m, e, au, eng, al, rl, sb] = await Promise.all([
+      const [c, a, cs, m, e, au, eng, al, rl, sb, ps] = await Promise.all([
         listClients(),
         listAgents(),
         listCases(),
@@ -106,6 +110,7 @@ export default function App() {
         getAllam(),
         getRlTasks(),
         getSandbox(),
+        getProtoSprint(),
       ]);
       setClients(c);
       setAgents(a);
@@ -117,6 +122,7 @@ export default function App() {
       setAllam(al);
       setRlTasks(rl);
       setSandbox(sb);
+      setProtoSprint(ps);
       setError("");
       if (isSnapshotMode()) {
         setNotice(
@@ -255,6 +261,7 @@ export default function App() {
             ["allam", "ALLaM cell"],
             ["rl", "RL tasks"],
             ["sandbox", "Sandbox"],
+            ["sprint", "Proto Sprint"],
           ] as [Tab, string][]
         ).map(([key, label]) => (
           <button
@@ -964,6 +971,144 @@ export default function App() {
             </>
           ) : (
             <p>The frozen sandbox eval has not been run in this checkout yet.</p>
+          )}
+        </section>
+      )}
+
+      {tab === "sprint" && (
+        <section>
+          <h2>Proto Sprint — proof of value in a timebox</h2>
+          <p className="muted">
+            A rapid prototyping track on the platform's spine: a customer brief with a written,
+            measurable success bar agreed before anything is built; a frozen eval authored on
+            day one of the sprint (locked as the record's second artefact, before the build);
+            a working vertical slice — retrieval, governed answers with citations, a memo tool
+            behind the human gate — scored against the bar at a proof-of-value gate. The same
+            brief is also scoped as a platform engagement, so the platform's own PoV gate
+            decides advancement. Everything here is synthetic demo data.
+          </p>
+          {protoSprint ? (
+            <>
+              <p>
+                <strong>
+                  {protoSprint.sprint.brief.client_name} — {protoSprint.sprint.brief.industry}
+                </strong>{" "}
+                · sponsor: {protoSprint.sprint.brief.sponsor} · timebox:{" "}
+                {protoSprint.sprint.brief.timebox_days} working days · gate verdict:{" "}
+                <span
+                  className={
+                    protoSprint.sprint.gate.verdict === "PASS"
+                      ? "badge propose"
+                      : protoSprint.sprint.gate.verdict === "CONDITIONAL"
+                        ? "badge hold"
+                        : "badge block"
+                  }
+                >
+                  {protoSprint.sprint.gate.verdict}
+                </span>{" "}
+                · frozen eval {protoSprint.sprint.eval.passed}/{protoSprint.sprint.eval.total}{" "}
+                cases · platform engagement {protoSprint.sprint.engagement.engagement_id}:{" "}
+                {protoSprint.sprint.engagement.advance_decision}
+                {protoSprint.suite_report
+                  ? ` · sprint-machinery suite ${protoSprint.suite_report.correct}/${protoSprint.suite_report.total} cases`
+                  : ""}
+              </p>
+              <h3>The brief</h3>
+              <p>{protoSprint.sprint.brief.problem_statement}</p>
+              <h3>The written success bar vs what was measured</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criterion</th>
+                    <th>Bar</th>
+                    <th>Measured</th>
+                    <th>Critical</th>
+                    <th>Met</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {protoSprint.sprint.gate.criteria.map((c) => (
+                    <tr key={c.metric_key}>
+                      <td>{c.name}</td>
+                      <td>{Math.round(c.threshold * 100)}%</td>
+                      <td>
+                        {c.passed}/{c.total} ({Math.round(c.measured * 100)}%)
+                      </td>
+                      <td>{c.critical ? "yes" : "no"}</td>
+                      <td>
+                        {c.met ? (
+                          <span className="badge propose">met</span>
+                        ) : (
+                          <span className="badge block">missed</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <h3>Frozen eval cases (spec locked at intake)</h3>
+              <p className="muted">spec sha256: {protoSprint.sprint.eval.spec_sha256}</p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Case</th>
+                    <th>Kind</th>
+                    <th>Detail</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {protoSprint.sprint.eval.results.map((r) => (
+                    <tr key={r.case_id}>
+                      <td>{r.case_id}</td>
+                      <td>{r.kind}</td>
+                      <td>{r.detail}</td>
+                      <td>
+                        {r.ok ? (
+                          <span className="badge propose">as expected</span>
+                        ) : (
+                          <span className="badge block">MISMATCH</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <h3>Sprint record — phases and scope cuts</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Phase</th>
+                    <th>Artefact</th>
+                    <th>Detail</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {protoSprint.sprint.artefacts.map((a) => (
+                    <tr key={a.seq}>
+                      <td>{a.seq}</td>
+                      <td>{a.phase}</td>
+                      <td>{a.kind}</td>
+                      <td>{a.detail}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <ul>
+                {protoSprint.sprint.brief.scope_cut.map((cut) => (
+                  <li key={cut.item}>
+                    <strong>Cut:</strong> {cut.item} — {cut.reason}
+                  </li>
+                ))}
+              </ul>
+              <h3>Proof-of-value report (plain language)</h3>
+              <pre style={{ whiteSpace: "pre-wrap", fontFamily: "inherit" }}>
+                {protoSprint.sprint.pov_report}
+              </pre>
+            </>
+          ) : (
+            <p>The proto sprint record is not available in this checkout yet.</p>
           )}
         </section>
       )}

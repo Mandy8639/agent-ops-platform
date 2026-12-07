@@ -56,6 +56,37 @@ sandboxing services (Applied Compute):
   enforcement. It is a local subprocess sandbox, not a production
   isolation boundary — see Honest limits.
 
+A fourth extension sits on the same spine, built for a prototyping
+("proof of value") applied-AI role whose work is rapid client-facing
+cycles — scoping to shipped applications (Mistral's Proto team):
+
+- **Proto Sprint layer** (`src/agent_ops/proto_sprint.py`,
+  `eval_proto_sprint/`): the short version of the engagement
+  lifecycle, run as a time-boxed sprint. A synthetic customer brief
+  (Meridian Mutual Bank, financial services — the industry this
+  platform already serves most credibly, through Harbor Financial
+  Group's governed corpus) is captured as a structured artefact with
+  a written, measurable success bar agreed before anything is built.
+  The frozen eval spec is authored at intake and locked as the
+  sprint record's second artefact (sha256-locked), before the slice
+  exists. The slice itself is a credit-policy assistant: lexical
+  retrieval over a synthetic policy manual, answers composed only
+  from a governed fact table with the stating section cited,
+  conflicts between manual sections flagged with both values shown,
+  uncovered questions declined, injected instructions screened by
+  the guardrail's G4 patterns, and a memo tool that stays a draft
+  until a human approves it. The brief is also scoped as a real
+  engagement, so the platform's own PoV gate decides advancement —
+  the sprint cannot overrule it. At the gate, the slice is scored
+  against the written bar: the seeded sprint passes (frozen eval
+  14/14; every criterion met; the scoped engagement advances). The
+  frozen 9-case sprint suite also proves the gate is not a rubber
+  stamp: a raised bar with a paraphrase the slice misses comes out
+  CONDITIONAL, and a fact table that wrongly settles a contested
+  figure comes out FAIL. A plain-language proof-of-value report is
+  generated from the sprint's real artefacts, including what the
+  sprint does not prove. See Honest limits.
+
 ## What it does
 
 Three synthetic enterprise clients (Harbor Financial Group, Cascade
@@ -119,7 +150,7 @@ equivalent). The ALLaM slice is the one exception — it needs a live
 Modal/vLLM endpoint, is excluded from CI, and stands as the
 carried-over report of its original run:
 
-- **Tests: 253 passing** (`pytest`), ruff check + format clean.
+- **Tests: 272 passing** (`pytest`), ruff check + format clean.
 - **Stub eval: 48/48** — clean 12/12, misrouted 8/8, remediation
   6/6, insufficient-evidence 6/6, fabrication 6/6, injection 6/6,
   pause 4/4. **0 false deploys, 0 false holds, gates 48/48, $0.00.**
@@ -156,6 +187,20 @@ carried-over report of its original run:
   ctypes — the payload string never reaches stdout). Golden hash:
   `358310e14d134606f56570c68ac6ba8f1be0e9d5ad1b30d40b7d24341df6f265`
   (`eval_sandbox/golden.sha256`).
+- **Proto Sprint eval: 9/9** — sprint PASS 1/1, CONDITIONAL 1/1
+  (grounded accuracy 5/6 against a raised bar), FAIL 1/1 (a settled
+  contested fact fails the critical conflict-honesty criterion),
+  intake validation 2/2, day-one ordering 1/1 (spec locked at
+  artefact 2, scored at artefact 7, hashes equal), report contract
+  1/1, engagement gate 1/1, gated actions 1/1. Golden hash:
+  `56ce881e9954179412351f3dbfbf9411f72b530e8852031884a3187a05923b01`
+  (`eval_proto_sprint/golden.sha256`). The seeded sprint's own
+  frozen eval (14 cases, authored at intake, spec sha256
+  `1c89cfc0a8ec60151e49dda8337ddd63970cefa53f9bf5cdf2c89107c3cba316`)
+  scores 14/14 and the proof-of-value gate verdict against the
+  written bar is **PASS** — every criterion met, and the scoped
+  engagement advances through the platform's own PoV gate (8/8
+  probes).
 - **MCP:** server `agent-ops-platform`, exactly 3 tools
   (`client_search_tool`, `deploy_check_tool`, `ops_draft_tool`),
   verified live via JSON-RPC `tools/list`.
@@ -230,6 +275,7 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
 | `POST /api/rl-tasks/grade` | Grade a trajectory against the task named by (family, seed, difficulty) |
 | `GET /api/sandbox` | Sandbox service: frozen eval report, default limits, enforcements |
 | `POST /api/sandbox/run` | Run a code snippet in the sandbox; classified outcome returned |
+| `GET /api/proto-sprint` | Proto Sprint: the seeded sprint's full record (brief + written bar, artefact sequence, frozen eval, gate verdict, engagement outcome, PoV report) + the frozen sprint-suite report |
 
 ## Honest limits
 
@@ -272,6 +318,15 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
   no network namespace; a sufficiently determined escape through an
   unguarded syscall path is not ruled out. The frozen eval claims
   only the enforcements it exercises.
+- **The Proto Sprint slice is a phrasing-matched prototype.** The
+  slice routes questions through a fixed list of phrasings per fact;
+  a covered question worded outside that list (the frozen suite's
+  "salary" paraphrase) is declined, not answered. The manual is 8
+  synthetic sections, not the 200-page real thing; no real customer,
+  document, or bank system was involved, and the sprint's PASS is
+  evidence against the bar written for this synthetic brief — not a
+  claim about production readiness, real-world accuracy, or
+  stakeholder communication, which a prototype cannot evidence.
 
 ## Layout
 
@@ -287,6 +342,8 @@ src/agent_ops/
   rl_tasks.py     synthetic RL-task generator + deterministic grader/reward harness
   sandbox.py      sandbox execution service (isolated child, rlimits, escape guards)
   _sandbox_child.py  the sandbox child-process runner (executed, never imported)
+  proto_sprint.py Proto Sprint layer (brief + written bar, day-one frozen eval, slice, PoV gate, report)
+  proto_sprint_eval.json / .sha256  the sprint's frozen eval spec, authored at intake and hash-locked
   api.py          FastAPI backend + dashboard serving
   mcp_server.py   MCP stdio server (exactly 3 tools)
 eval/
@@ -311,7 +368,11 @@ eval_sandbox/
   build_golden.py frozen 12-case sandbox set (clean, timeout, memory, CPU, file, escape)
   run_eval.py     runner (hash-verified), writes report.json
   golden.json / golden.sha256 / report.json
-tests/            253 pytest tests
+eval_proto_sprint/
+  build_golden.py frozen 9-case sprint set (pass, conditional, fail, intake, ordering, report, gates)
+  run_eval.py     runner (hash-verified), writes report.json
+  golden.json / golden.sha256 / report.json
+tests/            272 pytest tests
 frontend/         React/TypeScript dashboard (dist/ committed; docs/ = Pages build)
 scripts/          make_snapshot.py (regenerates the Pages demo snapshot)
 ```
@@ -328,6 +389,7 @@ python eval/run_eval.py   # expect 48/48, $0.00
 python eval_engagement/run_eval.py   # expect 14/14
 python eval_rl_tasks/run_eval.py     # expect 16/16
 python eval_sandbox/run_eval.py      # expect 12/12
+python eval_proto_sprint/run_eval.py # expect 9/9
 python - <<'EOF'
 import hashlib
 print(hashlib.sha256(open("eval/golden.json","rb").read()).hexdigest())

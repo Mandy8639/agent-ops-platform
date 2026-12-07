@@ -382,3 +382,68 @@ export interface SandboxResponse {
 export async function getSandbox(): Promise<SandboxResponse> {
   return (await apiGet("/api/sandbox")) as SandboxResponse;
 }
+
+// ---- Proto Sprint layer (eval_proto_sprint/ + proto_sprint.py) ----
+
+export interface SprintCriterion {
+  name: string;
+  metric_key: string;
+  threshold: number;
+  critical: boolean;
+  measured: number;
+  passed: number;
+  total: number;
+  met: boolean;
+}
+
+export interface SprintSuiteReport {
+  golden_sha256?: string;
+  total?: number;
+  correct?: number;
+  by_category?: Record<string, { correct: number; total: number }>;
+}
+
+export interface ProtoSprintResponse {
+  sprint: {
+    sprint_id: string;
+    brief: {
+      sprint_id: string;
+      client_name: string;
+      industry: string;
+      sponsor: string;
+      problem_statement: string;
+      constraints: string[];
+      success_bar: {
+        name: string;
+        metric_key: string;
+        threshold: number;
+        critical: boolean;
+        description: string;
+      }[];
+      timebox_days: number;
+      scope_in: string[];
+      scope_cut: { item: string; reason: string }[];
+    };
+    phases: string[];
+    artefacts: { seq: number; phase: string; kind: string; detail: string; sha256?: string }[];
+    eval: {
+      spec_sha256: string;
+      total: number;
+      passed: number;
+      results: { case_id: string; kind: string; ok: boolean; detail: string }[];
+    };
+    gate: { verdict: string; criteria: SprintCriterion[]; reasons: string[] };
+    engagement: {
+      engagement_id: string;
+      advance_decision: string;
+      pov: { total: number; passed: number; pass_rate: number; decision: string } | null;
+    };
+    pov_report: string;
+    synthetic: boolean;
+  };
+  suite_report: SprintSuiteReport | null;
+}
+
+export async function getProtoSprint(): Promise<ProtoSprintResponse> {
+  return (await apiGet("/api/proto-sprint")) as ProtoSprintResponse;
+}
