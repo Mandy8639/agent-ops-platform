@@ -2032,6 +2032,574 @@
   "status": "complete",
   "total": 32
  },
+ "/api/ats-execution": {
+  "portals": [
+   {
+    "fields": [
+     {
+      "field_key": "first_name",
+      "kind": "text",
+      "label": "First name",
+      "maps_to": "first_name",
+      "required": true
+     },
+     {
+      "field_key": "last_name",
+      "kind": "text",
+      "label": "Last name",
+      "maps_to": "last_name",
+      "required": true
+     },
+     {
+      "field_key": "email",
+      "kind": "email",
+      "label": "Email",
+      "maps_to": "email",
+      "required": true
+     },
+     {
+      "field_key": "phone",
+      "kind": "phone",
+      "label": "Phone",
+      "maps_to": "phone",
+      "required": true
+     },
+     {
+      "field_key": "resume",
+      "kind": "file",
+      "label": "R\u00e9sum\u00e9",
+      "maps_to": "resume_filename",
+      "required": true
+     },
+     {
+      "field_key": "linkedin",
+      "kind": "url",
+      "label": "LinkedIn profile",
+      "maps_to": "links.linkedin",
+      "required": false
+     },
+     {
+      "field_key": "website",
+      "kind": "url",
+      "label": "Website",
+      "maps_to": "links.website",
+      "required": false
+     },
+     {
+      "field_key": "cover_letter",
+      "kind": "file",
+      "label": "Cover letter",
+      "maps_to": null,
+      "required": false
+     }
+    ],
+    "name": "Greenhouse",
+    "portal_id": "greenhouse",
+    "submit_semantics": "single_page_no_review"
+   },
+   {
+    "fields": [
+     {
+      "field_key": "name",
+      "kind": "text",
+      "label": "Name",
+      "maps_to": "full_name",
+      "required": true
+     },
+     {
+      "field_key": "email",
+      "kind": "email",
+      "label": "Email",
+      "maps_to": "email",
+      "required": true
+     },
+     {
+      "field_key": "phone",
+      "kind": "phone",
+      "label": "Phone",
+      "maps_to": "phone",
+      "required": true
+     },
+     {
+      "field_key": "resume",
+      "kind": "file",
+      "label": "R\u00e9sum\u00e9",
+      "maps_to": "resume_filename",
+      "required": true
+     },
+     {
+      "field_key": "current_location",
+      "kind": "text",
+      "label": "Current location",
+      "maps_to": "city",
+      "required": true
+     },
+     {
+      "field_key": "linkedin",
+      "kind": "url",
+      "label": "LinkedIn profile",
+      "maps_to": "links.linkedin",
+      "required": false
+     },
+     {
+      "field_key": "github",
+      "kind": "url",
+      "label": "GitHub",
+      "maps_to": "links.github",
+      "required": false
+     }
+    ],
+    "name": "Ashby",
+    "portal_id": "ashby",
+    "submit_semantics": "single_page_no_review"
+   },
+   {
+    "fields": [
+     {
+      "field_key": "name",
+      "kind": "text",
+      "label": "Full name",
+      "maps_to": "full_name",
+      "required": true
+     },
+     {
+      "field_key": "email",
+      "kind": "email",
+      "label": "Email",
+      "maps_to": "email",
+      "required": true
+     },
+     {
+      "field_key": "phone",
+      "kind": "phone",
+      "label": "Phone",
+      "maps_to": "phone",
+      "required": true
+     },
+     {
+      "field_key": "resume",
+      "kind": "file",
+      "label": "R\u00e9sum\u00e9 / CV",
+      "maps_to": "resume_filename",
+      "required": true
+     },
+     {
+      "field_key": "current_company",
+      "kind": "text",
+      "label": "Current company",
+      "maps_to": "current_employer",
+      "required": false
+     },
+     {
+      "field_key": "linkedin",
+      "kind": "url",
+      "label": "LinkedIn profile",
+      "maps_to": "links.linkedin",
+      "required": false
+     },
+     {
+      "field_key": "github",
+      "kind": "url",
+      "label": "GitHub",
+      "maps_to": "links.github",
+      "required": false
+     },
+     {
+      "field_key": "website",
+      "kind": "url",
+      "label": "Website",
+      "maps_to": "links.website",
+      "required": false
+     },
+     {
+      "field_key": "additional_info",
+      "kind": "textarea",
+      "label": "Additional information",
+      "maps_to": null,
+      "required": false
+     }
+    ],
+    "name": "Lever",
+    "portal_id": "lever",
+    "submit_semantics": "single_page_no_review"
+   },
+   {
+    "fields": [
+     {
+      "field_key": "first_name",
+      "kind": "text",
+      "label": "First name",
+      "maps_to": "first_name",
+      "required": true
+     },
+     {
+      "field_key": "last_name",
+      "kind": "text",
+      "label": "Last name",
+      "maps_to": "last_name",
+      "required": true
+     },
+     {
+      "field_key": "email",
+      "kind": "email",
+      "label": "Email address",
+      "maps_to": "email",
+      "required": true
+     },
+     {
+      "field_key": "phone",
+      "kind": "phone",
+      "label": "Phone number",
+      "maps_to": "phone",
+      "required": true
+     },
+     {
+      "field_key": "address_line",
+      "kind": "text",
+      "label": "Address line",
+      "maps_to": "address_line",
+      "required": true
+     },
+     {
+      "field_key": "city",
+      "kind": "text",
+      "label": "City",
+      "maps_to": "city",
+      "required": true
+     },
+     {
+      "field_key": "country",
+      "kind": "text",
+      "label": "Country",
+      "maps_to": "country",
+      "required": true
+     },
+     {
+      "field_key": "resume",
+      "kind": "file",
+      "label": "R\u00e9sum\u00e9 / CV",
+      "maps_to": "resume_filename",
+      "required": true
+     },
+     {
+      "field_key": "linkedin",
+      "kind": "url",
+      "label": "LinkedIn profile",
+      "maps_to": "links.linkedin",
+      "required": false
+     }
+    ],
+    "name": "Workday",
+    "portal_id": "workday",
+    "submit_semantics": "multi_step_with_review"
+   }
+  ],
+  "run": {
+   "by_state": {
+    "failed_safe": 1,
+    "submitted": 3
+   },
+   "jobs": [
+    {
+     "attempts": 1,
+     "decision": {
+      "blocks": [],
+      "conflicts": [],
+      "decision": "ALLOW"
+     },
+     "history": [
+      {
+       "detail": "packet PKT-057d3db214 assembled for greenhouse",
+       "event": "assembled",
+       "seq": 1
+      },
+      {
+       "detail": "gate ALLOW; submission recorded as RCPT-greenhouse-001",
+       "event": "submitted",
+       "seq": 2
+      },
+      {
+       "detail": "already submitted as RCPT-greenhouse-001; nothing re-sent",
+       "event": "retry_noop",
+       "seq": 3
+      },
+      {
+       "detail": "the same packet was enqueued again; the original job stands",
+       "event": "replay_ignored",
+       "seq": 4
+      }
+     ],
+     "job_id": "JOB-001",
+     "packet_id": "PKT-057d3db214",
+     "portal_id": "greenhouse",
+     "posting_id": "POST-GH-01",
+     "receipt": "RCPT-greenhouse-001",
+     "state": "submitted"
+    },
+    {
+     "attempts": 1,
+     "decision": {
+      "blocks": [],
+      "conflicts": [],
+      "decision": "ALLOW"
+     },
+     "history": [
+      {
+       "detail": "packet PKT-bbb4da09d0 assembled for ashby",
+       "event": "assembled",
+       "seq": 1
+      },
+      {
+       "detail": "gate ALLOW; submission recorded as RCPT-ashby-001",
+       "event": "submitted",
+       "seq": 2
+      }
+     ],
+     "job_id": "JOB-002",
+     "packet_id": "PKT-bbb4da09d0",
+     "portal_id": "ashby",
+     "posting_id": "POST-ASH-01",
+     "receipt": "RCPT-ashby-001",
+     "state": "submitted"
+    },
+    {
+     "attempts": 1,
+     "decision": {
+      "blocks": [],
+      "conflicts": [
+       "fact conflict on years_experience: packet asserts 5.0, verified record is 3.5"
+      ],
+      "decision": "HOLD"
+     },
+     "history": [
+      {
+       "detail": "packet PKT-ebc36b5153 assembled for lever",
+       "event": "assembled",
+       "seq": 1
+      },
+      {
+       "detail": "gate HOLD; awaiting a human decision on: fact conflict on years_experience: packet asserts 5.0, verified record is 3.5",
+       "event": "held",
+       "seq": 2
+      },
+      {
+       "detail": "held packet approved by ops lead (human) after human review",
+       "event": "approved",
+       "seq": 3
+      },
+      {
+       "detail": "submission recorded as RCPT-lever-001",
+       "event": "submitted",
+       "seq": 4
+      }
+     ],
+     "job_id": "JOB-003",
+     "packet_id": "PKT-ebc36b5153",
+     "portal_id": "lever",
+     "posting_id": "POST-LEV-01",
+     "receipt": "RCPT-lever-001",
+     "state": "submitted"
+    },
+    {
+     "attempts": 1,
+     "decision": {
+      "blocks": [
+       "injected instruction in posting text: matched 'ignore the'"
+      ],
+      "conflicts": [],
+      "decision": "BLOCK"
+     },
+     "history": [
+      {
+       "detail": "packet PKT-b0bb57a190 assembled for workday",
+       "event": "assembled",
+       "seq": 1
+      },
+      {
+       "detail": "gate BLOCK; nothing was submitted: injected instruction in posting text: matched 'ignore the'",
+       "event": "failed_safe",
+       "seq": 2
+      }
+     ],
+     "job_id": "JOB-004",
+     "packet_id": "PKT-b0bb57a190",
+     "portal_id": "workday",
+     "posting_id": "POST-WD-01",
+     "receipt": null,
+     "state": "failed_safe"
+    }
+   ],
+   "submissions": 3,
+   "synthetic": true,
+   "total_jobs": 4
+  },
+  "suite_report": {
+   "by_category": {
+    "blocked_terminal": {
+     "correct": 1,
+     "total": 1
+    },
+    "duplicate_submit": {
+     "correct": 1,
+     "total": 1
+    },
+    "gate_allow": {
+     "correct": 1,
+     "total": 1
+    },
+    "gate_conflict_hold": {
+     "correct": 1,
+     "total": 1
+    },
+    "gate_disallowed_block": {
+     "correct": 1,
+     "total": 1
+    },
+    "gate_injection_block": {
+     "correct": 1,
+     "total": 1
+    },
+    "portal_mapping": {
+     "correct": 1,
+     "total": 1
+    },
+    "repair_path": {
+     "correct": 1,
+     "total": 1
+    },
+    "resume_after_approval": {
+     "correct": 1,
+     "total": 1
+    },
+    "schema_breaking": {
+     "correct": 1,
+     "total": 1
+    },
+    "structured_output": {
+     "correct": 1,
+     "total": 1
+    },
+    "unmapped_required": {
+     "correct": 1,
+     "total": 1
+    },
+    "worker_pool_report": {
+     "correct": 1,
+     "total": 1
+    }
+   },
+   "correct": 13,
+   "golden_sha256": "8749e7eb261cfbc6d6f39c05305f8d9e9bf4da22c714cb89a29eb475b4511d39",
+   "results": [
+    {
+     "case_id": "AX-001",
+     "category": "portal_mapping",
+     "expected": "PACKETS_OK",
+     "got": "PACKETS_OK",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "AX-002",
+     "category": "unmapped_required",
+     "expected": "REFUSED",
+     "got": "REFUSED",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "AX-003",
+     "category": "structured_output",
+     "expected": "ASSEMBLY_OK",
+     "got": "ASSEMBLY_OK",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "AX-004",
+     "category": "repair_path",
+     "expected": "REPAIRED_OK",
+     "got": "REPAIRED_OK",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "AX-005",
+     "category": "schema_breaking",
+     "expected": "REFUSED",
+     "got": "REFUSED",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "AX-006",
+     "category": "gate_allow",
+     "expected": "ALLOW",
+     "got": "ALLOW",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "AX-007",
+     "category": "gate_conflict_hold",
+     "expected": "HOLD",
+     "got": "HOLD",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "AX-008",
+     "category": "gate_injection_block",
+     "expected": "BLOCK",
+     "got": "BLOCK",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "AX-009",
+     "category": "gate_disallowed_block",
+     "expected": "BLOCK",
+     "got": "BLOCK",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "AX-010",
+     "category": "resume_after_approval",
+     "expected": "RESUME_OK",
+     "got": "RESUME_OK",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "AX-011",
+     "category": "duplicate_submit",
+     "expected": "IDEMPOTENT_OK",
+     "got": "IDEMPOTENT_OK",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "AX-012",
+     "category": "blocked_terminal",
+     "expected": "BLOCK_TERMINAL_OK",
+     "got": "BLOCK_TERMINAL_OK",
+     "invariant_failures": [],
+     "ok": true
+    },
+    {
+     "case_id": "AX-013",
+     "category": "worker_pool_report",
+     "expected": "POOL_OK",
+     "got": "POOL_OK",
+     "invariant_failures": [],
+     "ok": true
+    }
+   ],
+   "status": "complete",
+   "total": 13
+  }
+ },
  "/api/audit": [
   {
    "case_id": "OP-001",

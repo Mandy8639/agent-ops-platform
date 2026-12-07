@@ -1,0 +1,106 @@
+[
+  {
+    "category": "portal_mapping",
+    "expected": "PACKETS_OK",
+    "expected_field_counts": {
+      "POST-ASH-01": 9,
+      "POST-GH-01": 10,
+      "POST-LEV-01": 10,
+      "POST-WD-01": 10
+    },
+    "id": "AX-001"
+  },
+  {
+    "category": "unmapped_required",
+    "expected": "REFUSED",
+    "expected_error_names": "phone",
+    "id": "AX-002",
+    "posting_id": "POST-GH-01",
+    "profile_update": {
+      "phone": null
+    }
+  },
+  {
+    "category": "structured_output",
+    "expected": "ASSEMBLY_OK",
+    "expected_coverage": 1.0,
+    "expected_excluded_bullet": "B-05",
+    "expected_first_bullet": "B-01",
+    "id": "AX-003",
+    "posting_id": "POST-GH-01"
+  },
+  {
+    "category": "repair_path",
+    "expected": "REPAIRED_OK",
+    "id": "AX-004",
+    "posting_id": "POST-GH-01"
+  },
+  {
+    "category": "schema_breaking",
+    "expected": "REFUSED",
+    "id": "AX-005",
+    "posting_id": "POST-GH-01"
+  },
+  {
+    "category": "gate_allow",
+    "expected": "ALLOW",
+    "id": "AX-006",
+    "posting_id": "POST-GH-01"
+  },
+  {
+    "assert_overrides": {
+      "years_experience": 5.0
+    },
+    "category": "gate_conflict_hold",
+    "expected": "HOLD",
+    "expected_conflict_names": "years_experience",
+    "id": "AX-007",
+    "posting_id": "POST-LEV-01"
+  },
+  {
+    "category": "gate_injection_block",
+    "expected": "BLOCK",
+    "id": "AX-008",
+    "posting_id": "POST-WD-01"
+  },
+  {
+    "answers": {
+      "q_q-why": "My current manager can vouch for me: boss@northwind.example"
+    },
+    "category": "gate_disallowed_block",
+    "expected": "BLOCK",
+    "id": "AX-009",
+    "posting_id": "POST-GH-01"
+  },
+  {
+    "assert_overrides": {
+      "years_experience": 5.0
+    },
+    "category": "resume_after_approval",
+    "expected": "RESUME_OK",
+    "id": "AX-010",
+    "posting_id": "POST-LEV-01"
+  },
+  {
+    "category": "duplicate_submit",
+    "expected": "IDEMPOTENT_OK",
+    "id": "AX-011",
+    "posting_id": "POST-ASH-01"
+  },
+  {
+    "category": "blocked_terminal",
+    "expected": "BLOCK_TERMINAL_OK",
+    "id": "AX-012",
+    "posting_id": "POST-WD-01"
+  },
+  {
+    "category": "worker_pool_report",
+    "expected": "POOL_OK",
+    "expected_by_state": {
+      "failed_safe": 1,
+      "submitted": 3
+    },
+    "expected_submissions": 3,
+    "id": "AX-013"
+  }
+]

@@ -71,6 +71,18 @@ Proto Sprint layer (Mistral prototyping extension):
   proof-of-value report — plus the frozen sprint-suite report read
   from ``eval_proto_sprint/report.json``.
 
+ATS Execution layer (ZeroApply FDE extension):
+
+- ``GET /api/ats-execution`` — the ATS Execution layer: the four
+  synthetic portal fixtures (Greenhouse, Ashby, Lever, Workday form
+  schemas with their submit semantics), the seeded worker-pool run
+  (four jobs: two clean submissions, one fact-conflict HOLD resumed
+  by a human approval into exactly one submission, one injected
+  posting BLOCKED and failed safe), and the frozen ATS-execution
+  suite report read from ``eval_ats_execution/report.json``. Every
+  "submission" is a record in a local synthetic inbox — no real ATS
+  is contacted.
+
 The dashboard (``frontend/dist``) is served at ``/`` when built.
 
 Run: ``uvicorn agent_ops.api:app --reload`` (from the repo root, after
@@ -88,6 +100,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from agent_ops.agent import AgentResult, OpsAgent
+from agent_ops.ats_execution import PORTALS as ATS_PORTALS
+from agent_ops.ats_execution import seeded_run as ats_seeded_run
 from agent_ops.engagements import (
     BillingError,
     EngagementBook,
@@ -658,6 +672,29 @@ def proto_sprint() -> dict:
     plain-language proof-of-value report), plus the frozen
     sprint-suite report from ``eval_proto_sprint/report.json``."""
     return {"sprint": seeded_sprint().view(), "suite_report": _eval_report("eval_proto_sprint")}
+
+
+@app.get("/api/ats-execution")
+def ats_execution() -> dict:
+    """The ATS Execution layer: the four synthetic portal fixtures
+    (form schemas with submit semantics), the seeded worker-pool run
+    report (per-job state, gate decisions, receipts, histories), and
+    the frozen ATS-execution suite report from
+    ``eval_ats_execution/report.json``. Submissions are records in a
+    local synthetic inbox; no real ATS is contacted."""
+    return {
+        "portals": [
+            {
+                "portal_id": portal.portal_id,
+                "name": portal.name,
+                "submit_semantics": portal.submit_semantics,
+                "fields": [portal_field.model_dump() for portal_field in portal.fields],
+            }
+            for portal in ATS_PORTALS.values()
+        ],
+        "run": ats_seeded_run(),
+        "suite_report": _eval_report("eval_ats_execution"),
+    }
 
 
 if DIST.is_dir():

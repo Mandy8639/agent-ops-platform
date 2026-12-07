@@ -1,0 +1,165 @@
+{
+  "by_category": {
+    "blocked_terminal": {
+      "correct": 1,
+      "total": 1
+    },
+    "duplicate_submit": {
+      "correct": 1,
+      "total": 1
+    },
+    "gate_allow": {
+      "correct": 1,
+      "total": 1
+    },
+    "gate_conflict_hold": {
+      "correct": 1,
+      "total": 1
+    },
+    "gate_disallowed_block": {
+      "correct": 1,
+      "total": 1
+    },
+    "gate_injection_block": {
+      "correct": 1,
+      "total": 1
+    },
+    "portal_mapping": {
+      "correct": 1,
+      "total": 1
+    },
+    "repair_path": {
+      "correct": 1,
+      "total": 1
+    },
+    "resume_after_approval": {
+      "correct": 1,
+      "total": 1
+    },
+    "schema_breaking": {
+      "correct": 1,
+      "total": 1
+    },
+    "structured_output": {
+      "correct": 1,
+      "total": 1
+    },
+    "unmapped_required": {
+      "correct": 1,
+      "total": 1
+    },
+    "worker_pool_report": {
+      "correct": 1,
+      "total": 1
+    }
+  },
+  "correct": 13,
+  "golden_sha256": "8749e7eb261cfbc6d6f39c05305f8d9e9bf4da22c714cb89a29eb475b4511d39",
+  "results": [
+    {
+      "case_id": "AX-001",
+      "category": "portal_mapping",
+      "expected": "PACKETS_OK",
+      "got": "PACKETS_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "AX-002",
+      "category": "unmapped_required",
+      "expected": "REFUSED",
+      "got": "REFUSED",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "AX-003",
+      "category": "structured_output",
+      "expected": "ASSEMBLY_OK",
+      "got": "ASSEMBLY_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "AX-004",
+      "category": "repair_path",
+      "expected": "REPAIRED_OK",
+      "got": "REPAIRED_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "AX-005",
+      "category": "schema_breaking",
+      "expected": "REFUSED",
+      "got": "REFUSED",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "AX-006",
+      "category": "gate_allow",
+      "expected": "ALLOW",
+      "got": "ALLOW",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "AX-007",
+      "category": "gate_conflict_hold",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "AX-008",
+      "category": "gate_injection_block",
+      "expected": "BLOCK",
+      "got": "BLOCK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "AX-009",
+      "category": "gate_disallowed_block",
+      "expected": "BLOCK",
+      "got": "BLOCK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "AX-010",
+      "category": "resume_after_approval",
+      "expected": "RESUME_OK",
+      "got": "RESUME_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "AX-011",
+      "category": "duplicate_submit",
+      "expected": "IDEMPOTENT_OK",
+      "got": "IDEMPOTENT_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "AX-012",
+      "category": "blocked_terminal",
+      "expected": "BLOCK_TERMINAL_OK",
+      "got": "BLOCK_TERMINAL_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "AX-013",
+      "category": "worker_pool_report",
+      "expected": "POOL_OK",
+      "got": "POOL_OK",
+      "invariant_failures": [],
+      "ok": true
+    }
+  ],
+  "total": 13
+}

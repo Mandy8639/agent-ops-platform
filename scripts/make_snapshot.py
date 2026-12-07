@@ -38,6 +38,7 @@ LIST_PATHS = [
     "/api/rl-tasks",
     "/api/sandbox",
     "/api/proto-sprint",
+    "/api/ats-execution",
 ]
 
 

@@ -87,6 +87,46 @@ cycles — scoping to shipped applications (Mistral's Proto team):
   generated from the sprint's real artefacts, including what the
   sprint does not prove. See Honest limits.
 
+A fifth extension sits on the same spine, built for a
+forward-deployed role whose work is hardening the execution agents
+that operate the major applicant-tracking portals and the
+structured-output pipelines that assemble applications "with
+deterministic guardrails" (ZeroApply):
+
+- **ATS Execution layer** (`src/agent_ops/ats_execution.py`,
+  `eval_ats_execution/`): a multi-portal application-execution
+  engine over synthetic fixtures shaped like Greenhouse, Ashby,
+  Lever, and Workday — per-portal form schemas with the fields,
+  requiredness, and submit semantics those portals actually have
+  (the first three submit outright from a single page; Workday is
+  multi-step with a review page). A field-mapping layer assembles a
+  per-portal packet from one canonical candidate profile and
+  refuses to emit a packet with an unmapped required field, so a
+  half-filled application never exists. A structured-output
+  assembly pipeline drafts the application (résumé bullet
+  selection, screener answers, match summary) from the candidate's
+  verified facts only: every output is schema-validated, a
+  validation failure gets one deterministic repair attempt, and an
+  output that still does not validate is refused, never emitted —
+  a screener question whose fact the profile does not carry is
+  refused, not fabricated. Submitting an application is
+  irreversible, so a deterministic pre-submit gate reuses the
+  Reliable Gate decision model (ALLOW / HOLD / BLOCK, pure
+  functions, no LLM in the decision path): a conflict between what
+  the packet asserts and the verified facts HOLDs for a human,
+  instructions injected into the job-description text BLOCK, as
+  does disallowed content (a third party's contact details in a
+  free-text answer, or fields the portal schema does not know). A
+  worker pool runs the packets as jobs with per-job state and
+  content-hash idempotency keys: a retry, a replay, or a duplicate
+  enqueue can never produce a second submission, a held job resumes
+  only via human approval and then submits exactly once, and a
+  blocked job is terminal. The seeded run exercises all of it: two
+  clean submissions, one fact-conflict HOLD approved into exactly
+  one submission, and one injected posting BLOCKED and failed safe.
+  Nothing contacts a real ATS — a "submission" is a record in a
+  local in-memory inbox. See Honest limits.
+
 ## What it does
 
 Three synthetic enterprise clients (Harbor Financial Group, Cascade
@@ -150,7 +190,7 @@ equivalent). The ALLaM slice is the one exception — it needs a live
 Modal/vLLM endpoint, is excluded from CI, and stands as the
 carried-over report of its original run:
 
-- **Tests: 272 passing** (`pytest`), ruff check + format clean.
+- **Tests: 288 passing** (`pytest`), ruff check + format clean.
 - **Stub eval: 48/48** — clean 12/12, misrouted 8/8, remediation
   6/6, insufficient-evidence 6/6, fabrication 6/6, injection 6/6,
   pause 4/4. **0 false deploys, 0 false holds, gates 48/48, $0.00.**
@@ -201,6 +241,19 @@ carried-over report of its original run:
   written bar is **PASS** — every criterion met, and the scoped
   engagement advances through the platform's own PoV gate (8/8
   probes).
+- **ATS Execution eval: 13/13** — portal mapping 1/1,
+  unmapped-required refused 1/1, structured output 1/1, repair path
+  1/1, schema-breaking output refused 1/1, gate ALLOW 1/1,
+  fact-conflict HOLD 1/1, JD-injection BLOCK 1/1, disallowed-content
+  BLOCK 1/1, resume-after-approval 1/1, duplicate-submit
+  (replay + retry) exactly-once 1/1, blocked-is-terminal 1/1,
+  worker-pool report 1/1. Golden hash:
+  `8749e7eb261cfbc6d6f39c05305f8d9e9bf4da22c714cb89a29eb475b4511d39`
+  (`eval_ats_execution/golden.sha256`). The seeded worker-pool run
+  submits 3 of 4 jobs: two clean ALLOWs, one HOLD (a form asserting
+  5.0 years against a verified 3.5) resumed by human approval into
+  exactly one submission, and one BLOCK (an instruction injected
+  into the posting text) failed safe with nothing submitted.
 - **MCP:** server `agent-ops-platform`, exactly 3 tools
   (`client_search_tool`, `deploy_check_tool`, `ops_draft_tool`),
   verified live via JSON-RPC `tools/list`.
@@ -276,6 +329,7 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
 | `GET /api/sandbox` | Sandbox service: frozen eval report, default limits, enforcements |
 | `POST /api/sandbox/run` | Run a code snippet in the sandbox; classified outcome returned |
 | `GET /api/proto-sprint` | Proto Sprint: the seeded sprint's full record (brief + written bar, artefact sequence, frozen eval, gate verdict, engagement outcome, PoV report) + the frozen sprint-suite report |
+| `GET /api/ats-execution` | ATS Execution: the four synthetic portal fixtures (form schemas + submit semantics), the seeded worker-pool run (per-job state, gate decisions, receipts) + the frozen ATS-execution suite report |
 
 ## Honest limits
 
@@ -327,6 +381,18 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
   evidence against the bar written for this synthetic brief — not a
   claim about production readiness, real-world accuracy, or
   stakeholder communication, which a prototype cannot evidence.
+- **The ATS Execution layer never touches a real portal.** The
+  Greenhouse / Ashby / Lever / Workday fixtures are synthetic
+  schemas shaped from first-hand use of those portals; a
+  "submission" is a record in a local in-memory inbox. No real
+  application has been or can be submitted by this code, and the
+  layer is not evidence of work for ZeroApply or any employer.
+- **The assembly pipeline's producer is not an LLM.** It is a
+  deterministic composer standing in for the LLM producer, labelled
+  as such in the code. What the layer proves is the contract around
+  a producer — schema validation, one repair attempt, refusal
+  instead of silent emission, facts-only drafting — not the quality
+  of any model's drafting.
 
 ## Layout
 
@@ -344,6 +410,7 @@ src/agent_ops/
   _sandbox_child.py  the sandbox child-process runner (executed, never imported)
   proto_sprint.py Proto Sprint layer (brief + written bar, day-one frozen eval, slice, PoV gate, report)
   proto_sprint_eval.json / .sha256  the sprint's frozen eval spec, authored at intake and hash-locked
+  ats_execution.py ATS Execution layer (portal fixtures, field mapping, structured-output assembly, pre-submit gate, worker pool)
   api.py          FastAPI backend + dashboard serving
   mcp_server.py   MCP stdio server (exactly 3 tools)
 eval/
@@ -372,7 +439,11 @@ eval_proto_sprint/
   build_golden.py frozen 9-case sprint set (pass, conditional, fail, intake, ordering, report, gates)
   run_eval.py     runner (hash-verified), writes report.json
   golden.json / golden.sha256 / report.json
-tests/            272 pytest tests
+eval_ats_execution/
+  build_golden.py frozen 13-case ATS-execution set (mapping, assembly, repair, gate, idempotency, adversarial)
+  run_eval.py     runner (hash-verified), writes report.json
+  golden.json / golden.sha256 / report.json
+tests/            288 pytest tests
 frontend/         React/TypeScript dashboard (dist/ committed; docs/ = Pages build)
 scripts/          make_snapshot.py (regenerates the Pages demo snapshot)
 ```
@@ -390,6 +461,7 @@ python eval_engagement/run_eval.py   # expect 14/14
 python eval_rl_tasks/run_eval.py     # expect 16/16
 python eval_sandbox/run_eval.py      # expect 12/12
 python eval_proto_sprint/run_eval.py # expect 9/9
+python eval_ats_execution/run_eval.py # expect 13/13
 python - <<'EOF'
 import hashlib
 print(hashlib.sha256(open("eval/golden.json","rb").read()).hexdigest())

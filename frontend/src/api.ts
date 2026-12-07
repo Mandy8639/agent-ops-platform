@@ -447,3 +447,55 @@ export interface ProtoSprintResponse {
 export async function getProtoSprint(): Promise<ProtoSprintResponse> {
   return (await apiGet("/api/proto-sprint")) as ProtoSprintResponse;
 }
+
+// ---- ATS Execution layer (eval_ats_execution/ + ats_execution.py) ----
+
+export interface AtsPortalField {
+  field_key: string;
+  label: string;
+  kind: string;
+  required: boolean;
+  maps_to: string | null;
+}
+
+export interface AtsPortal {
+  portal_id: string;
+  name: string;
+  submit_semantics: string;
+  fields: AtsPortalField[];
+}
+
+export interface AtsJob {
+  job_id: string;
+  packet_id: string;
+  portal_id: string;
+  posting_id: string;
+  state: string;
+  decision: { decision: string; conflicts: string[]; blocks: string[] } | null;
+  receipt: string | null;
+  attempts: number;
+  history: { seq: number; event: string; detail: string }[];
+}
+
+export interface AtsSuiteReport {
+  golden_sha256?: string;
+  total?: number;
+  correct?: number;
+  by_category?: Record<string, { correct: number; total: number }>;
+}
+
+export interface AtsExecutionResponse {
+  portals: AtsPortal[];
+  run: {
+    total_jobs: number;
+    by_state: Record<string, number>;
+    submissions: number;
+    jobs: AtsJob[];
+    synthetic: boolean;
+  };
+  suite_report: AtsSuiteReport | null;
+}
+
+export async function getAtsExecution(): Promise<AtsExecutionResponse> {
+  return (await apiGet("/api/ats-execution")) as AtsExecutionResponse;
+}

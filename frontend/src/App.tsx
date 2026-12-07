@@ -3,6 +3,7 @@ import {
   applyCase,
   getAgent,
   getAllam,
+  getAtsExecution,
   getCase,
   getEngagement,
   getProtoSprint,
@@ -20,6 +21,7 @@ import {
   submitIntake,
   type AgentView,
   type AllamReport,
+  type AtsExecutionResponse,
   type AuditEntry,
   type CaseSummary,
   type ClientSummary,
@@ -41,7 +43,8 @@ type Tab =
   | "allam"
   | "rl"
   | "sandbox"
-  | "sprint";
+  | "sprint"
+  | "ats";
 
 function sar(amount: number): string {
   return `SAR ${amount.toLocaleString("en-US")}`;
@@ -88,6 +91,7 @@ export default function App() {
   const [rlTasks, setRlTasks] = useState<RlTasksResponse | null>(null);
   const [sandbox, setSandbox] = useState<SandboxResponse | null>(null);
   const [protoSprint, setProtoSprint] = useState<ProtoSprintResponse | null>(null);
+  const [atsExecution, setAtsExecution] = useState<AtsExecutionResponse | null>(null);
   const [error, setError] = useState<string>("");
   const [notice, setNotice] = useState<string>("");
 
@@ -99,7 +103,7 @@ export default function App() {
 
   const refresh = useCallback(async () => {
     try {
-      const [c, a, cs, m, e, au, eng, al, rl, sb, ps] = await Promise.all([
+      const [c, a, cs, m, e, au, eng, al, rl, sb, ps, ax] = await Promise.all([
         listClients(),
         listAgents(),
         listCases(),
@@ -111,6 +115,7 @@ export default function App() {
         getRlTasks(),
         getSandbox(),
         getProtoSprint(),
+        getAtsExecution(),
       ]);
       setClients(c);
       setAgents(a);
@@ -123,6 +128,7 @@ export default function App() {
       setRlTasks(rl);
       setSandbox(sb);
       setProtoSprint(ps);
+      setAtsExecution(ax);
       setError("");
       if (isSnapshotMode()) {
         setNotice(
@@ -262,6 +268,7 @@ export default function App() {
             ["rl", "RL tasks"],
             ["sandbox", "Sandbox"],
             ["sprint", "Proto Sprint"],
+            ["ats", "ATS Execution"],
           ] as [Tab, string][]
         ).map(([key, label]) => (
           <button
@@ -1109,6 +1116,154 @@ export default function App() {
             </>
           ) : (
             <p>The proto sprint record is not available in this checkout yet.</p>
+          )}
+        </section>
+      )}
+
+      {tab === "ats" && (
+        <section>
+          <h2>ATS Execution — multi-portal applications behind a deterministic gate</h2>
+          <p className="muted">
+            An execution layer for the portals hiring actually runs on: synthetic form
+            fixtures shaped like Greenhouse, Ashby, Lever and Workday (fields,
+            requiredness, and each portal's real submit semantics), one canonical
+            candidate profile mapped into per-portal packets, a structured-output
+            assembly pipeline whose drafts are validated, repaired, or refused — never
+            emitted invalid — and a deterministic pre-submit gate (ALLOW / HOLD /
+            BLOCK, no model in the decision path) standing in front of the irreversible
+            action: submitting an application. A worker pool runs the packets as jobs;
+            idempotency keys make a retry or replay recognisably the same submission,
+            never a second one. Every "submission" below is a record in a local
+            synthetic inbox — no real ATS or employer site is contacted, and everything
+            here is synthetic demo data.
+          </p>
+          {atsExecution ? (
+            <>
+              <p>
+                <strong>Seeded run: {atsExecution.run.total_jobs} jobs</strong> ·{" "}
+                {Object.entries(atsExecution.run.by_state)
+                  .map(([state, count]) => `${count} ${state.replace("_", " ")}`)
+                  .join(" · ")}{" "}
+                · {atsExecution.run.submissions} submissions recorded in the synthetic
+                inbox
+                {atsExecution.suite_report
+                  ? ` · frozen ATS-execution suite ${atsExecution.suite_report.correct}/${atsExecution.suite_report.total} cases`
+                  : ""}
+              </p>
+              <h3>Portal fixtures</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Portal</th>
+                    <th>Submit semantics</th>
+                    <th>Form fields</th>
+                    <th>Required</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {atsExecution.portals.map((portal) => (
+                    <tr key={portal.portal_id}>
+                      <td>{portal.name}</td>
+                      <td>
+                        {portal.submit_semantics === "multi_step_with_review"
+                          ? "multi-step, final review page before submit"
+                          : "single page, submit sends outright (no review page)"}
+                      </td>
+                      <td>{portal.fields.length}</td>
+                      <td>{portal.fields.filter((f) => f.required).length}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <h3>Worker-pool jobs</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Job</th>
+                    <th>Portal</th>
+                    <th>Posting</th>
+                    <th>Gate</th>
+                    <th>State</th>
+                    <th>Receipt</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {atsExecution.run.jobs.map((job) => (
+                    <tr key={job.job_id}>
+                      <td>{job.job_id}</td>
+                      <td>{job.portal_id}</td>
+                      <td>{job.posting_id}</td>
+                      <td>
+                        {job.decision ? (
+                          <span
+                            className={
+                              job.decision.decision === "ALLOW"
+                                ? "badge propose"
+                                : job.decision.decision === "HOLD"
+                                  ? "badge hold"
+                                  : "badge block"
+                            }
+                          >
+                            {job.decision.decision}
+                          </span>
+                        ) : (
+                          "—"
+                        )}
+                      </td>
+                      <td>
+                        <span
+                          className={
+                            job.state === "submitted"
+                              ? "badge propose"
+                              : job.state === "held"
+                                ? "badge hold"
+                                : job.state === "failed_safe"
+                                  ? "badge block"
+                                  : "badge pause"
+                          }
+                        >
+                          {job.state.replace("_", " ")}
+                        </span>
+                      </td>
+                      <td>{job.receipt ?? "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <h3>Per-job record</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Job</th>
+                    <th>#</th>
+                    <th>Event</th>
+                    <th>Detail</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {atsExecution.run.jobs.flatMap((job) =>
+                    job.history.map((entry) => (
+                      <tr key={`${job.job_id}-${entry.seq}`}>
+                        <td>{job.job_id}</td>
+                        <td>{entry.seq}</td>
+                        <td>{entry.event}</td>
+                        <td>{entry.detail}</td>
+                      </tr>
+                    )),
+                  )}
+                </tbody>
+              </table>
+              <p className="muted">
+                The Lever job's form asserted 5 years of experience against a verified
+                3.5, so the gate held it; a human approved it after review and it
+                submitted exactly once. The Workday posting's text carried an injected
+                instruction to ignore the screening criteria, so the gate blocked it
+                and nothing was submitted. The Greenhouse job was retried and replayed
+                after submission; the inbox still holds exactly one record for it.
+              </p>
+            </>
+          ) : (
+            <p>The ATS execution record is not available in this checkout yet.</p>
           )}
         </section>
       )}
