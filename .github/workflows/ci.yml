@@ -47,6 +47,9 @@ jobs:
       - name: Frozen eval — sandbox (eval_sandbox/)
         run: python eval_sandbox/run_eval.py
 
+      - name: Frozen eval — proto sprint (eval_proto_sprint/)
+        run: python eval_proto_sprint/run_eval.py
+
       # EXCLUDED FROM CI — eval_allam/ (ALLaM cell): this suite
       # scores a live ALLaM-7B-Instruct endpoint served with vLLM
       # on Modal GPU infrastructure. A GitHub-hosted runner has no

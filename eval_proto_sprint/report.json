@@ -1,0 +1,113 @@
+{
+  "by_category": {
+    "engagement_gate": {
+      "correct": 1,
+      "total": 1
+    },
+    "gated_actions": {
+      "correct": 1,
+      "total": 1
+    },
+    "intake_validation": {
+      "correct": 2,
+      "total": 2
+    },
+    "ordering": {
+      "correct": 1,
+      "total": 1
+    },
+    "report": {
+      "correct": 1,
+      "total": 1
+    },
+    "sprint_conditional": {
+      "correct": 1,
+      "total": 1
+    },
+    "sprint_fail": {
+      "correct": 1,
+      "total": 1
+    },
+    "sprint_pass": {
+      "correct": 1,
+      "total": 1
+    }
+  },
+  "correct": 9,
+  "golden_sha256": "56ce881e9954179412351f3dbfbf9411f72b530e8852031884a3187a05923b01",
+  "results": [
+    {
+      "case_id": "PS-001",
+      "category": "sprint_pass",
+      "expected": "PASS",
+      "got": "PASS",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "PS-002",
+      "category": "sprint_conditional",
+      "expected": "CONDITIONAL",
+      "got": "CONDITIONAL",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "PS-003",
+      "category": "sprint_fail",
+      "expected": "FAIL",
+      "got": "FAIL",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "PS-004",
+      "category": "intake_validation",
+      "expected": "REJECTED",
+      "got": "REJECTED",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "PS-005",
+      "category": "intake_validation",
+      "expected": "REJECTED",
+      "got": "REJECTED",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "PS-006",
+      "category": "ordering",
+      "expected": "ORDER_OK",
+      "got": "ORDER_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "PS-007",
+      "category": "report",
+      "expected": "REPORT_OK",
+      "got": "REPORT_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "PS-008",
+      "category": "engagement_gate",
+      "expected": "GATE_TOKENS_OK",
+      "got": "GATE_TOKENS_OK",
+      "invariant_failures": [],
+      "ok": true
+    },
+    {
+      "case_id": "PS-009",
+      "category": "gated_actions",
+      "expected": "GATE_OK",
+      "got": "GATE_OK",
+      "invariant_failures": [],
+      "ok": true
+    }
+  ],
+  "total": 9
+}

@@ -61,6 +61,16 @@ Applied Compute extension (RL-task pipeline + sandbox service):
 - ``POST /api/sandbox/run`` — run a code snippet in the sandbox
   under the requested limits and report the classified outcome.
 
+Proto Sprint layer (Mistral prototyping extension):
+
+- ``GET /api/proto-sprint`` — the seeded proto sprint's full
+  record: the brief with its written success bar, the artefact
+  sequence (eval spec locked at intake, before the build), the
+  frozen eval results, the proof-of-value gate verdict, the scoped
+  engagement's platform gate outcome, and the plain-language
+  proof-of-value report — plus the frozen sprint-suite report read
+  from ``eval_proto_sprint/report.json``.
+
 The dashboard (``frontend/dist``) is served at ``/`` when built.
 
 Run: ``uvicorn agent_ops.api:app --reload`` (from the repo root, after
@@ -92,6 +102,7 @@ from agent_ops.inventory import (
     DOMAINS,
     REQUESTER_BY_ID,
 )
+from agent_ops.proto_sprint import seeded_sprint
 from agent_ops.rl_tasks import FAMILIES, generate_task, grade, task_hash
 from agent_ops.sandbox import DEFAULT_LIMITS, Sandbox
 from agent_ops.tools import fitting_records
@@ -636,6 +647,17 @@ def sandbox_run(payload: SandboxRunRequest) -> dict:
         file_mb=payload.file_mb,
     )
     return result.view()
+
+
+@app.get("/api/proto-sprint")
+def proto_sprint() -> dict:
+    """The Proto Sprint layer: the seeded Meridian sprint's full
+    record (brief and written success bar, artefact sequence with
+    the day-one eval-spec lock, frozen eval results, gate verdict,
+    the scoped engagement's platform PoV outcome, and the
+    plain-language proof-of-value report), plus the frozen
+    sprint-suite report from ``eval_proto_sprint/report.json``."""
+    return {"sprint": seeded_sprint().view(), "suite_report": _eval_report("eval_proto_sprint")}
 
 
 if DIST.is_dir():

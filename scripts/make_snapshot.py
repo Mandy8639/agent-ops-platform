@@ -37,6 +37,7 @@ LIST_PATHS = [
     "/api/allam",
     "/api/rl-tasks",
     "/api/sandbox",
+    "/api/proto-sprint",
 ]
 
 
