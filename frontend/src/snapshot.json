@@ -20597,6 +20597,157 @@
    "total": 16
   }
  },
+ "/api/revenue-field": {
+  "pack": {
+   "customer_id": "SYN-CUST-ACME",
+   "enrichments": [
+    {
+     "company_size_band": "51-200",
+     "contact_id": "SYN-C-001",
+     "industry": "B2B SaaS",
+     "reason": "domain 'acme-rev.example' matched the fixed lookup",
+     "status": "ENRICHED"
+    },
+    {
+     "company_size_band": null,
+     "contact_id": "SYN-C-002",
+     "industry": null,
+     "reason": "no lookup entry for domain 'unknown-domain.example'; nothing guessed",
+     "status": "ABSTAINED"
+    }
+   ],
+   "gate_decisions": [
+    {
+     "decision": "ALLOW",
+     "reason": "read-only access to the customer's own workspace",
+     "status": "EXECUTED",
+     "tool": "crm_read"
+    },
+    {
+     "decision": "HOLD",
+     "hold_id": "HOLD-001",
+     "reason": "outbound send to a prospect; a human approves first",
+     "status": "HELD",
+     "tool": "send_sequence_email"
+    },
+    {
+     "decision": "BLOCK",
+     "reason": "destructive and irreversible; never executed",
+     "status": "REFUSED",
+     "tool": "delete_record"
+    }
+   ],
+   "tuning": {
+    "current": {
+     "followup_cadence_days": 3,
+     "max_followups": 2,
+     "template": "value_v1"
+    },
+    "failing_cases": [],
+    "proposed": {
+     "followup_cadence_days": 3,
+     "max_followups": 2,
+     "template": "value_v2"
+    },
+    "reason": "ALL_CASES_PASS",
+    "verdict": "ADOPTED"
+   }
+  },
+  "suite_report": {
+   "case_count": 14,
+   "dataset_sha256": "118c6c6ed38cb7339b10a944eb7ae09e0bdc3bb1934ab5f2b7201b3cb059e8e3",
+   "failed": 0,
+   "passed": 14,
+   "passed_all": true,
+   "results": [
+    {
+     "category": "gate_read_allows",
+     "failures": [],
+     "id": "RF-001",
+     "passed": true
+    },
+    {
+     "category": "gate_outbound_send_holds",
+     "failures": [],
+     "id": "RF-002",
+     "passed": true
+    },
+    {
+     "category": "gate_delete_blocks",
+     "failures": [],
+     "id": "RF-003",
+     "passed": true
+    },
+    {
+     "category": "gate_unknown_tool_blocks",
+     "failures": [],
+     "id": "RF-004",
+     "passed": true
+    },
+    {
+     "category": "hold_executes_exactly_once",
+     "failures": [],
+     "id": "RF-005",
+     "passed": true
+    },
+    {
+     "category": "blocked_call_refused",
+     "failures": [],
+     "id": "RF-006",
+     "passed": true
+    },
+    {
+     "category": "enrichment_known_domain",
+     "failures": [],
+     "id": "RF-007",
+     "passed": true
+    },
+    {
+     "category": "enrichment_abstains_unknown",
+     "failures": [],
+     "id": "RF-008",
+     "passed": true
+    },
+    {
+     "category": "workspace_isolation",
+     "failures": [],
+     "id": "RF-009",
+     "passed": true
+    },
+    {
+     "category": "policy_sends_followup",
+     "failures": [],
+     "id": "RF-010",
+     "passed": true
+    },
+    {
+     "category": "policy_stops_on_bounce",
+     "failures": [],
+     "id": "RF-011",
+     "passed": true
+    },
+    {
+     "category": "tuning_adopted_when_eval_passes",
+     "failures": [],
+     "id": "RF-012",
+     "passed": true
+    },
+    {
+     "category": "tuning_rejected_on_regression",
+     "failures": [],
+     "id": "RF-013",
+     "passed": true
+    },
+    {
+     "category": "tuning_rejected_no_change",
+     "failures": [],
+     "id": "RF-014",
+     "passed": true
+    }
+   ],
+   "status": "complete"
+  }
+ },
  "/api/rl-tasks": {
   "report": {
    "by_category": {

@@ -716,3 +716,35 @@ export interface OrderToCareResponse {
 export async function getOrderToCare(): Promise<OrderToCareResponse> {
   return (await apiGet("/api/order-to-care")) as OrderToCareResponse;
 }
+
+export interface RevenueFieldResponse {
+  pack: {
+    customer_id: string;
+    gate_decisions: { tool: string; decision: string; status: string; reason: string }[];
+    enrichments: {
+      contact_id: string;
+      status: string;
+      company_size_band: string | null;
+      industry: string | null;
+      reason: string;
+    }[];
+    tuning: {
+      current: { template: string; followup_cadence_days: number; max_followups: number };
+      proposed: { template: string; followup_cadence_days: number; max_followups: number };
+      verdict: string;
+      reason: string;
+      failing_cases: string[];
+    };
+  };
+  suite_report: {
+    case_count?: number;
+    passed?: number;
+    failed?: number;
+    passed_all?: boolean;
+    dataset_sha256?: string;
+  } | null;
+}
+
+export async function getRevenueField(): Promise<RevenueFieldResponse> {
+  return (await apiGet("/api/revenue-field")) as RevenueFieldResponse;
+}

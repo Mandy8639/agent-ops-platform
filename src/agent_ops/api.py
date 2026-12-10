@@ -132,6 +132,7 @@ from agent_ops.inventory import (
 from agent_ops.proto_sprint import seeded_sprint
 from agent_ops.deployment import seeded_view as deployment_seeded_view
 from agent_ops.order_to_care import seeded_view as order_to_care_seeded_view
+from agent_ops.revenue_field import seeded_view as revenue_field_seeded_view
 from agent_ops.referral_intake import seed_workspace as referral_seed_workspace
 from agent_ops.rl_tasks import FAMILIES, generate_task, grade, task_hash
 from agent_ops.sandbox import DEFAULT_LIMITS, Sandbox
@@ -757,6 +758,20 @@ def order_to_care() -> dict:
     return {
         "pack": order_to_care_seeded_view(),
         "suite_report": _eval_report("eval_order_to_care"),
+    }
+
+
+@app.get("/api/revenue-field")
+def revenue_field() -> dict:
+    """The Revenue Field Pack: the seeded synthetic customer's gate
+    decisions (allow / hold / block), enrichment outcomes (enriched or
+    abstained), and one eval-gated tuning proposal — plus the frozen
+    revenue-field suite report from ``eval_revenue_field/report.json``.
+    All customers, contacts and systems are synthetic; no real CRM is
+    connected and no email is sent."""
+    return {
+        "pack": revenue_field_seeded_view(),
+        "suite_report": _eval_report("eval_revenue_field"),
     }
 
 

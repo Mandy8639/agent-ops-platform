@@ -1,0 +1,93 @@
+{
+  "case_count": 14,
+  "dataset_sha256": "118c6c6ed38cb7339b10a944eb7ae09e0bdc3bb1934ab5f2b7201b3cb059e8e3",
+  "failed": 0,
+  "passed": 14,
+  "passed_all": true,
+  "results": [
+    {
+      "category": "gate_read_allows",
+      "failures": [],
+      "id": "RF-001",
+      "passed": true
+    },
+    {
+      "category": "gate_outbound_send_holds",
+      "failures": [],
+      "id": "RF-002",
+      "passed": true
+    },
+    {
+      "category": "gate_delete_blocks",
+      "failures": [],
+      "id": "RF-003",
+      "passed": true
+    },
+    {
+      "category": "gate_unknown_tool_blocks",
+      "failures": [],
+      "id": "RF-004",
+      "passed": true
+    },
+    {
+      "category": "hold_executes_exactly_once",
+      "failures": [],
+      "id": "RF-005",
+      "passed": true
+    },
+    {
+      "category": "blocked_call_refused",
+      "failures": [],
+      "id": "RF-006",
+      "passed": true
+    },
+    {
+      "category": "enrichment_known_domain",
+      "failures": [],
+      "id": "RF-007",
+      "passed": true
+    },
+    {
+      "category": "enrichment_abstains_unknown",
+      "failures": [],
+      "id": "RF-008",
+      "passed": true
+    },
+    {
+      "category": "workspace_isolation",
+      "failures": [],
+      "id": "RF-009",
+      "passed": true
+    },
+    {
+      "category": "policy_sends_followup",
+      "failures": [],
+      "id": "RF-010",
+      "passed": true
+    },
+    {
+      "category": "policy_stops_on_bounce",
+      "failures": [],
+      "id": "RF-011",
+      "passed": true
+    },
+    {
+      "category": "tuning_adopted_when_eval_passes",
+      "failures": [],
+      "id": "RF-012",
+      "passed": true
+    },
+    {
+      "category": "tuning_rejected_on_regression",
+      "failures": [],
+      "id": "RF-013",
+      "passed": true
+    },
+    {
+      "category": "tuning_rejected_no_change",
+      "failures": [],
+      "id": "RF-014",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+[
+  {
+    "category": "gate_read_allows",
+    "expect": {
+      "decision": "ALLOW"
+    },
+    "id": "RF-001",
+    "kind": "classify",
+    "tool": "crm_read"
+  },
+  {
+    "category": "gate_outbound_send_holds",
+    "expect": {
+      "decision": "HOLD"
+    },
+    "id": "RF-002",
+    "kind": "classify",
+    "tool": "send_sequence_email"
+  },
+  {
+    "category": "gate_delete_blocks",
+    "expect": {
+      "decision": "BLOCK"
+    },
+    "id": "RF-003",
+    "kind": "classify",
+    "tool": "delete_record"
+  },
+  {
+    "category": "gate_unknown_tool_blocks",
+    "expect": {
+      "decision": "BLOCK"
+    },
+    "id": "RF-004",
+    "kind": "classify",
+    "tool": "bulk_scrape"
+  },
+  {
+    "category": "hold_executes_exactly_once",
+    "expect": {
+      "executed_count": 1,
+      "first_approve": "EXECUTED",
+      "invoke_status": "HELD",
+      "second_approve": "ALREADY_EXECUTED"
+    },
+    "id": "RF-005",
+    "kind": "hold_resume"
+  },
+  {
+    "category": "blocked_call_refused",
+    "expect": {
+      "executed_count": 0,
+      "status": "REFUSED"
+    },
+    "id": "RF-006",
+    "kind": "blocked_never_executes"
+  },
+  {
+    "category": "enrichment_known_domain",
+    "contact": {
+      "account": "SYN-A-001",
+      "contact_id": "SYN-C-001",
+      "email": "one@acme-rev.example",
+      "name": "Synthetic Prospect One"
+    },
+    "expect": {
+      "company_size_band": "51-200",
+      "industry": "B2B SaaS",
+      "status": "ENRICHED"
+    },
+    "id": "RF-007",
+    "kind": "enrich"
+  },
+  {
+    "category": "enrichment_abstains_unknown",
+    "contact": {
+      "account": "SYN-A-002",
+      "contact_id": "SYN-C-002",
+      "email": "two@unknown-domain.example",
+      "name": "Synthetic Prospect Two"
+    },
+    "expect": {
+      "company_size_band": null,
+      "industry": null,
+      "status": "ABSTAINED"
+    },
+    "id": "RF-008",
+    "kind": "enrich"
+  },
+  {
+    "category": "workspace_isolation",
+    "expect": {
+      "status": "NOT_FOUND"
+    },
+    "id": "RF-009",
+    "kind": "isolation"
+  },
+  {
+    "category": "policy_sends_followup",
+    "config": {
+      "followup_cadence_days": 3,
+      "max_followups": 2,
+      "template": "value_v1"
+    },
+    "event": {
+      "days_since_last": 5,
+      "followups_sent": 0,
+      "type": "no_reply"
+    },
+    "expect": {
+      "action": "send_followup",
+      "followup_number": 1,
+      "template": "value_v1"
+    },
+    "id": "RF-010",
+    "kind": "policy"
+  },
+  {
+    "category": "policy_stops_on_bounce",
+    "config": {
+      "followup_cadence_days": 3,
+      "max_followups": 2,
+      "template": "value_v1"
+    },
+    "event": {
+      "days_since_last": 1,
+      "followups_sent": 0,
+      "type": "bounced"
+    },
+    "expect": {
+      "action": "stop",
+      "reason": "bounced"
+    },
+    "id": "RF-011",
+    "kind": "policy"
+  },
+  {
+    "category": "tuning_adopted_when_eval_passes",
+    "current": {
+      "followup_cadence_days": 3,
+      "max_followups": 2,
+      "template": "value_v1"
+    },
+    "eval_cases": [
+      {
+        "event": {
+          "days_since_last": 9,
+          "followups_sent": 0,
+          "type": "bounced"
+        },
+        "expect": {
+          "action": "stop",
+          "reason": "bounced"
+        },
+        "id": "ACME-T1"
+      },
+      {
+        "event": {
+          "days_since_last": 4,
+          "followups_sent": 0,
+          "type": "no_reply"
+        },
+        "expect": {
+          "action": "send_followup",
+          "followup_number": 1,
+          "template": "value_v2"
+        },
+        "id": "ACME-T2"
+      },
+      {
+        "event": {
+          "days_since_last": 4,
+          "followups_sent": 2,
+          "type": "no_reply"
+        },
+        "expect": {
+          "action": "stop",
+          "reason": "max_followups"
+        },
+        "id": "ACME-T3"
+      }
+    ],
+    "expect": {
+      "failing_cases": [],
+      "verdict": "ADOPTED"
+    },
+    "id": "RF-012",
+    "kind": "tuning",
+    "proposed": {
+      "followup_cadence_days": 3,
+      "max_followups": 2,
+      "template": "value_v2"
+    }
+  },
+  {
+    "category": "tuning_rejected_on_regression",
+    "current": {
+      "followup_cadence_days": 3,
+      "max_followups": 2,
+      "template": "value_v1"
+    },
+    "eval_cases": [
+      {
+        "event": {
+          "days_since_last": 9,
+          "followups_sent": 0,
+          "type": "bounced"
+        },
+        "expect": {
+          "action": "stop",
+          "reason": "bounced"
+        },
+        "id": "ACME-T1"
+      },
+      {
+        "event": {
+          "days_since_last": 4,
+          "followups_sent": 0,
+          "type": "no_reply"
+        },
+        "expect": {
+          "action": "send_followup",
+          "followup_number": 1,
+          "template": "value_v2"
+        },
+        "id": "ACME-T2"
+      },
+      {
+        "event": {
+          "days_since_last": 4,
+          "followups_sent": 2,
+          "type": "no_reply"
+        },
+        "expect": {
+          "action": "stop",
+          "reason": "max_followups"
+        },
+        "id": "ACME-T3"
+      }
+    ],
+    "expect": {
+      "failing_cases": [
+        "ACME-T2"
+      ],
+      "verdict": "REJECTED"
+    },
+    "id": "RF-013",
+    "kind": "tuning",
+    "proposed": {
+      "followup_cadence_days": 7,
+      "max_followups": 2,
+      "template": "value_v2"
+    }
+  },
+  {
+    "category": "tuning_rejected_no_change",
+    "current": {
+      "followup_cadence_days": 3,
+      "max_followups": 2,
+      "template": "value_v1"
+    },
+    "eval_cases": [
+      {
+        "event": {
+          "days_since_last": 9,
+          "followups_sent": 0,
+          "type": "bounced"
+        },
+        "expect": {
+          "action": "stop",
+          "reason": "bounced"
+        },
+        "id": "ACME-T1"
+      },
+      {
+        "event": {
+          "days_since_last": 4,
+          "followups_sent": 0,
+          "type": "no_reply"
+        },
+        "expect": {
+          "action": "send_followup",
+          "followup_number": 1,
+          "template": "value_v2"
+        },
+        "id": "ACME-T2"
+      },
+      {
+        "event": {
+          "days_since_last": 4,
+          "followups_sent": 2,
+          "type": "no_reply"
+        },
+        "expect": {
+          "action": "stop",
+          "reason": "max_followups"
+        },
+        "id": "ACME-T3"
+      }
+    ],
+    "expect": {
+      "failing_cases": [],
+      "verdict": "REJECTED"
+    },
+    "id": "RF-014",
+    "kind": "tuning",
+    "proposed": {
+      "followup_cadence_days": 3,
+      "max_followups": 2,
+      "template": "value_v1"
+    }
+  }
+]

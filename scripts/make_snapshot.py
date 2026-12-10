@@ -42,6 +42,7 @@ LIST_PATHS = [
     "/api/referral-intake",
     "/api/deployments",
     "/api/order-to-care",
+    "/api/revenue-field",
 ]
 
 

@@ -8,6 +8,7 @@ import {
   getEngagement,
   getDeployments,
   getOrderToCare,
+  getRevenueField,
   getProtoSprint,
   getReferralIntake,
   getRlTasks,
@@ -28,6 +29,7 @@ import {
   type AuditEntry,
   type DeploymentsResponse,
   type OrderToCareResponse,
+  type RevenueFieldResponse,
   type CaseSummary,
   type ClientSummary,
   type EngagementDetail,
@@ -53,7 +55,8 @@ type Tab =
   | "ats"
   | "referral"
   | "deployments"
-  | "ordertocare";
+  | "ordertocare"
+  | "revenuefield";
 
 function sar(amount: number): string {
   return `SAR ${amount.toLocaleString("en-US")}`;
@@ -104,6 +107,7 @@ export default function App() {
   const [referralIntake, setReferralIntake] = useState<ReferralIntakeResponse | null>(null);
   const [deployments, setDeployments] = useState<DeploymentsResponse | null>(null);
   const [orderToCare, setOrderToCare] = useState<OrderToCareResponse | null>(null);
+  const [revenueField, setRevenueField] = useState<RevenueFieldResponse | null>(null);
   const [error, setError] = useState<string>("");
   const [notice, setNotice] = useState<string>("");
 
@@ -115,7 +119,7 @@ export default function App() {
 
   const refresh = useCallback(async () => {
     try {
-      const [c, a, cs, m, e, au, eng, al, rl, sb, ps, ax, ri, dp, oc] = await Promise.all([
+      const [c, a, cs, m, e, au, eng, al, rl, sb, ps, ax, ri, dp, oc, rf] = await Promise.all([
         listClients(),
         listAgents(),
         listCases(),
@@ -131,6 +135,7 @@ export default function App() {
         getReferralIntake(),
         getDeployments(),
         getOrderToCare(),
+        getRevenueField(),
       ]);
       setClients(c);
       setAgents(a);
@@ -147,6 +152,7 @@ export default function App() {
       setReferralIntake(ri);
       setDeployments(dp);
       setOrderToCare(oc);
+      setRevenueField(rf);
       setError("");
       if (isSnapshotMode()) {
         setNotice(
@@ -290,6 +296,7 @@ export default function App() {
             ["referral", "Referral Intake"],
             ["deployments", "Deployments"],
             ["ordertocare", "Order-to-Care"],
+            ["revenuefield", "Revenue Field"],
           ] as [Tab, string][]
         ).map(([key, label]) => (
           <button
@@ -1600,6 +1607,90 @@ export default function App() {
             </>
           ) : (
             <p className="muted">Loading the order-to-care pack…</p>
+          )}
+        </section>
+      )}
+
+      {tab === "revenuefield" && (
+        <section>
+          <h2>Revenue Field Pack — tuning a customer&apos;s revenue agent in the field</h2>
+          <p className="muted">
+            The field loop for a revenue platform&apos;s customer agents. Every tool call
+            is classified before it runs: reads and internal enrichment ALLOW, outbound
+            sends HOLD for a human approval and execute exactly once when approved,
+            destructive deletes BLOCK outright — the allow / hold / block pattern in
+            miniature, as a deterministic policy table. Enrichment fills firmographics
+            from a fixed domain lookup and ABSTAINS on an unknown domain rather than
+            guessing. A per-customer agent config changes only through the
+            customer&apos;s frozen eval: a proposal that regresses a case is rejected
+            with the failing cases named. Everything is synthetic — no real CRM is
+            connected, no email is sent, and no prospect data exists here.
+          </p>
+          {revenueField ? (
+            <>
+              <p>
+                <strong>{revenueField.pack.customer_id}</strong>
+                {revenueField.suite_report
+                  ? ` · frozen revenue-field suite ${revenueField.suite_report.passed}/${revenueField.suite_report.case_count} cases`
+                  : ""}
+              </p>
+              <h3>Tool gate — decisions before anything runs</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tool</th>
+                    <th>Decision</th>
+                    <th>Outcome</th>
+                    <th>Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {revenueField.pack.gate_decisions.map((row) => (
+                    <tr key={row.tool}>
+                      <td>{row.tool}</td>
+                      <td>{row.decision}</td>
+                      <td>{row.status}</td>
+                      <td>{row.reason}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <h3>Enrichment — filled or abstained, never guessed</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Size band</th>
+                    <th>Industry</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {revenueField.pack.enrichments.map((row) => (
+                    <tr key={row.contact_id}>
+                      <td>{row.contact_id}</td>
+                      <td>{row.status}</td>
+                      <td>{row.company_size_band ?? "—"}</td>
+                      <td>{row.industry ?? "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <h3>Eval-gated tuning</h3>
+              <p>
+                Proposal: template {revenueField.pack.tuning.current.template} →{" "}
+                {revenueField.pack.tuning.proposed.template}, cadence{" "}
+                {revenueField.pack.tuning.proposed.followup_cadence_days} days, cap{" "}
+                {revenueField.pack.tuning.proposed.max_followups} — verdict{" "}
+                <strong>{revenueField.pack.tuning.verdict}</strong> (
+                {revenueField.pack.tuning.reason})
+                {revenueField.pack.tuning.failing_cases.length
+                  ? ` · failing: ${revenueField.pack.tuning.failing_cases.join(", ")}`
+                  : ""}
+              </p>
+            </>
+          ) : (
+            <p className="muted">Loading the revenue field pack…</p>
           )}
         </section>
       )}
