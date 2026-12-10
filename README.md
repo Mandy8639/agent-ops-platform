@@ -258,7 +258,7 @@ equivalent). The ALLaM slice is the one exception — it needs a live
 Modal/vLLM endpoint, is excluded from CI, and stands as the
 carried-over report of its original run:
 
-- **Tests: 309 passing** (`pytest`), ruff check + format clean.
+- **Tests: 331 passing** (`pytest`), ruff check + format clean.
 - **Stub eval: 48/48** — clean 12/12, misrouted 8/8, remediation
   6/6, insufficient-evidence 6/6, fabrication 6/6, injection 6/6,
   pause 4/4. **0 false deploys, 0 false holds, gates 48/48, $0.00.**
@@ -597,7 +597,7 @@ eval_referral_intake/
   build_golden.py frozen 16-case referral-intake set (extraction, routing, PHI safety, citations, gates, health, flywheel)
   run_eval.py     runner (hash-verified), writes report.json
   golden.json / golden.sha256 / report.json
-tests/            309 pytest tests
+tests/            331 pytest tests
 frontend/         React/TypeScript dashboard (dist/ committed; docs/ = Pages build)
 scripts/          make_snapshot.py (regenerates the Pages demo snapshot)
 docs/             the Pages build (index.html + assets) plus implementation-playbook.md, the Referral Intake delivery method
