@@ -41,6 +41,7 @@ LIST_PATHS = [
     "/api/ats-execution",
     "/api/referral-intake",
     "/api/deployments",
+    "/api/order-to-care",
 ]
 
 

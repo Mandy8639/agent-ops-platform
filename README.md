@@ -345,6 +345,24 @@ carried-over report of its original run:
   completeness 1/1, two-account time-to-live 1/1. Golden hash:
   `86ad1b2fe47d8a0a0acd72e4e51d903f85d12019cbebf1dd9c4bd2e3560f1cb6`
   (`eval_deployment/golden.sha256`).
+- **Order-to-Care Deployment Pack** (`src/agent_ops/order_to_care.py`):
+  an HL7 v2-shaped message and a FHIR-shaped ServiceRequest normalize
+  into the same order record; malformed input is rejected with the
+  failing segment or field named; a non-synthetic patient reference
+  is rejected outright. Per-payer rules return READY / PRIOR_AUTH /
+  MISSING_INFO (fields named) / GAP_FLAG for an unconfigured payer —
+  never an invented rule. Fan-out to EHR / billing / payer-portal
+  stand-ins produces per-target receipts; one target's failure is
+  isolated and a retry is idempotent. The rollout diagnosis names the
+  first unhealthy layer. Frozen suite
+  (`eval_order_to_care/run_eval.py`): **14/14** — HL7 intake 1/1,
+  FHIR intake 1/1, missing segment 1/1, non-synthetic identifier
+  rejected 1/1, FHIR missing field 1/1, payer ready 1/1, prior-auth
+  1/1, missing-info 1/1, unconfigured-payer gap 1/1, fan-out all
+  delivered 1/1, fan-out failure isolated 1/1, idempotent retry 1/1,
+  diagnosis stalled 1/1, diagnosis healthy 1/1. Golden hash:
+  `ca4a6ad4b9bac81c57a3e84e16d56554b2c142443f8f24f3b6120ec04f158e39`
+  (`eval_order_to_care/golden.sha256`).
 - **MCP:** server `agent-ops-platform`, exactly 3 tools
   (`client_search_tool`, `deploy_check_tool`, `ops_draft_tool`),
   verified live via JSON-RPC `tools/list`.
@@ -423,6 +441,7 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
 | `GET /api/ats-execution` | ATS Execution: the four synthetic portal fixtures (form schemas + submit semantics), the seeded worker-pool run (per-job state, gate decisions, receipts) + the frozen ATS-execution suite report |
 | `GET /api/referral-intake` | Referral Intake Pack: the two synthetic customers (configs, lifecycle stages, acceptance outcomes), processed documents with screened extraction views and routing decisions, the review queue, health rollups, flywheel candidates, processing log + the frozen referral-intake suite report |
 | `GET /api/deployments` | Deployment accelerator: the three seeded fictional accounts (deployment manifests with time to live and reuse share, security-review packs with explicit gaps, pilot-criteria verdicts, handover runbooks) + the frozen deployment suite report |
+| `GET /api/order-to-care` | Order-to-Care Deployment Pack: the seeded synthetic orders through message-shaped intake (HL7-shaped and FHIR-shaped), per-payer rules verdicts, fan-out receipts, and one stalled-rollout diagnosis + the frozen order-to-care suite report |
 
 ## Honest limits
 
@@ -513,6 +532,16 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
   security-review packaging, criteria gating and runbook handover —
   it is not evidence of having deployed a vendor product into a real
   customer's production environment.
+- **The Order-to-Care pack handles message shapes, nothing more.**
+  The HL7-shaped layout is a deliberate subset and the FHIR-shaped
+  resource is a plain JSON dict; parsing them on synthetic data is
+  not an EHR integration, not interoperability certification, not
+  healthcare production experience, and not HIPAA evidence. No real
+  payer rule is encoded — payer configs are invented examples, and
+  an unconfigured payer is a gap by design. The fan-out targets are
+  in-memory stand-ins that succeed or fail as the caller says; they
+  perform no network delivery. Real document OCR remains a named
+  gap: the intake here reads structured messages, not scanned pages.
 
 ## Layout
 

@@ -18146,6 +18146,229 @@
    "stage": "deployed"
   }
  ],
+ "/api/order-to-care": {
+  "pack": {
+   "diagnosis": {
+    "evidence": "38 orders queued over 4 hours, all GAP_FLAG for one unconfigured payer",
+    "healthy_before": [
+     "intake",
+     "extraction"
+    ],
+    "layer": "payer_rules",
+    "likely_cause": "orders are queuing on payer rules; check for unconfigured payers (GAP_FLAG) or missing-info chases that never returned",
+    "state": "stalled",
+    "verdict": "FAULT"
+   },
+   "orders": [
+    {
+     "delivery": {
+      "order_id": "ORD-1001",
+      "overall": "DELIVERED",
+      "receipts": [
+       {
+        "duplicate": false,
+        "order_id": "ORD-1001",
+        "receipt_key": "f7e79dbfa460",
+        "status": "DELIVERED",
+        "target": "ehr"
+       },
+       {
+        "duplicate": false,
+        "order_id": "ORD-1001",
+        "receipt_key": "2fc6e4ebc424",
+        "status": "DELIVERED",
+        "target": "billing"
+       },
+       {
+        "duplicate": false,
+        "order_id": "ORD-1001",
+        "receipt_key": "9d3a83be8e03",
+        "status": "DELIVERED",
+        "target": "payer_portal"
+       }
+      ]
+     },
+     "order": {
+      "item_code": "E1390",
+      "item_description": "Oxygen concentrator, stationary",
+      "order_id": "ORD-1001",
+      "ordering_provider": "Dr. Synthetic",
+      "patient_ref": "SYN-1001",
+      "payer": "Payer A",
+      "source_format": "hl7"
+     },
+     "rules": {
+      "missing_fields": [],
+      "order_id": "ORD-1001",
+      "payer": "Payer A",
+      "reason": "all payer-required fields present",
+      "route": "prior_auth",
+      "status": "PRIOR_AUTH"
+     }
+    },
+    {
+     "delivery": {
+      "order_id": "ORD-1002",
+      "overall": "DELIVERED",
+      "receipts": [
+       {
+        "duplicate": false,
+        "order_id": "ORD-1002",
+        "receipt_key": "8ed862a6add0",
+        "status": "DELIVERED",
+        "target": "ehr"
+       },
+       {
+        "duplicate": false,
+        "order_id": "ORD-1002",
+        "receipt_key": "8fbd88226d0d",
+        "status": "DELIVERED",
+        "target": "billing"
+       },
+       {
+        "duplicate": false,
+        "order_id": "ORD-1002",
+        "receipt_key": "3135140e28cb",
+        "status": "DELIVERED",
+        "target": "payer_portal"
+       }
+      ]
+     },
+     "order": {
+      "item_code": "E0601",
+      "item_description": "CPAP device",
+      "order_id": "ORD-1002",
+      "ordering_provider": "Dr. Synthetic",
+      "patient_ref": "SYN-1002",
+      "payer": "Payer B",
+      "source_format": "fhir"
+     },
+     "rules": {
+      "missing_fields": [],
+      "order_id": "ORD-1002",
+      "payer": "Payer B",
+      "reason": "all payer-required fields present",
+      "route": "fanout",
+      "status": "READY"
+     }
+    },
+    {
+     "delivery": null,
+     "order": {
+      "item_code": "E1390",
+      "item_description": "Oxygen concentrator, stationary",
+      "order_id": "ORD-1003",
+      "ordering_provider": "Dr. Synthetic",
+      "patient_ref": "SYN-1001",
+      "payer": "Payer Unconfigured",
+      "source_format": "hl7"
+     },
+     "rules": {
+      "missing_fields": [],
+      "order_id": "ORD-1003",
+      "payer": "Payer Unconfigured",
+      "reason": "payer 'Payer Unconfigured' is not configured; no rule invented",
+      "route": "human_review",
+      "status": "GAP_FLAG"
+     }
+    }
+   ]
+  },
+  "suite_report": {
+   "case_count": 14,
+   "dataset_sha256": "ca4a6ad4b9bac81c57a3e84e16d56554b2c142443f8f24f3b6120ec04f158e39",
+   "failed": 0,
+   "passed": 14,
+   "passed_all": true,
+   "results": [
+    {
+     "category": "hl7_intake_clean",
+     "failures": [],
+     "id": "OC-001",
+     "passed": true
+    },
+    {
+     "category": "fhir_intake_clean",
+     "failures": [],
+     "id": "OC-002",
+     "passed": true
+    },
+    {
+     "category": "hl7_missing_segment",
+     "failures": [],
+     "id": "OC-003",
+     "passed": true
+    },
+    {
+     "category": "nonsynthetic_identifier_rejected",
+     "failures": [],
+     "id": "OC-004",
+     "passed": true
+    },
+    {
+     "category": "fhir_missing_field",
+     "failures": [],
+     "id": "OC-005",
+     "passed": true
+    },
+    {
+     "category": "payer_ready",
+     "failures": [],
+     "id": "OC-006",
+     "passed": true
+    },
+    {
+     "category": "payer_prior_auth",
+     "failures": [],
+     "id": "OC-007",
+     "passed": true
+    },
+    {
+     "category": "payer_missing_info",
+     "failures": [],
+     "id": "OC-008",
+     "passed": true
+    },
+    {
+     "category": "payer_unconfigured_gap",
+     "failures": [],
+     "id": "OC-009",
+     "passed": true
+    },
+    {
+     "category": "fanout_all_delivered",
+     "failures": [],
+     "id": "OC-010",
+     "passed": true
+    },
+    {
+     "category": "fanout_failure_isolated",
+     "failures": [],
+     "id": "OC-011",
+     "passed": true
+    },
+    {
+     "category": "fanout_retry_idempotent",
+     "failures": [],
+     "id": "OC-012",
+     "passed": true
+    },
+    {
+     "category": "diagnose_stalled_layer",
+     "failures": [],
+     "id": "OC-013",
+     "passed": true
+    },
+    {
+     "category": "diagnose_healthy",
+     "failures": [],
+     "id": "OC-014",
+     "passed": true
+    }
+   ],
+   "status": "complete"
+  }
+ },
  "/api/proto-sprint": {
   "sprint": {
    "artefacts": [

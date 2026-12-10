@@ -7,6 +7,7 @@ import {
   getCase,
   getEngagement,
   getDeployments,
+  getOrderToCare,
   getProtoSprint,
   getReferralIntake,
   getRlTasks,
@@ -26,6 +27,7 @@ import {
   type AtsExecutionResponse,
   type AuditEntry,
   type DeploymentsResponse,
+  type OrderToCareResponse,
   type CaseSummary,
   type ClientSummary,
   type EngagementDetail,
@@ -50,7 +52,8 @@ type Tab =
   | "sprint"
   | "ats"
   | "referral"
-  | "deployments";
+  | "deployments"
+  | "ordertocare";
 
 function sar(amount: number): string {
   return `SAR ${amount.toLocaleString("en-US")}`;
@@ -100,6 +103,7 @@ export default function App() {
   const [atsExecution, setAtsExecution] = useState<AtsExecutionResponse | null>(null);
   const [referralIntake, setReferralIntake] = useState<ReferralIntakeResponse | null>(null);
   const [deployments, setDeployments] = useState<DeploymentsResponse | null>(null);
+  const [orderToCare, setOrderToCare] = useState<OrderToCareResponse | null>(null);
   const [error, setError] = useState<string>("");
   const [notice, setNotice] = useState<string>("");
 
@@ -111,7 +115,7 @@ export default function App() {
 
   const refresh = useCallback(async () => {
     try {
-      const [c, a, cs, m, e, au, eng, al, rl, sb, ps, ax, ri, dp] = await Promise.all([
+      const [c, a, cs, m, e, au, eng, al, rl, sb, ps, ax, ri, dp, oc] = await Promise.all([
         listClients(),
         listAgents(),
         listCases(),
@@ -126,6 +130,7 @@ export default function App() {
         getAtsExecution(),
         getReferralIntake(),
         getDeployments(),
+        getOrderToCare(),
       ]);
       setClients(c);
       setAgents(a);
@@ -141,6 +146,7 @@ export default function App() {
       setAtsExecution(ax);
       setReferralIntake(ri);
       setDeployments(dp);
+      setOrderToCare(oc);
       setError("");
       if (isSnapshotMode()) {
         setNotice(
@@ -283,6 +289,7 @@ export default function App() {
             ["ats", "ATS Execution"],
             ["referral", "Referral Intake"],
             ["deployments", "Deployments"],
+            ["ordertocare", "Order-to-Care"],
           ] as [Tab, string][]
         ).map(([key, label]) => (
           <button
@@ -1516,6 +1523,83 @@ export default function App() {
             </>
           ) : (
             <p>The Referral Intake Pack record is not available in this checkout yet.</p>
+          )}
+        </section>
+      )}
+
+      {tab === "ordertocare" && (
+        <section>
+          <h2>Order-to-Care Deployment Pack — the document pipeline inside a provider&apos;s operations</h2>
+          <p className="muted">
+            An order arrives as an HL7 v2-shaped message or a FHIR-shaped ServiceRequest
+            and both normalize into one order record. A malformed message is rejected with
+            the failing segment or field named, and a patient reference that is not a
+            synthetic SYN- identifier is rejected outright. Each payer carries its own
+            required fields and prior-auth rule; an unconfigured payer is an explicit
+            GAP_FLAG routed to a human — a rule is never invented. Delivery fans out to
+            the EHR, billing and payer-portal stand-ins with a receipt per target; one
+            target&apos;s failure is isolated, and a retry returns the original receipt
+            instead of delivering twice. The diagnosis tool scopes a stalled rollout
+            layer by layer and names the first unhealthy layer. Everything here is
+            synthetic: message-shape handling on invented data — not an EHR integration,
+            not healthcare production experience, and not HIPAA evidence.
+          </p>
+          {orderToCare ? (
+            <>
+              <p>
+                <strong>{orderToCare.pack.orders.length} synthetic orders</strong>
+                {orderToCare.suite_report
+                  ? ` · frozen order-to-care suite ${orderToCare.suite_report.passed}/${orderToCare.suite_report.case_count} cases`
+                  : ""}
+              </p>
+              <h3>Orders — intake, payer rules, fan-out</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Source</th>
+                    <th>Item</th>
+                    <th>Payer</th>
+                    <th>Rules verdict</th>
+                    <th>Fan-out</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {orderToCare.pack.orders.map((row) => (
+                    <tr key={row.order.order_id}>
+                      <td>{row.order.order_id}</td>
+                      <td>{row.order.source_format}</td>
+                      <td>{row.order.item_code} — {row.order.item_description}</td>
+                      <td>{row.order.payer}</td>
+                      <td>{row.rules.status} ({row.rules.route})</td>
+                      <td>
+                        {row.delivery
+                          ? row.delivery.receipts.map((r) => `${r.target}: ${r.status}`).join(" · ")
+                          : "not attempted"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <h3>Stalled rollout — layer-by-layer diagnosis</h3>
+              <p>
+                Verdict <strong>{orderToCare.pack.diagnosis.verdict}</strong>
+                {orderToCare.pack.diagnosis.layer
+                  ? ` at layer ${orderToCare.pack.diagnosis.layer}`
+                  : ""}
+                {" "}· healthy before it: {orderToCare.pack.diagnosis.healthy_before.join(", ") || "none"}
+                <br />
+                Evidence: {orderToCare.pack.diagnosis.evidence}
+                {orderToCare.pack.diagnosis.likely_cause ? (
+                  <>
+                    <br />
+                    Likely cause: {orderToCare.pack.diagnosis.likely_cause}
+                  </>
+                ) : null}
+              </p>
+            </>
+          ) : (
+            <p className="muted">Loading the order-to-care pack…</p>
           )}
         </section>
       )}

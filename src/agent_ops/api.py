@@ -131,6 +131,7 @@ from agent_ops.inventory import (
 )
 from agent_ops.proto_sprint import seeded_sprint
 from agent_ops.deployment import seeded_view as deployment_seeded_view
+from agent_ops.order_to_care import seeded_view as order_to_care_seeded_view
 from agent_ops.referral_intake import seed_workspace as referral_seed_workspace
 from agent_ops.rl_tasks import FAMILIES, generate_task, grade, task_hash
 from agent_ops.sandbox import DEFAULT_LIMITS, Sandbox
@@ -741,6 +742,21 @@ def deployments() -> dict:
     return {
         "deployments": deployment_seeded_view(),
         "suite_report": _eval_report("eval_deployment"),
+    }
+
+
+@app.get("/api/order-to-care")
+def order_to_care() -> dict:
+    """The Order-to-Care Deployment Pack: the seeded synthetic orders
+    through message-shaped intake (HL7-shaped and FHIR-shaped), the
+    per-payer rules verdicts, the fan-out receipts, and one
+    stalled-rollout diagnosis — plus the frozen order-to-care suite
+    report from ``eval_order_to_care/report.json``. All orders,
+    payers and systems are synthetic; handling a message shape here
+    is not an EHR integration or HIPAA evidence."""
+    return {
+        "pack": order_to_care_seeded_view(),
+        "suite_report": _eval_report("eval_order_to_care"),
     }
 
 

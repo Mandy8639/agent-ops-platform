@@ -675,3 +675,44 @@ export interface DeploymentsResponse {
 export async function getDeployments(): Promise<DeploymentsResponse> {
   return (await apiGet("/api/deployments")) as DeploymentsResponse;
 }
+
+export interface OrderToCareOrder {
+  order_id: string;
+  patient_ref: string;
+  item_code: string;
+  item_description: string;
+  payer: string;
+  ordering_provider: string;
+  source_format: string;
+}
+
+export interface OrderToCareResponse {
+  pack: {
+    orders: {
+      order: OrderToCareOrder;
+      rules: { status: string; route: string; missing_fields: string[]; reason: string };
+      delivery: {
+        overall: string;
+        receipts: { target: string; status: string; duplicate: boolean }[];
+      } | null;
+    }[];
+    diagnosis: {
+      verdict: string;
+      layer: string | null;
+      evidence: string;
+      likely_cause: string | null;
+      healthy_before: string[];
+    };
+  };
+  suite_report: {
+    case_count?: number;
+    passed?: number;
+    failed?: number;
+    passed_all?: boolean;
+    dataset_sha256?: string;
+  } | null;
+}
+
+export async function getOrderToCare(): Promise<OrderToCareResponse> {
+  return (await apiGet("/api/order-to-care")) as OrderToCareResponse;
+}

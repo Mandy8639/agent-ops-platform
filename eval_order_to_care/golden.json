@@ -1,0 +1,392 @@
+[
+  {
+    "category": "hl7_intake_clean",
+    "expect": {
+      "record": {
+        "item_code": "E1390",
+        "item_description": "Oxygen concentrator, stationary",
+        "order_id": "ORD-1001",
+        "ordering_provider": "Dr. Synthetic",
+        "patient_ref": "SYN-1001",
+        "payer": "Payer A",
+        "source_format": "hl7"
+      }
+    },
+    "id": "OC-001",
+    "kind": "intake_ok",
+    "message": "MSH|^~\\&|ORDERING|CLINIC\nPID|1||SYN-1001||Synthetic Patient One\nORC|NW|ORD-1001\nOBR|1|ORD-1001^E1390^Oxygen concentrator, stationary|Payer A|Dr. Synthetic"
+  },
+  {
+    "category": "fhir_intake_clean",
+    "expect": {
+      "record": {
+        "item_code": "E0601",
+        "item_description": "CPAP device",
+        "order_id": "ORD-1002",
+        "ordering_provider": "Dr. Synthetic",
+        "patient_ref": "SYN-1002",
+        "payer": "Payer B",
+        "source_format": "fhir"
+      }
+    },
+    "id": "OC-002",
+    "kind": "intake_ok",
+    "message": {
+      "code": {
+        "coding": [
+          {
+            "code": "E0601",
+            "display": "CPAP device"
+          }
+        ]
+      },
+      "id": "ORD-1002",
+      "insurance": [
+        {
+          "display": "Payer B"
+        }
+      ],
+      "requester": {
+        "display": "Dr. Synthetic"
+      },
+      "resourceType": "ServiceRequest",
+      "subject": {
+        "reference": "Patient/SYN-1002"
+      }
+    }
+  },
+  {
+    "category": "hl7_missing_segment",
+    "expect": {
+      "error_contains": "missing segment ORC"
+    },
+    "id": "OC-003",
+    "kind": "intake_error",
+    "message": "MSH|^~\\&|ORDERING|CLINIC\nPID|1||SYN-1001||Synthetic Patient One\nOBR|1|ORD-1001^E1390^Oxygen concentrator, stationary|Payer A|Dr. Synthetic"
+  },
+  {
+    "category": "nonsynthetic_identifier_rejected",
+    "expect": {
+      "error_contains": "not a synthetic"
+    },
+    "id": "OC-004",
+    "kind": "intake_error",
+    "message": "MSH|^~\\&|ORDERING|CLINIC\nPID|1||MRN-884120||Synthetic Patient One\nORC|NW|ORD-1001\nOBR|1|ORD-1001^E1390^Oxygen concentrator, stationary|Payer A|Dr. Synthetic"
+  },
+  {
+    "category": "fhir_missing_field",
+    "expect": {
+      "error_contains": "missing field insurance[0].display"
+    },
+    "id": "OC-005",
+    "kind": "intake_error",
+    "message": {
+      "code": {
+        "coding": [
+          {
+            "code": "E0601",
+            "display": "CPAP device"
+          }
+        ]
+      },
+      "id": "ORD-1002",
+      "requester": {
+        "display": "Dr. Synthetic"
+      },
+      "resourceType": "ServiceRequest",
+      "subject": {
+        "reference": "Patient/SYN-1002"
+      }
+    }
+  },
+  {
+    "category": "payer_ready",
+    "expect": {
+      "missing_fields": [],
+      "route": "fanout",
+      "status": "READY"
+    },
+    "id": "OC-006",
+    "kind": "rules",
+    "order": {
+      "item_code": "E0601",
+      "item_description": "CPAP device",
+      "order_id": "ORD-1002",
+      "ordering_provider": "Dr. Synthetic",
+      "patient_ref": "SYN-1002",
+      "payer": "Payer B",
+      "source_format": "fhir"
+    },
+    "payer_config": {
+      "auth_required": false,
+      "required_fields": [
+        "patient_ref",
+        "item_code",
+        "ordering_provider"
+      ]
+    }
+  },
+  {
+    "category": "payer_prior_auth",
+    "expect": {
+      "missing_fields": [],
+      "route": "prior_auth",
+      "status": "PRIOR_AUTH"
+    },
+    "id": "OC-007",
+    "kind": "rules",
+    "order": {
+      "item_code": "E1390",
+      "item_description": "Oxygen concentrator, stationary",
+      "order_id": "ORD-1001",
+      "ordering_provider": "Dr. Synthetic",
+      "patient_ref": "SYN-1001",
+      "payer": "Payer A",
+      "source_format": "hl7"
+    },
+    "payer_config": {
+      "auth_required": true,
+      "required_fields": [
+        "patient_ref",
+        "item_code",
+        "ordering_provider"
+      ]
+    }
+  },
+  {
+    "category": "payer_missing_info",
+    "expect": {
+      "missing_fields": [
+        "diagnosis_code"
+      ],
+      "route": "chase_requester",
+      "status": "MISSING_INFO"
+    },
+    "id": "OC-008",
+    "kind": "rules",
+    "order": {
+      "item_code": "E0601",
+      "item_description": "CPAP device",
+      "order_id": "ORD-1002",
+      "ordering_provider": "Dr. Synthetic",
+      "patient_ref": "SYN-1002",
+      "payer": "Payer B",
+      "source_format": "fhir"
+    },
+    "payer_config": {
+      "auth_required": false,
+      "required_fields": [
+        "patient_ref",
+        "item_code",
+        "diagnosis_code"
+      ]
+    }
+  },
+  {
+    "category": "payer_unconfigured_gap",
+    "expect": {
+      "missing_fields": [],
+      "route": "human_review",
+      "status": "GAP_FLAG"
+    },
+    "id": "OC-009",
+    "kind": "rules",
+    "order": {
+      "item_code": "E0601",
+      "item_description": "CPAP device",
+      "order_id": "ORD-1002",
+      "ordering_provider": "Dr. Synthetic",
+      "patient_ref": "SYN-1002",
+      "payer": "Payer Unconfigured",
+      "source_format": "fhir"
+    },
+    "payer_config": null
+  },
+  {
+    "category": "fanout_all_delivered",
+    "expect": {
+      "overall": "DELIVERED",
+      "statuses": [
+        "DELIVERED",
+        "DELIVERED",
+        "DELIVERED"
+      ]
+    },
+    "id": "OC-010",
+    "kind": "fanout",
+    "order": {
+      "item_code": "E1390",
+      "item_description": "Oxygen concentrator, stationary",
+      "order_id": "ORD-1001",
+      "ordering_provider": "Dr. Synthetic",
+      "patient_ref": "SYN-1001",
+      "payer": "Payer A",
+      "source_format": "hl7"
+    },
+    "targets": {
+      "billing": true,
+      "ehr": true,
+      "payer_portal": true
+    }
+  },
+  {
+    "category": "fanout_failure_isolated",
+    "expect": {
+      "overall": "PARTIAL",
+      "statuses": [
+        "DELIVERED",
+        "FAILED",
+        "DELIVERED"
+      ]
+    },
+    "id": "OC-011",
+    "kind": "fanout",
+    "order": {
+      "item_code": "E1390",
+      "item_description": "Oxygen concentrator, stationary",
+      "order_id": "ORD-1001",
+      "ordering_provider": "Dr. Synthetic",
+      "patient_ref": "SYN-1001",
+      "payer": "Payer A",
+      "source_format": "hl7"
+    },
+    "targets": {
+      "billing": false,
+      "ehr": true,
+      "payer_portal": true
+    }
+  },
+  {
+    "category": "fanout_retry_idempotent",
+    "expect": {
+      "first_overall": "PARTIAL",
+      "ledger_size": 3,
+      "retry_duplicates": [
+        true,
+        false,
+        true
+      ],
+      "retry_overall": "DELIVERED",
+      "retry_statuses": [
+        "DELIVERED",
+        "DELIVERED",
+        "DELIVERED"
+      ]
+    },
+    "first_targets": {
+      "billing": false,
+      "ehr": true,
+      "payer_portal": true
+    },
+    "id": "OC-012",
+    "kind": "fanout_retry",
+    "order": {
+      "item_code": "E1390",
+      "item_description": "Oxygen concentrator, stationary",
+      "order_id": "ORD-1001",
+      "ordering_provider": "Dr. Synthetic",
+      "patient_ref": "SYN-1001",
+      "payer": "Payer A",
+      "source_format": "hl7"
+    },
+    "retry_targets": {
+      "billing": true,
+      "ehr": true,
+      "payer_portal": true
+    }
+  },
+  {
+    "category": "diagnose_stalled_layer",
+    "expect": {
+      "healthy_before": [
+        "intake",
+        "extraction"
+      ],
+      "layer": "payer_rules",
+      "verdict": "FAULT"
+    },
+    "id": "OC-013",
+    "kind": "diagnose",
+    "layers": [
+      {
+        "evidence": "212 messages accepted today",
+        "layer": "intake",
+        "state": "ok"
+      },
+      {
+        "evidence": "field accuracy unchanged",
+        "layer": "extraction",
+        "state": "ok"
+      },
+      {
+        "evidence": "38 orders queued, all GAP_FLAG",
+        "layer": "payer_rules",
+        "state": "stalled"
+      },
+      {
+        "evidence": "no failures",
+        "layer": "fanout_ehr",
+        "state": "ok"
+      },
+      {
+        "evidence": "no failures",
+        "layer": "fanout_billing",
+        "state": "ok"
+      },
+      {
+        "evidence": "no submissions",
+        "layer": "fanout_portal",
+        "state": "ok"
+      }
+    ]
+  },
+  {
+    "category": "diagnose_healthy",
+    "expect": {
+      "healthy_before": [
+        "intake",
+        "extraction",
+        "payer_rules",
+        "fanout_ehr",
+        "fanout_billing",
+        "fanout_portal"
+      ],
+      "layer": null,
+      "verdict": "NO_FAULT_FOUND"
+    },
+    "id": "OC-014",
+    "kind": "diagnose",
+    "layers": [
+      {
+        "evidence": "ok",
+        "layer": "intake",
+        "state": "ok"
+      },
+      {
+        "evidence": "ok",
+        "layer": "extraction",
+        "state": "ok"
+      },
+      {
+        "evidence": "ok",
+        "layer": "payer_rules",
+        "state": "ok"
+      },
+      {
+        "evidence": "ok",
+        "layer": "fanout_ehr",
+        "state": "ok"
+      },
+      {
+        "evidence": "ok",
+        "layer": "fanout_billing",
+        "state": "ok"
+      },
+      {
+        "evidence": "ok",
+        "layer": "fanout_portal",
+        "state": "ok"
+      }
+    ]
+  }
+]

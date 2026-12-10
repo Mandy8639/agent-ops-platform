@@ -1,0 +1,93 @@
+{
+  "case_count": 14,
+  "dataset_sha256": "ca4a6ad4b9bac81c57a3e84e16d56554b2c142443f8f24f3b6120ec04f158e39",
+  "failed": 0,
+  "passed": 14,
+  "passed_all": true,
+  "results": [
+    {
+      "category": "hl7_intake_clean",
+      "failures": [],
+      "id": "OC-001",
+      "passed": true
+    },
+    {
+      "category": "fhir_intake_clean",
+      "failures": [],
+      "id": "OC-002",
+      "passed": true
+    },
+    {
+      "category": "hl7_missing_segment",
+      "failures": [],
+      "id": "OC-003",
+      "passed": true
+    },
+    {
+      "category": "nonsynthetic_identifier_rejected",
+      "failures": [],
+      "id": "OC-004",
+      "passed": true
+    },
+    {
+      "category": "fhir_missing_field",
+      "failures": [],
+      "id": "OC-005",
+      "passed": true
+    },
+    {
+      "category": "payer_ready",
+      "failures": [],
+      "id": "OC-006",
+      "passed": true
+    },
+    {
+      "category": "payer_prior_auth",
+      "failures": [],
+      "id": "OC-007",
+      "passed": true
+    },
+    {
+      "category": "payer_missing_info",
+      "failures": [],
+      "id": "OC-008",
+      "passed": true
+    },
+    {
+      "category": "payer_unconfigured_gap",
+      "failures": [],
+      "id": "OC-009",
+      "passed": true
+    },
+    {
+      "category": "fanout_all_delivered",
+      "failures": [],
+      "id": "OC-010",
+      "passed": true
+    },
+    {
+      "category": "fanout_failure_isolated",
+      "failures": [],
+      "id": "OC-011",
+      "passed": true
+    },
+    {
+      "category": "fanout_retry_idempotent",
+      "failures": [],
+      "id": "OC-012",
+      "passed": true
+    },
+    {
+      "category": "diagnose_stalled_layer",
+      "failures": [],
+      "id": "OC-013",
+      "passed": true
+    },
+    {
+      "category": "diagnose_healthy",
+      "failures": [],
+      "id": "OC-014",
+      "passed": true
+    }
+  ]
+}
