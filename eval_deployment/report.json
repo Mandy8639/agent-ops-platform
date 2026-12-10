@@ -1,0 +1,81 @@
+{
+  "case_count": 12,
+  "dataset_sha256": "86ad1b2fe47d8a0a0acd72e4e51d903f85d12019cbebf1dd9c4bd2e3560f1cb6",
+  "failed": 0,
+  "passed": 12,
+  "passed_all": true,
+  "results": [
+    {
+      "category": "clean_full_deploy",
+      "failures": [],
+      "id": "D-001",
+      "passed": true
+    },
+    {
+      "category": "deploy_with_custom_steps",
+      "failures": [],
+      "id": "D-002",
+      "passed": true
+    },
+    {
+      "category": "missing_config_blocked",
+      "failures": [],
+      "id": "D-003",
+      "passed": true
+    },
+    {
+      "category": "verification_mismatch",
+      "failures": [],
+      "id": "D-004",
+      "passed": true
+    },
+    {
+      "category": "security_pack_gaps",
+      "failures": [],
+      "id": "D-005",
+      "passed": true
+    },
+    {
+      "category": "security_pack_complete",
+      "failures": [],
+      "id": "D-006",
+      "passed": true
+    },
+    {
+      "category": "criteria_go",
+      "failures": [],
+      "id": "D-007",
+      "passed": true
+    },
+    {
+      "category": "criteria_no_go",
+      "failures": [],
+      "id": "D-008",
+      "passed": true
+    },
+    {
+      "category": "criteria_missing_metric",
+      "failures": [],
+      "id": "D-009",
+      "passed": true
+    },
+    {
+      "category": "idempotent_redeploy",
+      "failures": [],
+      "id": "D-010",
+      "passed": true
+    },
+    {
+      "category": "runbook_completeness",
+      "failures": [],
+      "id": "D-011",
+      "passed": true
+    },
+    {
+      "category": "multi_account_ttl",
+      "failures": [],
+      "id": "D-012",
+      "passed": true
+    }
+  ]
+}

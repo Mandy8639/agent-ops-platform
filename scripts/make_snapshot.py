@@ -40,6 +40,7 @@ LIST_PATHS = [
     "/api/proto-sprint",
     "/api/ats-execution",
     "/api/referral-intake",
+    "/api/deployments",
 ]
 
 

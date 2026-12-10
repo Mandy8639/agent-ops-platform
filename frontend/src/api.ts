@@ -617,3 +617,61 @@ export interface ReferralIntakeResponse {
 export async function getReferralIntake(): Promise<ReferralIntakeResponse> {
   return (await apiGet("/api/referral-intake")) as ReferralIntakeResponse;
 }
+
+export interface DeploymentManifest {
+  account_id: string;
+  account_name: string;
+  status: string;
+  missing_config: string[];
+  time_to_live_hours: number;
+  template_steps: number;
+  custom_steps: number;
+  reuse_share: number;
+  rows_source: number;
+  rows_loaded: number;
+}
+
+export interface DeploymentAccount {
+  manifest: DeploymentManifest;
+  security_pack: {
+    controls: { control: string; status: string; value: unknown }[];
+    gaps: string[];
+    configured: number;
+    total: number;
+  };
+  criteria: {
+    criteria: {
+      metric: string;
+      comparator: string;
+      threshold: unknown;
+      observed: unknown;
+      status: string;
+    }[];
+    overall: string;
+  };
+  runbook: string;
+}
+
+export interface DeploymentsResponse {
+  deployments: {
+    accounts: DeploymentAccount[];
+    summaries: {
+      account_id: string;
+      account_name: string;
+      status: string;
+      time_to_live_hours: number;
+      reuse_share: number;
+    }[];
+  };
+  suite_report: {
+    case_count?: number;
+    passed?: number;
+    failed?: number;
+    passed_all?: boolean;
+    dataset_sha256?: string;
+  } | null;
+}
+
+export async function getDeployments(): Promise<DeploymentsResponse> {
+  return (await apiGet("/api/deployments")) as DeploymentsResponse;
+}

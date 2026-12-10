@@ -130,6 +130,7 @@ from agent_ops.inventory import (
     REQUESTER_BY_ID,
 )
 from agent_ops.proto_sprint import seeded_sprint
+from agent_ops.deployment import seeded_view as deployment_seeded_view
 from agent_ops.referral_intake import seed_workspace as referral_seed_workspace
 from agent_ops.rl_tasks import FAMILIES, generate_task, grade, task_hash
 from agent_ops.sandbox import DEFAULT_LIMITS, Sandbox
@@ -724,6 +725,22 @@ def referral_intake() -> dict:
     return {
         "pack": referral_seed_workspace().view(),
         "suite_report": _eval_report("eval_referral_intake"),
+    }
+
+
+@app.get("/api/deployments")
+def deployments() -> dict:
+    """The deployment accelerator: the seeded fictional accounts, each
+    with its deployment manifest (status, time to live, reuse share,
+    row verification), its security-review pack (configured controls
+    and explicit gaps), its pilot success-criteria verdict, and its
+    generated handover runbook — plus the frozen deployment suite
+    report from ``eval_deployment/report.json``. All accounts, systems
+    and durations are synthetic; step durations are fixed by the
+    connector template definitions."""
+    return {
+        "deployments": deployment_seeded_view(),
+        "suite_report": _eval_report("eval_deployment"),
     }
 
 

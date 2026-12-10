@@ -6,6 +6,7 @@ import {
   getAtsExecution,
   getCase,
   getEngagement,
+  getDeployments,
   getProtoSprint,
   getReferralIntake,
   getRlTasks,
@@ -24,6 +25,7 @@ import {
   type AllamReport,
   type AtsExecutionResponse,
   type AuditEntry,
+  type DeploymentsResponse,
   type CaseSummary,
   type ClientSummary,
   type EngagementDetail,
@@ -47,7 +49,8 @@ type Tab =
   | "sandbox"
   | "sprint"
   | "ats"
-  | "referral";
+  | "referral"
+  | "deployments";
 
 function sar(amount: number): string {
   return `SAR ${amount.toLocaleString("en-US")}`;
@@ -96,6 +99,7 @@ export default function App() {
   const [protoSprint, setProtoSprint] = useState<ProtoSprintResponse | null>(null);
   const [atsExecution, setAtsExecution] = useState<AtsExecutionResponse | null>(null);
   const [referralIntake, setReferralIntake] = useState<ReferralIntakeResponse | null>(null);
+  const [deployments, setDeployments] = useState<DeploymentsResponse | null>(null);
   const [error, setError] = useState<string>("");
   const [notice, setNotice] = useState<string>("");
 
@@ -107,7 +111,7 @@ export default function App() {
 
   const refresh = useCallback(async () => {
     try {
-      const [c, a, cs, m, e, au, eng, al, rl, sb, ps, ax, ri] = await Promise.all([
+      const [c, a, cs, m, e, au, eng, al, rl, sb, ps, ax, ri, dp] = await Promise.all([
         listClients(),
         listAgents(),
         listCases(),
@@ -121,6 +125,7 @@ export default function App() {
         getProtoSprint(),
         getAtsExecution(),
         getReferralIntake(),
+        getDeployments(),
       ]);
       setClients(c);
       setAgents(a);
@@ -135,6 +140,7 @@ export default function App() {
       setProtoSprint(ps);
       setAtsExecution(ax);
       setReferralIntake(ri);
+      setDeployments(dp);
       setError("");
       if (isSnapshotMode()) {
         setNotice(
@@ -276,6 +282,7 @@ export default function App() {
             ["sprint", "Proto Sprint"],
             ["ats", "ATS Execution"],
             ["referral", "Referral Intake"],
+            ["deployments", "Deployments"],
           ] as [Tab, string][]
         ).map(([key, label]) => (
           <button
@@ -1509,6 +1516,107 @@ export default function App() {
             </>
           ) : (
             <p>The Referral Intake Pack record is not available in this checkout yet.</p>
+          )}
+        </section>
+      )}
+
+      {tab === "deployments" && (
+        <section>
+          <h2>Deployment accelerator — getting a customer live in their own environment</h2>
+          <p className="muted">
+            The deployment half of a forward deployed engagement, on the platform spine:
+            reusable connector templates (a CRM source, a warehouse load, a BI delivery)
+            are assembled into a per-account deployment, executed against stand-in
+            systems, and verified by row count. A missing config key blocks the
+            deployment with the gap named — a default is never invented. The
+            security-review pack states each control as configured with the
+            account&apos;s own value, or as an explicit GAP. Pilot success criteria are
+            evaluated go / no-go, and a metric that was never observed is MISSING, which
+            is a no-go. Every account, system and duration here is synthetic and fixed
+            by the template definitions, so each number can be checked by hand.
+          </p>
+          {deployments ? (
+            <>
+              <p>
+                <strong>{deployments.deployments.accounts.length} fictional accounts</strong>
+                {" "}·{" "}
+                {deployments.deployments.accounts.filter((a) => a.manifest.status === "LIVE").length} live
+                {" "}·{" "}
+                {deployments.deployments.accounts.filter((a) => a.manifest.status === "BLOCKED").length} blocked
+                {deployments.suite_report
+                  ? ` · frozen deployment suite ${deployments.suite_report.passed}/${deployments.suite_report.case_count} cases`
+                  : ""}
+              </p>
+              <h3>Accounts — time to live and reuse share</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Account</th>
+                    <th>Status</th>
+                    <th>Time to live</th>
+                    <th>Reuse share</th>
+                    <th>Rows loaded</th>
+                    <th>Security gaps</th>
+                    <th>Pilot criteria</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {deployments.deployments.accounts.map((account) => (
+                    <tr key={account.manifest.account_id}>
+                      <td>{account.manifest.account_name}</td>
+                      <td>
+                        <span
+                          className={
+                            account.manifest.status === "LIVE"
+                              ? "badge propose"
+                              : account.manifest.status === "BLOCKED"
+                                ? "badge block"
+                                : "badge hold"
+                          }
+                        >
+                          {account.manifest.status.replace("_", " ")}
+                        </span>
+                      </td>
+                      <td>{account.manifest.time_to_live_hours}h</td>
+                      <td>
+                        {(account.manifest.reuse_share * 100).toFixed(1)}% (
+                        {account.manifest.template_steps} template /{" "}
+                        {account.manifest.custom_steps} custom steps)
+                      </td>
+                      <td>
+                        {account.manifest.rows_loaded} / {account.manifest.rows_source}
+                      </td>
+                      <td>
+                        {account.security_pack.gaps.length === 0
+                          ? "none"
+                          : account.security_pack.gaps.join(", ")}
+                      </td>
+                      <td>
+                        <span
+                          className={
+                            account.criteria.overall === "GO" ? "badge propose" : "badge hold"
+                          }
+                        >
+                          {account.criteria.overall}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <h3>Blocked deployment — the gap is the output</h3>
+              <p className="muted">
+                Gamma Foods is blocked before any step runs: its warehouse connector is
+                missing the required <code>table</code> config, reported as{" "}
+                <code>warehouse_load:table</code>. The deployment does not proceed on an
+                invented default, and its pilot criteria read NO_GO because the
+                deployment-status criterion (must be LIVE) fails.
+              </p>
+              <h3>Handover runbook — Alpha Beverages</h3>
+              <pre>{deployments.deployments.accounts[0]?.runbook}</pre>
+            </>
+          ) : (
+            <p>The deployment accelerator record is not available in this checkout yet.</p>
           )}
         </section>
       )}

@@ -162,6 +162,39 @@ customers (Tennr's referral-intake product shape):
   evidences is written up in `docs/implementation-playbook.md`. See
   Honest limits.
 
+A seventh extension sits on the same spine, built for a
+forward-deployed role whose centre is deploying a decision-AI
+platform inside each customer's own environment and being measured
+on time to live, revenue on deployed accounts, and reuse share
+(Rwazi's Sena deployment shape):
+
+- **Deployment accelerator** (`src/agent_ops/deployment.py`,
+  `eval_deployment/`): the deployment half of the engagement as
+  working software. Reusable connector templates (a CRM source, a
+  warehouse load, a BI delivery — each with required config and fixed
+  step durations) are assembled into a per-account deployment and
+  executed against stand-in systems: config is validated first (a
+  missing key blocks the deployment with the gap named; a default is
+  never invented), the loaded row count is verified against the
+  source, and the step timeline sums to the deployment's time to
+  live. Steps from templates count as reused, steps written for one
+  account count as custom — the ratio is the reuse share. Deploying
+  the same account twice returns the original manifest; a retry
+  never appends a second deployment. A security-review pack
+  generator states each checklist control as CONFIGURED with the
+  account's own value or as an explicit GAP — a missing config
+  produces a gap flag, never an invented answer. Pilot success
+  criteria are evaluated go / no-go against observed metrics, and a
+  criterion whose metric was never observed is MISSING, which is a
+  no-go. Each deployment renders a handover runbook (manifest,
+  security posture with gaps, criteria verdict, operations and
+  rollback). The frozen 12-case eval covers a clean deploy, custom
+  steps, a blocked deploy, a verification mismatch, security packs
+  complete and gapped, criteria go / no-go / missing, idempotent
+  redeploy, runbook completeness, and a two-account time-to-live
+  comparison — every expectation hand-computed from the template
+  definitions. See Honest limits.
+
 ## What it does
 
 Three synthetic enterprise clients (Harbor Financial Group, Cascade
@@ -302,6 +335,16 @@ carried-over report of its original run:
   applied with a return to shadow). Golden hash:
   `d5d23f97d91a70a773c89c8433a161b96ad6e52f80f4171c72c2f90701366ae0`
   (`eval_referral_intake/golden.sha256`).
+- **Deployment accelerator eval: 12/12** — clean deploy 1/1 (time
+  to live 26h, reuse share 1.0), custom steps 1/1 (38h, 0.846),
+  missing-config block 1/1 (gap named, nothing executed),
+  verification mismatch 1/1 (497 of 500 rows fails verification),
+  security pack gaps 1/1 (6 gaps named, none invented) and complete
+  1/1, pilot criteria GO 1/1, NO_GO 1/1 and missing-metric 1/1,
+  idempotent redeploy 1/1 (one manifest per account), runbook
+  completeness 1/1, two-account time-to-live 1/1. Golden hash:
+  `86ad1b2fe47d8a0a0acd72e4e51d903f85d12019cbebf1dd9c4bd2e3560f1cb6`
+  (`eval_deployment/golden.sha256`).
 - **MCP:** server `agent-ops-platform`, exactly 3 tools
   (`client_search_tool`, `deploy_check_tool`, `ops_draft_tool`),
   verified live via JSON-RPC `tools/list`.
@@ -379,6 +422,7 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
 | `GET /api/proto-sprint` | Proto Sprint: the seeded sprint's full record (brief + written bar, artefact sequence, frozen eval, gate verdict, engagement outcome, PoV report) + the frozen sprint-suite report |
 | `GET /api/ats-execution` | ATS Execution: the four synthetic portal fixtures (form schemas + submit semantics), the seeded worker-pool run (per-job state, gate decisions, receipts) + the frozen ATS-execution suite report |
 | `GET /api/referral-intake` | Referral Intake Pack: the two synthetic customers (configs, lifecycle stages, acceptance outcomes), processed documents with screened extraction views and routing decisions, the review queue, health rollups, flywheel candidates, processing log + the frozen referral-intake suite report |
+| `GET /api/deployments` | Deployment accelerator: the three seeded fictional accounts (deployment manifests with time to live and reuse share, security-review packs with explicit gaps, pilot-criteria verdicts, handover runbooks) + the frozen deployment suite report |
 
 ## Honest limits
 
@@ -457,6 +501,18 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
   employment, of delivering for a real healthcare customer, of EHR
   integration, of HIPAA production compliance, or of experience
   with enterprise integration platforms.
+- **The deployment accelerator is synthetic end to end.** The
+  accounts are fictional, the CRM / warehouse / BI systems are
+  in-memory stand-ins, and the step durations are fixed constants
+  from the template definitions — the time-to-live and reuse-share
+  numbers are arithmetic over those constants, not measurements
+  from real deployments. The security pack reports only what an
+  account's config states; it performs no security assessment. The
+  extension demonstrates the mechanics of a template-driven customer
+  deployment — config gating, verification, reuse accounting,
+  security-review packaging, criteria gating and runbook handover —
+  it is not evidence of having deployed a vendor product into a real
+  customer's production environment.
 
 ## Layout
 
