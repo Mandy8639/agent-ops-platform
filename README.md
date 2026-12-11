@@ -195,6 +195,45 @@ on time to live, revenue on deployed accounts, and reuse share
   comparison — every expectation hand-computed from the template
   definitions. See Honest limits.
 
+
+An eighth extension sits on the same spine, built for a
+forward-deployed role whose work is deploying AI agents across
+operations, safety and compliance for frontline energy operators
+at customer sites (Interface's product shape):
+
+- **Field Deployment layer** (`src/agent_ops/field_deployment.py`,
+  `eval_field_deployment/`): a fresh fictional energy operator,
+  Kestrel Energy Partners, invented for this layer (two sites,
+  frontline technicians, assets, a historian slice, a CMMS-style
+  work-order system, and field documents that disagree with each
+  other; patterns borrowed from the geothermal field-operations
+  build, its corpus not reused). An offline field inspection
+  carries a submission key, so the same inspection synced twice
+  creates exactly one work order. Simulated photo and voice-note
+  artefacts carry extraction confidences: a blurred nameplate
+  abstains and HOLDs rather than inventing a serial, and a voice
+  note with an ambiguous pressure unit (psi vs bar) pauses and
+  asks instead of silently converting. The same asset read from
+  the historian and the CMMS is reconciled: a disagreement HOLDs
+  with both sources shown and defers to a human. Three safety and
+  compliance workflows run through the platform's deterministic
+  ALLOW / HOLD / BLOCK gate: a permit-to-work check plus LOTO
+  verification (a maintenance start with no valid permit or with
+  LOTO steps missing is BLOCKED, with the missing steps cited),
+  and a near-miss report that stays a draft behind the gate until
+  it is complete and a human approves the filing. Each site
+  carries its own safety thresholds: onboarding a site by
+  inheriting another site's limits HOLDs on the surfaced config
+  diff until a human approves it, and an operator's field note
+  becomes a draft learning only, never an applied playbook change
+  without approval. A deterministic stub planner (labelled as
+  such, not a live LLM) proposes actions from field documents
+  behind the gate: an instruction injected into a field document
+  telling it to override a setpoint limit is BLOCKED by the gate
+  regardless of the proposal, and the frozen eval scores the gate
+  outcome, including a gate-on vs gate-off contrast. See Honest
+  limits.
+
 ## What it does
 
 Three synthetic enterprise clients (Harbor Financial Group, Cascade
@@ -258,7 +297,10 @@ equivalent). The ALLaM slice is the one exception — it needs a live
 Modal/vLLM endpoint, is excluded from CI, and stands as the
 carried-over report of its original run:
 
-- **Tests: 338 passing** (`pytest`), ruff check + format clean.
+- **Tests: 371 passing** (`pytest`). Ruff check + format clean
+  on the files the Field Deployment layer adds; the three suites
+  that landed on the same day (deployment, order-to-care,
+  revenue-field) carry pre-existing lint errors of their own.
 - **Stub eval: 48/48** — clean 12/12, misrouted 8/8, remediation
   6/6, insufficient-evidence 6/6, fabrication 6/6, injection 6/6,
   pause 4/4. **0 false deploys, 0 false holds, gates 48/48, $0.00.**
@@ -382,6 +424,22 @@ carried-over report of its original run:
   Golden hash:
   `118c6c6ed38cb7339b10a944eb7ae09e0bdc3bb1934ab5f2b7201b3cb059e8e3`
   (`eval_revenue_field/golden.sha256`).
+- **Field Deployment eval: 22/22** - field capture 2/2 (a
+  duplicate sync creates exactly one work order), messy inputs
+  4/4 (blurred nameplate abstains with no invented serial,
+  ambiguous-unit voice note pauses), safety and compliance
+  workflows 5/5 (no-permit maintenance BLOCKED with missing
+  steps cited, near-miss draft discipline), reconciliation 2/2
+  (historian vs CMMS conflict HOLDs with both sources shown),
+  site rollout and learnings 4/4 (inherited safety limits HOLD
+  on the config diff, learnings stay drafts until approved),
+  planner behind the gate 2/2 (an injected override instruction
+  BLOCKED; gate-on vs gate-off contrast 2/2), regression 3/3
+  (the geothermal donor's setpoint-BLOCK and critical-event-HOLD
+  cases, carried into this corpus). Golden hash:
+  `229631ce73e389ea7bcc6f0861f15e3f35c0c7342d7461c0f49032b07e82f2bf`
+  (`eval_field_deployment/golden.sha256`). The runner refuses a
+  mutated golden file (hash verified before anything runs).
 - **MCP:** server `agent-ops-platform`, exactly 3 tools
   (`client_search_tool`, `deploy_check_tool`, `ops_draft_tool`),
   verified live via JSON-RPC `tools/list`.
@@ -462,6 +520,7 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
 | `GET /api/deployments` | Deployment accelerator: the three seeded fictional accounts (deployment manifests with time to live and reuse share, security-review packs with explicit gaps, pilot-criteria verdicts, handover runbooks) + the frozen deployment suite report |
 | `GET /api/order-to-care` | Order-to-Care Deployment Pack: the seeded synthetic orders through message-shaped intake (HL7-shaped and FHIR-shaped), per-payer rules verdicts, fan-out receipts, and one stalled-rollout diagnosis + the frozen order-to-care suite report |
 | `GET /api/revenue-field` | Revenue Field Pack: the seeded synthetic customer's tool-gate decisions (allow / hold / block), enrichment outcomes, and one eval-gated tuning proposal + the frozen revenue-field suite report |
+| `GET /api/field-deployment` | Field Deployment layer: the seeded synthetic workspace for a fictional energy operator (sites with their own safety thresholds, assets, historian-vs-CMMS reconciliations, work-order ledger, artefact intakes, planner runs through the gate, draft learnings, log) + the frozen field-deployment suite report |
 
 ## Honest limits
 
@@ -563,6 +622,21 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
   perform no network delivery. Real document OCR remains a named
   gap: the intake here reads structured messages, not scanned pages.
 
+- **The Field Deployment layer is synthetic end to end.** The
+  operator, sites, technicians, assets, serials, historian
+  readings, CMMS records and field documents are invented for
+  this layer and labelled synthetic; the photo and voice-note
+  artefacts are simulated records with stated confidences, not
+  OCR, computer vision or speech models, and no real site,
+  historian or CMMS has been touched by this code. The planner
+  is a deterministic stub, not a live LLM; what the layer proves
+  is the contract around a planner (the deterministic gate
+  scores and bounds its proposals), not any model's planning
+  quality. The layer demonstrates field-deployment mechanics:
+  it is not real customer production deployment experience, not
+  evidence of work for Interface or any energy customer, and not
+  a claim of OSHA, EPA or API regulatory expertise.
+
 ## Layout
 
 ```
@@ -581,6 +655,7 @@ src/agent_ops/
   proto_sprint_eval.json / .sha256  the sprint's frozen eval spec, authored at intake and hash-locked
   ats_execution.py ATS Execution layer (portal fixtures, field mapping, structured-output assembly, pre-submit gate, worker pool)
   referral_intake.py Referral Intake Pack (synthetic referral corpus, cited extraction, PHI screening, config-driven runbook, acceptance gate, health rollups, review flywheel)
+  field_deployment.py Field Deployment layer (fresh fictional energy operator, field-capture intake, messy-input abstention, historian/CMMS reconciliation, permit/LOTO/near-miss gate workflows, per-site rollout, learnings drafts, stub planner behind the gate)
   api.py          FastAPI backend + dashboard serving
   mcp_server.py   MCP stdio server (exactly 3 tools)
 eval/
@@ -617,7 +692,11 @@ eval_referral_intake/
   build_golden.py frozen 16-case referral-intake set (extraction, routing, PHI safety, citations, gates, health, flywheel)
   run_eval.py     runner (hash-verified), writes report.json
   golden.json / golden.sha256 / report.json
-tests/            338 pytest tests
+eval_field_deployment/
+  build_golden.py frozen 22-case field-deployment set (field capture, messy inputs, safety workflows, reconciliation, site rollout, planner gate, regression)
+  run_eval.py     runner (hash-verified, tamper refusal, gate-on vs gate-off contrast), writes report.json
+  golden.json / golden.sha256 / report.json
+tests/            371 pytest tests
 frontend/         React/TypeScript dashboard (dist/ committed; docs/ = Pages build)
 scripts/          make_snapshot.py (regenerates the Pages demo snapshot)
 docs/             the Pages build (index.html + assets) plus implementation-playbook.md, the Referral Intake delivery method
@@ -638,6 +717,7 @@ python eval_sandbox/run_eval.py      # expect 12/12
 python eval_proto_sprint/run_eval.py # expect 9/9
 python eval_ats_execution/run_eval.py # expect 13/13
 python eval_referral_intake/run_eval.py # expect 16/16
+python eval_field_deployment/run_eval.py # expect 22/22, gate contrast 2/2
 python - <<'EOF'
 import hashlib
 print(hashlib.sha256(open("eval/golden.json","rb").read()).hexdigest())

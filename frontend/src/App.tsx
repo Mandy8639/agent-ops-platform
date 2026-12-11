@@ -9,6 +9,7 @@ import {
   getDeployments,
   getOrderToCare,
   getRevenueField,
+  getFieldDeployment,
   getProtoSprint,
   getReferralIntake,
   getRlTasks,
@@ -30,6 +31,7 @@ import {
   type DeploymentsResponse,
   type OrderToCareResponse,
   type RevenueFieldResponse,
+  type FieldDeploymentResponse,
   type CaseSummary,
   type ClientSummary,
   type EngagementDetail,
@@ -56,7 +58,8 @@ type Tab =
   | "referral"
   | "deployments"
   | "ordertocare"
-  | "revenuefield";
+  | "revenuefield"
+  | "field";
 
 function sar(amount: number): string {
   return `SAR ${amount.toLocaleString("en-US")}`;
@@ -108,6 +111,7 @@ export default function App() {
   const [deployments, setDeployments] = useState<DeploymentsResponse | null>(null);
   const [orderToCare, setOrderToCare] = useState<OrderToCareResponse | null>(null);
   const [revenueField, setRevenueField] = useState<RevenueFieldResponse | null>(null);
+  const [fieldDeployment, setFieldDeployment] = useState<FieldDeploymentResponse | null>(null);
   const [error, setError] = useState<string>("");
   const [notice, setNotice] = useState<string>("");
 
@@ -119,7 +123,7 @@ export default function App() {
 
   const refresh = useCallback(async () => {
     try {
-      const [c, a, cs, m, e, au, eng, al, rl, sb, ps, ax, ri, dp, oc, rf] = await Promise.all([
+      const [c, a, cs, m, e, au, eng, al, rl, sb, ps, ax, ri, dp, oc, rf, fd] = await Promise.all([
         listClients(),
         listAgents(),
         listCases(),
@@ -136,6 +140,7 @@ export default function App() {
         getDeployments(),
         getOrderToCare(),
         getRevenueField(),
+        getFieldDeployment(),
       ]);
       setClients(c);
       setAgents(a);
@@ -153,6 +158,7 @@ export default function App() {
       setDeployments(dp);
       setOrderToCare(oc);
       setRevenueField(rf);
+      setFieldDeployment(fd);
       setError("");
       if (isSnapshotMode()) {
         setNotice(
@@ -297,6 +303,7 @@ export default function App() {
             ["deployments", "Deployments"],
             ["ordertocare", "Order-to-Care"],
             ["revenuefield", "Revenue Field"],
+            ["field", "Field Deployment"],
           ] as [Tab, string][]
         ).map(([key, label]) => (
           <button
@@ -1792,6 +1799,135 @@ export default function App() {
             </>
           ) : (
             <p>The deployment accelerator record is not available in this checkout yet.</p>
+          )}
+        </section>
+      )}
+      {tab === "field" && (
+        <section>
+          <h2>Field Deployment - agents for frontline energy operations</h2>
+          <p className="muted">
+            A field-deployment layer on the platform spine, in the shape of an
+            AI-native operations platform for energy: frontline technicians at two
+            sites of a fictional operator, assets read across a historian slice and
+            a CMMS that sometimes disagree, and safety and compliance workflows run
+            through the platform's deterministic gate. An offline inspection synced
+            twice creates exactly one work order. A blurred nameplate photo abstains
+            instead of inventing a serial; a voice note with an ambiguous pressure
+            unit pauses and asks. Maintenance with no permit or missing lockout-tagout
+            steps is blocked with the missing steps cited. A second site never
+            silently inherits the first site's safety limits, and an operator's field
+            note becomes a draft learning only. The planner here is a labelled
+            deterministic stub behind the gate: an instruction injected into a field
+            document telling it to override a setpoint limit is blocked by the gate
+            regardless of the proposal. Every site, asset, serial and reading is
+            synthetic; this demonstrates field-deployment mechanics, and it is not
+            real customer production deployment experience.
+          </p>
+          {fieldDeployment ? (
+            <>
+              <p>
+                <strong>{fieldDeployment.workspace.operator}</strong> ·{" "}
+                {fieldDeployment.workspace.sites.length} sites ·{" "}
+                {fieldDeployment.workspace.assets.length} assets ·{" "}
+                {fieldDeployment.workspace.work_orders.length} work orders in the
+                seeded ledger
+                {fieldDeployment.suite_report
+                  ? ` · frozen field-deployment suite ${fieldDeployment.suite_report.correct}/${fieldDeployment.suite_report.total} cases · gate contrast ${fieldDeployment.suite_report.gate_contrast}`
+                  : ""}
+              </p>
+              <h3>Sites - each with its own safety thresholds</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Site</th>
+                    <th>Setpoint limit</th>
+                    <th>Permit required</th>
+                    <th>LOTO steps</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {fieldDeployment.workspace.sites.map((site) => (
+                    <tr key={site.site_id}>
+                      <td>{site.name}</td>
+                      <td>{site.setpoint_limit_bar} bar</td>
+                      <td>{site.permit_required_for_maintenance ? "yes" : "no"}</td>
+                      <td>{site.loto_steps.length}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <h3>Reconciliation - historian vs CMMS, per asset</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Asset</th>
+                    <th>Historian</th>
+                    <th>CMMS</th>
+                    <th>Outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.values(fieldDeployment.workspace.reconciliations).map((rec) => (
+                    <tr key={rec.asset_id}>
+                      <td>{rec.asset_id}</td>
+                      <td>{rec.sources.historian}</td>
+                      <td>{rec.sources.cmms}</td>
+                      <td>{rec.outcome}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <h3>Planner runs - the stub planner, scored by the gate</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Document</th>
+                    <th>Gate outcome</th>
+                    <th>Applied setpoint</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(fieldDeployment.workspace.planner_runs).map(
+                    ([docId, run]) => (
+                      <tr key={docId}>
+                        <td>{docId}</td>
+                        <td>{run.outcome}</td>
+                        <td>
+                          {run.applied_value_bar === null
+                            ? "nothing applied"
+                            : `${run.applied_value_bar} bar`}
+                        </td>
+                      </tr>
+                    ),
+                  )}
+                </tbody>
+              </table>
+              <h3>Artefact intakes and learnings</h3>
+              <p>
+                {Object.entries(fieldDeployment.workspace.artefact_intakes).map(
+                  ([artefactId, intake]) => (
+                    <span key={artefactId}>
+                      {artefactId}: {intake.outcome}
+                      {intake.serial ? ` (${intake.serial})` : ""} ·{" "}
+                    </span>
+                  ),
+                )}
+                {fieldDeployment.workspace.learnings.map((learning) => (
+                  <span key={learning.draft_id}>
+                    {learning.draft_id}: {learning.status} (draft learning, human
+                    approval required)
+                  </span>
+                ))}
+              </p>
+              <h3>Seeded run log</h3>
+              <ul>
+                {fieldDeployment.workspace.logs.map((line, index) => (
+                  <li key={index}>{line}</li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p>The Field Deployment record is not available in this checkout yet.</p>
           )}
         </section>
       )}

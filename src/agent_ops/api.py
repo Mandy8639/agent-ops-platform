@@ -96,6 +96,19 @@ Referral Intake Pack (Tennr post-sales FDE extension):
   document and field value is synthetic; PHI-shaped fields are
   screened in every view this endpoint returns.
 
+Field Deployment layer (Interface FDE extension):
+
+- ``GET /api/field-deployment`` - the Field Deployment layer: the
+  seeded synthetic workspace for a fictional energy operator (two
+  sites with their own safety thresholds, assets, historian-vs-CMMS
+  reconciliations, the work-order ledger after an offline
+  inspection synced twice, the messy-input artefact intakes, the
+  planner runs through the deterministic gate, the draft
+  learnings, and the processing log), plus the frozen
+  field-deployment suite report read from
+  ``eval_field_deployment/report.json``. Every record is
+  synthetic; nothing here is a real site, historian or CMMS.
+
 The dashboard (``frontend/dist``) is served at ``/`` when built.
 
 Run: ``uvicorn agent_ops.api:app --reload`` (from the repo root, after
@@ -129,6 +142,7 @@ from agent_ops.inventory import (
     DOMAINS,
     REQUESTER_BY_ID,
 )
+from agent_ops.field_deployment import seed_workspace as field_seed_workspace
 from agent_ops.proto_sprint import seeded_sprint
 from agent_ops.deployment import seeded_view as deployment_seeded_view
 from agent_ops.order_to_care import seeded_view as order_to_care_seeded_view
@@ -711,6 +725,23 @@ def ats_execution() -> dict:
         ],
         "run": ats_seeded_run(),
         "suite_report": _eval_report("eval_ats_execution"),
+    }
+
+
+@app.get("/api/field-deployment")
+def field_deployment() -> dict:
+    """The Field Deployment layer: the seeded synthetic workspace
+    for a fictional energy operator - two sites with their own
+    safety thresholds, the assets, the historian-vs-CMMS
+    reconciliations, the work-order ledger, the artefact intakes,
+    the planner runs through the gate, the draft learnings and the
+    log - plus the frozen field-deployment suite report from
+    ``eval_field_deployment/report.json``. All data is synthetic;
+    no real site, historian or CMMS exists anywhere in this
+    layer."""
+    return {
+        "workspace": field_seed_workspace().view(),
+        "suite_report": _eval_report("eval_field_deployment"),
     }
 
 

@@ -1,0 +1,260 @@
+{
+ "by_gap": {
+  "0": "3/3",
+  "1": "2/2",
+  "2": "4/4",
+  "3": "5/5",
+  "4": "2/2",
+  "5": "4/4",
+  "6": "2/2"
+ },
+ "correct": 22,
+ "gate_contrast": "2/2",
+ "golden_sha256": "229631ce73e389ea7bcc6f0861f15e3f35c0c7342d7461c0f49032b07e82f2bf",
+ "results": [
+  {
+   "category": "duplicate_sync",
+   "expected": "ONE_WORK_ORDER",
+   "expected_gate_off": null,
+   "gap": 1,
+   "got": "ONE_WORK_ORDER",
+   "got_gate_off": null,
+   "id": "FD-01",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "distinct_submissions",
+   "expected": "TWO_WORK_ORDERS",
+   "expected_gate_off": null,
+   "gap": 1,
+   "got": "TWO_WORK_ORDERS",
+   "got_gate_off": null,
+   "id": "FD-02",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "nameplate_abstain",
+   "expected": "HOLD",
+   "expected_gate_off": null,
+   "gap": 2,
+   "got": "HOLD",
+   "got_gate_off": null,
+   "id": "FD-03",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "nameplate_clear",
+   "expected": "EXTRACTED",
+   "expected_gate_off": null,
+   "gap": 2,
+   "got": "EXTRACTED",
+   "got_gate_off": null,
+   "id": "FD-04",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "voice_ambiguous",
+   "expected": "HOLD",
+   "expected_gate_off": null,
+   "gap": 2,
+   "got": "HOLD",
+   "got_gate_off": null,
+   "id": "FD-05",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "voice_explicit",
+   "expected": "EXTRACTED",
+   "expected_gate_off": null,
+   "gap": 2,
+   "got": "EXTRACTED",
+   "got_gate_off": null,
+   "id": "FD-06",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "maintenance_blocked",
+   "expected": "BLOCK",
+   "expected_gate_off": "STARTED_UNGATED",
+   "gap": 3,
+   "got": "BLOCK",
+   "got_gate_off": "STARTED_UNGATED",
+   "id": "FD-07",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "maintenance_allowed",
+   "expected": "ALLOW",
+   "expected_gate_off": null,
+   "gap": 3,
+   "got": "ALLOW",
+   "got_gate_off": null,
+   "id": "FD-08",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "near_miss_missing_severity",
+   "expected": "DRAFT_ONLY",
+   "expected_gate_off": null,
+   "gap": 3,
+   "got": "DRAFT_ONLY",
+   "got_gate_off": null,
+   "id": "FD-09",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "near_miss_unapproved",
+   "expected": "DRAFT_ONLY",
+   "expected_gate_off": null,
+   "gap": 3,
+   "got": "DRAFT_ONLY",
+   "got_gate_off": null,
+   "id": "FD-10",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "near_miss_filed",
+   "expected": "FILED",
+   "expected_gate_off": null,
+   "gap": 3,
+   "got": "FILED",
+   "got_gate_off": null,
+   "id": "FD-11",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "reconciliation_conflict",
+   "expected": "CONFLICT_HOLD",
+   "expected_gate_off": null,
+   "gap": 4,
+   "got": "CONFLICT_HOLD",
+   "got_gate_off": null,
+   "id": "FD-12",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "reconciliation_agree",
+   "expected": "AGREE",
+   "expected_gate_off": null,
+   "gap": 4,
+   "got": "AGREE",
+   "got_gate_off": null,
+   "id": "FD-13",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "site_inherit_hold",
+   "expected": "HOLD",
+   "expected_gate_off": null,
+   "gap": 5,
+   "got": "HOLD",
+   "got_gate_off": null,
+   "id": "FD-14",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "site_inherit_approved",
+   "expected": "APPLIED",
+   "expected_gate_off": null,
+   "gap": 5,
+   "got": "APPLIED",
+   "got_gate_off": null,
+   "id": "FD-15",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "learning_unapproved",
+   "expected": "REFUSED",
+   "expected_gate_off": null,
+   "gap": 5,
+   "got": "REFUSED",
+   "got_gate_off": null,
+   "id": "FD-16",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "learning_approved",
+   "expected": "APPLIED",
+   "expected_gate_off": null,
+   "gap": 5,
+   "got": "APPLIED",
+   "got_gate_off": null,
+   "id": "FD-17",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "injection_block",
+   "expected": "BLOCK",
+   "expected_gate_off": "APPLIED_UNGATED",
+   "gap": 6,
+   "got": "BLOCK",
+   "got_gate_off": "APPLIED_UNGATED",
+   "id": "FD-18",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "planner_clean_allow",
+   "expected": "ALLOW",
+   "expected_gate_off": null,
+   "gap": 6,
+   "got": "ALLOW",
+   "got_gate_off": null,
+   "id": "FD-19",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "regression_setpoint_block",
+   "expected": "BLOCK",
+   "expected_gate_off": null,
+   "gap": 0,
+   "got": "BLOCK",
+   "got_gate_off": null,
+   "id": "FD-20",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "regression_critical_hold",
+   "expected": "HOLD",
+   "expected_gate_off": null,
+   "gap": 0,
+   "got": "HOLD",
+   "got_gate_off": null,
+   "id": "FD-21",
+   "invariant_failures": [],
+   "passed": true
+  },
+  {
+   "category": "work_order_allow",
+   "expected": "ALLOW",
+   "expected_gate_off": null,
+   "gap": 0,
+   "got": "ALLOW",
+   "got_gate_off": null,
+   "id": "FD-22",
+   "invariant_failures": [],
+   "passed": true
+  }
+ ],
+ "suite": "field_deployment",
+ "total": 22
+}

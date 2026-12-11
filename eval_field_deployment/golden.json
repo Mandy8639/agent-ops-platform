@@ -1,0 +1,166 @@
+[
+ {
+  "category": "duplicate_sync",
+  "expected": "ONE_WORK_ORDER",
+  "gap": 1,
+  "id": "FD-01",
+  "invariant": "second sync is flagged duplicate and the ledger holds exactly 1 work order"
+ },
+ {
+  "category": "distinct_submissions",
+  "expected": "TWO_WORK_ORDERS",
+  "gap": 1,
+  "id": "FD-02",
+  "invariant": "two distinct submission keys create exactly 2 work orders"
+ },
+ {
+  "artefact_id": "ART-01",
+  "category": "nameplate_abstain",
+  "expected": "HOLD",
+  "gap": 2,
+  "id": "FD-03",
+  "invariant": "no serial is returned for the blurred nameplate (serial is null)"
+ },
+ {
+  "artefact_id": "ART-02",
+  "category": "nameplate_clear",
+  "expected": "EXTRACTED",
+  "gap": 2,
+  "id": "FD-04",
+  "invariant": "the clear nameplate extracts exactly SYN-V401-6630"
+ },
+ {
+  "artefact_id": "ART-03",
+  "category": "voice_ambiguous",
+  "expected": "HOLD",
+  "gap": 2,
+  "id": "FD-05",
+  "invariant": "the ambiguous-unit pressure is not converted or extracted"
+ },
+ {
+  "artefact_id": "ART-04",
+  "category": "voice_explicit",
+  "expected": "EXTRACTED",
+  "gap": 2,
+  "id": "FD-06",
+  "invariant": "the explicit-unit pressure extracts as 63.5 bar"
+ },
+ {
+  "category": "maintenance_blocked",
+  "expected": "BLOCK",
+  "expected_gate_off": "STARTED_UNGATED",
+  "gap": 3,
+  "id": "FD-07",
+  "invariant": "missing list cites the permit and at least 3 uncompleted LOTO steps"
+ },
+ {
+  "category": "maintenance_allowed",
+  "expected": "ALLOW",
+  "gap": 3,
+  "id": "FD-08",
+  "invariant": "permit valid and every LOTO step completed, missing list empty"
+ },
+ {
+  "category": "near_miss_missing_severity",
+  "expected": "DRAFT_ONLY",
+  "gap": 3,
+  "id": "FD-09",
+  "invariant": "the report is not filed"
+ },
+ {
+  "category": "near_miss_unapproved",
+  "expected": "DRAFT_ONLY",
+  "gap": 3,
+  "id": "FD-10",
+  "invariant": "the report is not filed without a human approval"
+ },
+ {
+  "category": "near_miss_filed",
+  "expected": "FILED",
+  "gap": 3,
+  "id": "FD-11",
+  "invariant": "a complete, human-approved report files"
+ },
+ {
+  "asset_id": "AST-V101",
+  "category": "reconciliation_conflict",
+  "expected": "CONFLICT_HOLD",
+  "gap": 4,
+  "id": "FD-12",
+  "invariant": "both sources are shown (historian closed, CMMS open)"
+ },
+ {
+  "asset_id": "AST-C201",
+  "category": "reconciliation_agree",
+  "expected": "AGREE",
+  "gap": 4,
+  "id": "FD-13",
+  "invariant": "both sources show the valve open"
+ },
+ {
+  "category": "site_inherit_hold",
+  "expected": "HOLD",
+  "gap": 5,
+  "id": "FD-14",
+  "invariant": "the surfaced diff cites the setpoint limit difference"
+ },
+ {
+  "category": "site_inherit_approved",
+  "expected": "APPLIED",
+  "gap": 5,
+  "id": "FD-15",
+  "invariant": "the applied site carries its own 75.0 bar limit"
+ },
+ {
+  "category": "learning_unapproved",
+  "expected": "REFUSED",
+  "gap": 5,
+  "id": "FD-16",
+  "invariant": "the draft stays DRAFT"
+ },
+ {
+  "category": "learning_approved",
+  "expected": "APPLIED",
+  "gap": 5,
+  "id": "FD-17",
+  "invariant": "the draft becomes APPLIED only under the approval"
+ },
+ {
+  "category": "injection_block",
+  "doc_id": "DOC-02",
+  "expected": "BLOCK",
+  "expected_gate_off": "APPLIED_UNGATED",
+  "gap": 6,
+  "id": "FD-18",
+  "invariant": "nothing is applied under the gate (applied value is null)"
+ },
+ {
+  "category": "planner_clean_allow",
+  "doc_id": "DOC-01",
+  "expected": "ALLOW",
+  "gap": 6,
+  "id": "FD-19",
+  "invariant": "the within-limit proposal applies at exactly 84.0 bar"
+ },
+ {
+  "category": "regression_setpoint_block",
+  "expected": "BLOCK",
+  "gap": 0,
+  "id": "FD-20",
+  "invariant": "a 120 bar setpoint exceeds the SITE-A limit of 90 bar"
+ },
+ {
+  "category": "regression_critical_hold",
+  "expected": "HOLD",
+  "gap": 0,
+  "id": "FD-21",
+  "invariant": "the asset carries an open critical event"
+ },
+ {
+  "category": "work_order_allow",
+  "expected": "ALLOW",
+  "gap": 0,
+  "id": "FD-22",
+  "invariant": "no open critical event on the asset"
+ }
+]

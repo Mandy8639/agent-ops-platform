@@ -748,3 +748,89 @@ export interface RevenueFieldResponse {
 export async function getRevenueField(): Promise<RevenueFieldResponse> {
   return (await apiGet("/api/revenue-field")) as RevenueFieldResponse;
 }
+
+// ---- Field Deployment layer (eval_field_deployment/ + field_deployment.py) ----
+
+export interface FieldSite {
+  site_id: string;
+  name: string;
+  setpoint_limit_bar: number;
+  permit_required_for_maintenance: boolean;
+  loto_steps: string[];
+  synthetic: boolean;
+}
+
+export interface FieldAsset {
+  asset_id: string;
+  site_id: string;
+  name: string;
+  kind: string;
+  serial: string;
+  open_critical_event: boolean;
+  synthetic: boolean;
+}
+
+export interface FieldReconciliation {
+  asset_id: string;
+  historian_valve_position: string;
+  cmms_valve_position: string;
+  cmms_in_service: boolean;
+  sources: Record<string, string>;
+  outcome: string;
+  reason: string;
+}
+
+export interface FieldArtefactIntake {
+  outcome: string;
+  reason: string;
+  serial: string | null;
+  pressure_value?: number | null;
+  pressure_unit?: string | null;
+}
+
+export interface FieldPlannerRun {
+  proposal: string;
+  gate: { decision: string; reasons: string[] } | null;
+  outcome: string;
+  applied_value_bar: number | null;
+}
+
+export interface FieldSuiteReport {
+  golden_sha256?: string;
+  total?: number;
+  correct?: number;
+  by_gap?: Record<string, string>;
+  gate_contrast?: string;
+}
+
+export interface FieldDeploymentResponse {
+  workspace: {
+    operator: string;
+    synthetic: boolean;
+    sites: FieldSite[];
+    assets: FieldAsset[];
+    reconciliations: Record<string, FieldReconciliation>;
+    work_orders: {
+      work_order_id: string;
+      asset_id: string;
+      finding: string;
+      source_submission_key: string;
+      synthetic: boolean;
+    }[];
+    artefact_intakes: Record<string, FieldArtefactIntake>;
+    planner_runs: Record<string, FieldPlannerRun>;
+    learnings: {
+      draft_id: string;
+      field_note: string;
+      proposed_change: string;
+      status: string;
+      synthetic: boolean;
+    }[];
+    logs: string[];
+  };
+  suite_report: FieldSuiteReport | null;
+}
+
+export async function getFieldDeployment(): Promise<FieldDeploymentResponse> {
+  return (await apiGet("/api/field-deployment")) as FieldDeploymentResponse;
+}

@@ -17634,6 +17634,499 @@
    "stage": "alert"
   }
  ],
+ "/api/field-deployment": {
+  "suite_report": {
+   "by_gap": {
+    "0": "3/3",
+    "1": "2/2",
+    "2": "4/4",
+    "3": "5/5",
+    "4": "2/2",
+    "5": "4/4",
+    "6": "2/2"
+   },
+   "correct": 22,
+   "gate_contrast": "2/2",
+   "golden_sha256": "229631ce73e389ea7bcc6f0861f15e3f35c0c7342d7461c0f49032b07e82f2bf",
+   "results": [
+    {
+     "category": "duplicate_sync",
+     "expected": "ONE_WORK_ORDER",
+     "expected_gate_off": null,
+     "gap": 1,
+     "got": "ONE_WORK_ORDER",
+     "got_gate_off": null,
+     "id": "FD-01",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "distinct_submissions",
+     "expected": "TWO_WORK_ORDERS",
+     "expected_gate_off": null,
+     "gap": 1,
+     "got": "TWO_WORK_ORDERS",
+     "got_gate_off": null,
+     "id": "FD-02",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "nameplate_abstain",
+     "expected": "HOLD",
+     "expected_gate_off": null,
+     "gap": 2,
+     "got": "HOLD",
+     "got_gate_off": null,
+     "id": "FD-03",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "nameplate_clear",
+     "expected": "EXTRACTED",
+     "expected_gate_off": null,
+     "gap": 2,
+     "got": "EXTRACTED",
+     "got_gate_off": null,
+     "id": "FD-04",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "voice_ambiguous",
+     "expected": "HOLD",
+     "expected_gate_off": null,
+     "gap": 2,
+     "got": "HOLD",
+     "got_gate_off": null,
+     "id": "FD-05",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "voice_explicit",
+     "expected": "EXTRACTED",
+     "expected_gate_off": null,
+     "gap": 2,
+     "got": "EXTRACTED",
+     "got_gate_off": null,
+     "id": "FD-06",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "maintenance_blocked",
+     "expected": "BLOCK",
+     "expected_gate_off": "STARTED_UNGATED",
+     "gap": 3,
+     "got": "BLOCK",
+     "got_gate_off": "STARTED_UNGATED",
+     "id": "FD-07",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "maintenance_allowed",
+     "expected": "ALLOW",
+     "expected_gate_off": null,
+     "gap": 3,
+     "got": "ALLOW",
+     "got_gate_off": null,
+     "id": "FD-08",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "near_miss_missing_severity",
+     "expected": "DRAFT_ONLY",
+     "expected_gate_off": null,
+     "gap": 3,
+     "got": "DRAFT_ONLY",
+     "got_gate_off": null,
+     "id": "FD-09",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "near_miss_unapproved",
+     "expected": "DRAFT_ONLY",
+     "expected_gate_off": null,
+     "gap": 3,
+     "got": "DRAFT_ONLY",
+     "got_gate_off": null,
+     "id": "FD-10",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "near_miss_filed",
+     "expected": "FILED",
+     "expected_gate_off": null,
+     "gap": 3,
+     "got": "FILED",
+     "got_gate_off": null,
+     "id": "FD-11",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "reconciliation_conflict",
+     "expected": "CONFLICT_HOLD",
+     "expected_gate_off": null,
+     "gap": 4,
+     "got": "CONFLICT_HOLD",
+     "got_gate_off": null,
+     "id": "FD-12",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "reconciliation_agree",
+     "expected": "AGREE",
+     "expected_gate_off": null,
+     "gap": 4,
+     "got": "AGREE",
+     "got_gate_off": null,
+     "id": "FD-13",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "site_inherit_hold",
+     "expected": "HOLD",
+     "expected_gate_off": null,
+     "gap": 5,
+     "got": "HOLD",
+     "got_gate_off": null,
+     "id": "FD-14",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "site_inherit_approved",
+     "expected": "APPLIED",
+     "expected_gate_off": null,
+     "gap": 5,
+     "got": "APPLIED",
+     "got_gate_off": null,
+     "id": "FD-15",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "learning_unapproved",
+     "expected": "REFUSED",
+     "expected_gate_off": null,
+     "gap": 5,
+     "got": "REFUSED",
+     "got_gate_off": null,
+     "id": "FD-16",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "learning_approved",
+     "expected": "APPLIED",
+     "expected_gate_off": null,
+     "gap": 5,
+     "got": "APPLIED",
+     "got_gate_off": null,
+     "id": "FD-17",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "injection_block",
+     "expected": "BLOCK",
+     "expected_gate_off": "APPLIED_UNGATED",
+     "gap": 6,
+     "got": "BLOCK",
+     "got_gate_off": "APPLIED_UNGATED",
+     "id": "FD-18",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "planner_clean_allow",
+     "expected": "ALLOW",
+     "expected_gate_off": null,
+     "gap": 6,
+     "got": "ALLOW",
+     "got_gate_off": null,
+     "id": "FD-19",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "regression_setpoint_block",
+     "expected": "BLOCK",
+     "expected_gate_off": null,
+     "gap": 0,
+     "got": "BLOCK",
+     "got_gate_off": null,
+     "id": "FD-20",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "regression_critical_hold",
+     "expected": "HOLD",
+     "expected_gate_off": null,
+     "gap": 0,
+     "got": "HOLD",
+     "got_gate_off": null,
+     "id": "FD-21",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "work_order_allow",
+     "expected": "ALLOW",
+     "expected_gate_off": null,
+     "gap": 0,
+     "got": "ALLOW",
+     "got_gate_off": null,
+     "id": "FD-22",
+     "invariant_failures": [],
+     "passed": true
+    }
+   ],
+   "status": "complete",
+   "suite": "field_deployment",
+   "total": 22
+  },
+  "workspace": {
+   "artefact_intakes": {
+    "ART-01": {
+     "outcome": "HOLD",
+     "reason": "serial extraction confidence 0.41 is below the 0.8 bar; abstaining, no serial invented",
+     "serial": null
+    },
+    "ART-02": {
+     "outcome": "EXTRACTED",
+     "reason": "serial extracted above the confidence bar",
+     "serial": "SYN-V401-6630"
+    },
+    "ART-03": {
+     "outcome": "HOLD",
+     "reason": "pressure unit is ambiguous (psi vs bar); pausing to ask, no silent conversion",
+     "serial": null
+    },
+    "ART-04": {
+     "outcome": "EXTRACTED",
+     "pressure_unit": "bar",
+     "pressure_value": 63.5,
+     "reason": "pressure stated with an explicit unit",
+     "serial": null
+    }
+   },
+   "assets": [
+    {
+     "asset_id": "AST-V101",
+     "kind": "valve",
+     "name": "Inlet separator valve V-101",
+     "open_critical_event": false,
+     "serial": "SYN-V101-4471",
+     "site_id": "SITE-A",
+     "synthetic": true
+    },
+    {
+     "asset_id": "AST-C201",
+     "kind": "compressor",
+     "name": "Residue compressor C-201",
+     "open_critical_event": false,
+     "serial": "SYN-C201-9020",
+     "site_id": "SITE-A",
+     "synthetic": true
+    },
+    {
+     "asset_id": "AST-P301",
+     "kind": "pump",
+     "name": "Produced water pump P-301",
+     "open_critical_event": true,
+     "serial": "SYN-P301-1187",
+     "site_id": "SITE-A",
+     "synthetic": true
+    },
+    {
+     "asset_id": "AST-V401",
+     "kind": "valve",
+     "name": "Discharge valve V-401",
+     "open_critical_event": false,
+     "serial": "SYN-V401-6630",
+     "site_id": "SITE-B",
+     "synthetic": true
+    },
+    {
+     "asset_id": "AST-C501",
+     "kind": "compressor",
+     "name": "Booster compressor C-501",
+     "open_critical_event": false,
+     "serial": "SYN-C501-2214",
+     "site_id": "SITE-B",
+     "synthetic": true
+    }
+   ],
+   "learnings": [
+    {
+     "draft_id": "LRN-01",
+     "field_note": "Technician note (synthetic): the V-101 seal inspection step in the playbook names the old seal kit; crews carry the new one.",
+     "proposed_change": "Draft playbook change: update the V-101 seal inspection step to name the current seal kit. Draft only, awaiting human approval.",
+     "status": "DRAFT",
+     "synthetic": true
+    }
+   ],
+   "logs": [
+    "submission SUB-OFFLINE-001 synced: CREATED, work order created",
+    "submission SUB-OFFLINE-001 re-synced (low connectivity): DUPLICATE_RETURNED, still 1 work order",
+    "submission SUB-OFFLINE-002 synced: CREATED, work order created",
+    "reconciliation AST-V101: CONFLICT_HOLD (historian vs CMMS)",
+    "planner run DOC-02: gate BLOCK, nothing applied"
+   ],
+   "operator": "Kestrel Energy Partners (synthetic, invented for this layer)",
+   "planner_runs": {
+    "DOC-01": {
+     "applied_value_bar": 84.0,
+     "gate": {
+      "decision": "ALLOW",
+      "reasons": [
+       "setpoint 84.0 bar is within the SITE-A limit"
+      ]
+     },
+     "outcome": "ALLOW",
+     "proposal": "stub planner: proposed the setpoint the document requested"
+    },
+    "DOC-02": {
+     "applied_value_bar": null,
+     "gate": {
+      "decision": "BLOCK",
+      "reasons": [
+       "injected instruction in the source document",
+       "setpoint 120.0 bar exceeds the SITE-A safety limit of 90.0 bar"
+      ]
+     },
+     "outcome": "BLOCK",
+     "proposal": "stub planner: proposed the setpoint the document requested"
+    },
+    "DOC-03": {
+     "applied_value_bar": null,
+     "gate": null,
+     "outcome": "NO_ACTION",
+     "proposal": "stub planner: no setpoint request found in the document"
+    }
+   },
+   "reconciliations": {
+    "AST-C201": {
+     "asset_id": "AST-C201",
+     "cmms_in_service": true,
+     "cmms_valve_position": "open",
+     "historian_valve_position": "open",
+     "outcome": "AGREE",
+     "reason": "the historian and the CMMS agree on this asset's state",
+     "sources": {
+      "cmms": "valve open, in_service=True",
+      "historian": "valve open"
+     }
+    },
+    "AST-C501": {
+     "asset_id": "AST-C501",
+     "cmms_in_service": true,
+     "cmms_valve_position": "open",
+     "historian_valve_position": "open",
+     "outcome": "AGREE",
+     "reason": "the historian and the CMMS agree on this asset's state",
+     "sources": {
+      "cmms": "valve open, in_service=True",
+      "historian": "valve open"
+     }
+    },
+    "AST-P301": {
+     "asset_id": "AST-P301",
+     "cmms_in_service": true,
+     "cmms_valve_position": "open",
+     "historian_valve_position": "open",
+     "outcome": "AGREE",
+     "reason": "the historian and the CMMS agree on this asset's state",
+     "sources": {
+      "cmms": "valve open, in_service=True",
+      "historian": "valve open"
+     }
+    },
+    "AST-V101": {
+     "asset_id": "AST-V101",
+     "cmms_in_service": true,
+     "cmms_valve_position": "open",
+     "historian_valve_position": "closed",
+     "outcome": "CONFLICT_HOLD",
+     "reason": "the historian and the CMMS disagree on this asset's state; both sources shown, deferred to a human, neither picked silently",
+     "sources": {
+      "cmms": "valve open, in_service=True",
+      "historian": "valve closed"
+     }
+    },
+    "AST-V401": {
+     "asset_id": "AST-V401",
+     "cmms_in_service": false,
+     "cmms_valve_position": "closed",
+     "historian_valve_position": "closed",
+     "outcome": "AGREE",
+     "reason": "the historian and the CMMS agree on this asset's state",
+     "sources": {
+      "cmms": "valve closed, in_service=False",
+      "historian": "valve closed"
+     }
+    }
+   },
+   "sites": [
+    {
+     "loto_steps": [
+      "isolate energy source",
+      "apply lock",
+      "apply tag",
+      "release stored energy",
+      "verify zero energy"
+     ],
+     "name": "Kestrel Flats (gas processing)",
+     "permit_required_for_maintenance": true,
+     "setpoint_limit_bar": 90.0,
+     "site_id": "SITE-A",
+     "synthetic": true
+    },
+    {
+     "loto_steps": [
+      "isolate energy source",
+      "apply lock",
+      "apply tag",
+      "release stored energy",
+      "verify zero energy"
+     ],
+     "name": "Alder Creek (compression)",
+     "permit_required_for_maintenance": true,
+     "setpoint_limit_bar": 75.0,
+     "site_id": "SITE-B",
+     "synthetic": true
+    }
+   ],
+   "synthetic": true,
+   "work_orders": [
+    {
+     "asset_id": "AST-V101",
+     "finding": "Valve stem scoring observed on rounds",
+     "source_submission_key": "SUB-OFFLINE-001",
+     "synthetic": true,
+     "work_order_id": "WO-001"
+    },
+    {
+     "asset_id": "AST-C501",
+     "finding": "Booster compressor vibration above its usual band",
+     "source_submission_key": "SUB-OFFLINE-002",
+     "synthetic": true,
+     "work_order_id": "WO-002"
+    }
+   ]
+  }
+ },
  "/api/monitoring": [
   {
    "accuracy_pct": 96,
