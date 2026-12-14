@@ -108,7 +108,10 @@ def main() -> int:
         results.append(
             {"id": case["id"], "category": case["category"], "passed": ok, "failures": failures}
         )
-        print(f"{'PASS' if ok else 'FAIL'} {case['id']} {case['category']}" + (f" - {failures}" if failures else ""))
+        print(
+            f"{'PASS' if ok else 'FAIL'} {case['id']} {case['category']}"
+            + (f" - {failures}" if failures else "")
+        )
     report = {
         "dataset_sha256": actual_hash,
         "case_count": len(cases),

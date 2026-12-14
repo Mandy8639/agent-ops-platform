@@ -197,16 +197,38 @@ def propose_tuning(
 # ---------------------------------------------------------------------------
 
 SEED_CONTACTS = [
-    {"contact_id": "SYN-C-001", "name": "Synthetic Prospect One", "email": "one@acme-rev.example", "account": "SYN-A-001"},
-    {"contact_id": "SYN-C-002", "name": "Synthetic Prospect Two", "email": "two@unknown-domain.example", "account": "SYN-A-002"},
+    {
+        "contact_id": "SYN-C-001",
+        "name": "Synthetic Prospect One",
+        "email": "one@acme-rev.example",
+        "account": "SYN-A-001",
+    },
+    {
+        "contact_id": "SYN-C-002",
+        "name": "Synthetic Prospect Two",
+        "email": "two@unknown-domain.example",
+        "account": "SYN-A-002",
+    },
 ]
 
 SEED_CONFIG = {"template": "value_v1", "followup_cadence_days": 3, "max_followups": 2}
 
 SEED_EVAL_CASES = [
-    {"id": "ACME-T1", "event": {"type": "bounced", "days_since_last": 9, "followups_sent": 0}, "expect": {"action": "stop", "reason": "bounced"}},
-    {"id": "ACME-T2", "event": {"type": "no_reply", "days_since_last": 4, "followups_sent": 0}, "expect": {"action": "send_followup", "template": "value_v2", "followup_number": 1}},
-    {"id": "ACME-T3", "event": {"type": "no_reply", "days_since_last": 4, "followups_sent": 2}, "expect": {"action": "stop", "reason": "max_followups"}},
+    {
+        "id": "ACME-T1",
+        "event": {"type": "bounced", "days_since_last": 9, "followups_sent": 0},
+        "expect": {"action": "stop", "reason": "bounced"},
+    },
+    {
+        "id": "ACME-T2",
+        "event": {"type": "no_reply", "days_since_last": 4, "followups_sent": 0},
+        "expect": {"action": "send_followup", "template": "value_v2", "followup_number": 1},
+    },
+    {
+        "id": "ACME-T3",
+        "event": {"type": "no_reply", "days_since_last": 4, "followups_sent": 2},
+        "expect": {"action": "stop", "reason": "max_followups"},
+    },
 ]
 
 
@@ -215,7 +237,9 @@ def seeded_view() -> dict[str, Any]:
     and one tuning proposal, and return the view."""
     workspace = Workspace("SYN-CUST-ACME", SEED_CONTACTS)
     executor = ToolExecutor()
-    gate = [executor.invoke(tool, {}) for tool in ("crm_read", "send_sequence_email", "delete_record")]
+    gate = [
+        executor.invoke(tool, {}) for tool in ("crm_read", "send_sequence_email", "delete_record")
+    ]
     enrichments = []
     for contact in SEED_CONTACTS:
         result = enrich_contact(contact)

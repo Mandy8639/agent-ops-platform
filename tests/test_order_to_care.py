@@ -78,7 +78,9 @@ def test_auth_required_routes_to_prior_auth():
 
 def test_fanout_failure_is_isolated():
     book = FanoutBook()
-    report = book.deliver(parse_hl7_order(HL7), {"ehr": True, "billing": False, "payer_portal": True})
+    report = book.deliver(
+        parse_hl7_order(HL7), {"ehr": True, "billing": False, "payer_portal": True}
+    )
     assert report["overall"] == "PARTIAL"
     statuses = {r["target"]: r["status"] for r in report["receipts"]}
     assert statuses == {"ehr": "DELIVERED", "billing": "FAILED", "payer_portal": "DELIVERED"}
@@ -111,6 +113,15 @@ def test_diagnosis_names_first_unhealthy_layer():
 
 
 def test_diagnosis_healthy_rollout():
-    layers = [{"layer": n, "state": "ok", "evidence": "ok"} for n in
-              ["intake", "extraction", "payer_rules", "fanout_ehr", "fanout_billing", "fanout_portal"]]
+    layers = [
+        {"layer": n, "state": "ok", "evidence": "ok"}
+        for n in [
+            "intake",
+            "extraction",
+            "payer_rules",
+            "fanout_ehr",
+            "fanout_billing",
+            "fanout_portal",
+        ]
+    ]
     assert diagnose_rollout(layers)["verdict"] == "NO_FAULT_FOUND"

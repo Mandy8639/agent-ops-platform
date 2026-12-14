@@ -262,9 +262,7 @@ def generate_security_pack(security_config: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def evaluate_criteria(
-    criteria: list[dict[str, Any]], observed: dict[str, Any]
-) -> dict[str, Any]:
+def evaluate_criteria(criteria: list[dict[str, Any]], observed: dict[str, Any]) -> dict[str, Any]:
     """Evaluate pilot success criteria against observed metrics.
 
     Each criterion is {metric, comparator, threshold} with comparator
@@ -332,9 +330,7 @@ def generate_runbook(
     lines.append("")
     lines.append("## Steps")
     for step in manifest["steps"]:
-        lines.append(
-            f"- [{step['origin']}] {step['connector']}.{step['name']} - {step['hours']}h"
-        )
+        lines.append(f"- [{step['origin']}] {step['connector']}.{step['name']} - {step['hours']}h")
     lines.append("")
     lines.append("## Security posture")
     for control in security_pack["controls"]:
@@ -372,14 +368,38 @@ SEEDED_ACCOUNTS: list[dict[str, Any]] = [
             "account_id": "acct-alpha",
             "account_name": "Alpha Beverages (fictional)",
             "connectors": [
-                {"template_id": "crm_source", "config": {"base_url": "https://crm.example.test", "api_key_ref": "vault:crm", "object_map": "accounts,contacts"}, "custom_steps": []},
-                {"template_id": "warehouse_load", "config": {"warehouse": "snowflake-standin", "schema": "sena_delivery", "table": "consumer_signals"}, "custom_steps": []},
-                {"template_id": "bi_delivery", "config": {"workspace": "bi-standin", "dataset": "sena_signals"}, "custom_steps": []},
+                {
+                    "template_id": "crm_source",
+                    "config": {
+                        "base_url": "https://crm.example.test",
+                        "api_key_ref": "vault:crm",
+                        "object_map": "accounts,contacts",
+                    },
+                    "custom_steps": [],
+                },
+                {
+                    "template_id": "warehouse_load",
+                    "config": {
+                        "warehouse": "snowflake-standin",
+                        "schema": "sena_delivery",
+                        "table": "consumer_signals",
+                    },
+                    "custom_steps": [],
+                },
+                {
+                    "template_id": "bi_delivery",
+                    "config": {"workspace": "bi-standin", "dataset": "sena_signals"},
+                    "custom_steps": [],
+                },
             ],
             "source_rows": 1200,
             "dropped_rows": 0,
         },
-        "security_config": {"sso_saml": "Okta", "encryption_in_transit": "TLS 1.3", "audit_logging": "immutable audit log, 1y retention"},
+        "security_config": {
+            "sso_saml": "Okta",
+            "encryption_in_transit": "TLS 1.3",
+            "audit_logging": "immutable audit log, 1y retention",
+        },
         "criteria": [
             {"metric": "time_to_live_hours", "comparator": "<=", "threshold": 40},
             {"metric": "reuse_share", "comparator": ">=", "threshold": 0.8},
@@ -390,9 +410,29 @@ SEEDED_ACCOUNTS: list[dict[str, Any]] = [
             "account_id": "acct-beta",
             "account_name": "Beta Retail Group (fictional)",
             "connectors": [
-                {"template_id": "crm_source", "config": {"base_url": "https://crm.example.test", "api_key_ref": "vault:crm", "object_map": "stores,skus"}, "custom_steps": []},
-                {"template_id": "warehouse_load", "config": {"warehouse": "bigquery-standin", "schema": "sena_delivery", "table": "retail_signals"}, "custom_steps": ["legacy_table_adapter", "manual_backfill"]},
-                {"template_id": "bi_delivery", "config": {"workspace": "bi-standin", "dataset": "retail_signals"}, "custom_steps": []},
+                {
+                    "template_id": "crm_source",
+                    "config": {
+                        "base_url": "https://crm.example.test",
+                        "api_key_ref": "vault:crm",
+                        "object_map": "stores,skus",
+                    },
+                    "custom_steps": [],
+                },
+                {
+                    "template_id": "warehouse_load",
+                    "config": {
+                        "warehouse": "bigquery-standin",
+                        "schema": "sena_delivery",
+                        "table": "retail_signals",
+                    },
+                    "custom_steps": ["legacy_table_adapter", "manual_backfill"],
+                },
+                {
+                    "template_id": "bi_delivery",
+                    "config": {"workspace": "bi-standin", "dataset": "retail_signals"},
+                    "custom_steps": [],
+                },
             ],
             "source_rows": 800,
             "dropped_rows": 0,
@@ -407,8 +447,20 @@ SEEDED_ACCOUNTS: list[dict[str, Any]] = [
             "account_id": "acct-gamma",
             "account_name": "Gamma Foods (fictional)",
             "connectors": [
-                {"template_id": "crm_source", "config": {"base_url": "https://crm.example.test", "api_key_ref": "vault:crm", "object_map": "outlets"}, "custom_steps": []},
-                {"template_id": "warehouse_load", "config": {"warehouse": "snowflake-standin", "schema": "sena_delivery"}, "custom_steps": []},
+                {
+                    "template_id": "crm_source",
+                    "config": {
+                        "base_url": "https://crm.example.test",
+                        "api_key_ref": "vault:crm",
+                        "object_map": "outlets",
+                    },
+                    "custom_steps": [],
+                },
+                {
+                    "template_id": "warehouse_load",
+                    "config": {"warehouse": "snowflake-standin", "schema": "sena_delivery"},
+                    "custom_steps": [],
+                },
             ],
             "source_rows": 400,
             "dropped_rows": 0,

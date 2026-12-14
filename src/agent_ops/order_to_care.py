@@ -38,7 +38,6 @@ healthcare production experience, and not HIPAA evidence.
 from __future__ import annotations
 
 import hashlib
-import json
 from typing import Any
 
 # ---------------------------------------------------------------------------
@@ -129,7 +128,7 @@ def parse_fhir_order(resource: dict[str, Any]) -> dict[str, Any]:
     payer = ((resource.get("insurance") or [{}])[0]).get("display")
     if not payer:
         raise IntakeError("missing field insurance[0].display")
-    requester = ((resource.get("requester") or {}).get("display"))
+    requester = (resource.get("requester") or {}).get("display")
     if not requester:
         raise IntakeError("missing field requester.display")
     return {
@@ -211,9 +210,7 @@ class FanoutBook:
     def __init__(self) -> None:
         self._receipts: dict[tuple[str, str], dict[str, Any]] = {}
 
-    def deliver(
-        self, order: dict[str, Any], targets: dict[str, bool]
-    ) -> dict[str, Any]:
+    def deliver(self, order: dict[str, Any], targets: dict[str, bool]) -> dict[str, Any]:
         """Deliver an order to every target. ``targets`` maps target
         name to its current health. Returns the delivery report."""
         receipts: list[dict[str, Any]] = []
@@ -228,9 +225,9 @@ class FanoutBook:
                 "order_id": order["order_id"],
                 "target": name,
                 "status": "DELIVERED" if healthy else "FAILED",
-                "receipt_key": hashlib.sha256(
-                    f"{order['order_id']}:{name}".encode()
-                ).hexdigest()[:12],
+                "receipt_key": hashlib.sha256(f"{order['order_id']}:{name}".encode()).hexdigest()[
+                    :12
+                ],
                 "duplicate": False,
             }
             self._receipts[key] = receipt
@@ -263,12 +260,18 @@ ROLLOUT_LAYERS = [
 ]
 
 LAYER_CAUSES = {
-    "intake": "messages are arriving in a shape the intake does not accept; check the failing segment named in the rejection",
-    "extraction": "documents are being read but fields are not landing; check the extractor's confidence and citation coverage",
-    "payer_rules": "orders are queuing on payer rules; check for unconfigured payers (GAP_FLAG) or missing-info chases that never returned",
-    "fanout_ehr": "orders clear the payer but do not land in the EHR; check the EHR target's receipt failures",
-    "fanout_billing": "orders land clinically but not in billing; check the billing target's receipt failures",
-    "fanout_portal": "prior-auth submissions are not reaching the payer portal; check the portal target's receipt failures",
+    "intake": "messages are arriving in a shape the intake does not accept; "
+    "check the failing segment named in the rejection",
+    "extraction": "documents are being read but fields are not landing; "
+    "check the extractor's confidence and citation coverage",
+    "payer_rules": "orders are queuing on payer rules; "
+    "check for unconfigured payers (GAP_FLAG) or missing-info chases that never returned",
+    "fanout_ehr": "orders clear the payer but do not land in the EHR; "
+    "check the EHR target's receipt failures",
+    "fanout_billing": "orders land clinically but not in billing; "
+    "check the billing target's receipt failures",
+    "fanout_portal": "prior-auth submissions are not reaching the payer portal; "
+    "check the portal target's receipt failures",
 }
 
 
@@ -289,7 +292,8 @@ def diagnose_rollout(layers: list[dict[str, Any]]) -> dict[str, Any]:
                 "layer": name,
                 "state": "unmeasured",
                 "evidence": "no measurement reported for this layer",
-                "likely_cause": "the layer is not instrumented; add measurement before diagnosing further",
+                "likely_cause": "the layer is not instrumented; "
+                "add measurement before diagnosing further",
                 "healthy_before": healthy_before,
             }
         if entry["state"] == "ok":
@@ -359,14 +363,25 @@ def seeded_view() -> dict[str, Any]:
             else None
         )
         orders.append({"order": order, "rules": rules, "delivery": delivery})
-    gap_order = intake(SEED_HL7.replace("ORD-1001", "ORD-1003").replace("Payer A", "Payer Unconfigured"))
+    gap_order = intake(
+        SEED_HL7.replace("ORD-1001", "ORD-1003").replace("Payer A", "Payer Unconfigured")
+    )
     gap_rules = evaluate_payer_rules(gap_order, SEED_PAYERS.get(gap_order["payer"]))
     orders.append({"order": gap_order, "rules": gap_rules, "delivery": None})
     diagnosis = diagnose_rollout(
         [
             {"layer": "intake", "state": "ok", "evidence": "212 messages accepted today"},
-            {"layer": "extraction", "state": "ok", "evidence": "field accuracy on the frozen sample unchanged"},
-            {"layer": "payer_rules", "state": "stalled", "evidence": "38 orders queued over 4 hours, all GAP_FLAG for one unconfigured payer"},
+            {
+                "layer": "extraction",
+                "state": "ok",
+                "evidence": "field accuracy on the frozen sample unchanged",
+            },
+            {
+                "layer": "payer_rules",
+                "state": "stalled",
+                "evidence": "38 orders queued over 4 hours, "
+                "all GAP_FLAG for one unconfigured payer",
+            },
             {"layer": "fanout_ehr", "state": "ok", "evidence": "no failures recorded"},
             {"layer": "fanout_billing", "state": "ok", "evidence": "no failures recorded"},
             {"layer": "fanout_portal", "state": "ok", "evidence": "no submissions attempted"},

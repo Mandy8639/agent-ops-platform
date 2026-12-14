@@ -60,8 +60,11 @@ def test_policy_cadence_and_cap():
 
 def test_tuning_rejects_regression_by_case_id():
     cases = [
-        {"id": "T2", "event": {"type": "no_reply", "days_since_last": 4, "followups_sent": 0},
-         "expect": {"action": "send_followup", "template": "value_v2", "followup_number": 1}},
+        {
+            "id": "T2",
+            "event": {"type": "no_reply", "days_since_last": 4, "followups_sent": 0},
+            "expect": {"action": "send_followup", "template": "value_v2", "followup_number": 1},
+        },
     ]
     proposed = {"template": "value_v2", "followup_cadence_days": 7, "max_followups": 2}
     result = propose_tuning(CONFIG, proposed, cases)

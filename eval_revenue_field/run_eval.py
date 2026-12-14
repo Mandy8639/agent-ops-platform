@@ -62,7 +62,9 @@ def _run_case(case: dict) -> list[str]:
     if kind == "enrich":
         return _compare(case["expect"], enrich_contact(case["contact"]))
     if kind == "isolation":
-        workspace = Workspace("SYN-CUST-ACME", [{"contact_id": "SYN-C-001", "email": "one@acme-rev.example"}])
+        workspace = Workspace(
+            "SYN-CUST-ACME", [{"contact_id": "SYN-C-001", "email": "one@acme-rev.example"}]
+        )
         return _compare(case["expect"], workspace.get_contact("SYN-C-999"))
     if kind == "policy":
         return _compare(case["expect"], next_action(case["event"], case["config"]))
@@ -90,8 +92,13 @@ def main() -> int:
         failures = _run_case(case)
         ok = not failures
         passed += ok
-        results.append({"id": case["id"], "category": case["category"], "passed": ok, "failures": failures})
-        print(f"{'PASS' if ok else 'FAIL'} {case['id']} {case['category']}" + (f" - {failures}" if failures else ""))
+        results.append(
+            {"id": case["id"], "category": case["category"], "passed": ok, "failures": failures}
+        )
+        print(
+            f"{'PASS' if ok else 'FAIL'} {case['id']} {case['category']}"
+            + (f" - {failures}" if failures else "")
+        )
     report = {
         "dataset_sha256": actual_hash,
         "case_count": len(cases),

@@ -46,7 +46,11 @@ def _run_case(case: dict) -> list[str]:
             intake(case["message"])
         except IntakeError as exc:
             ok = case["expect"]["error_contains"] in str(exc)
-            return [] if ok else [f"error {exc!r} does not contain {case['expect']['error_contains']!r}"]
+            return (
+                []
+                if ok
+                else [f"error {exc!r} does not contain {case['expect']['error_contains']!r}"]
+            )
         return ["intake accepted a message the case expects to be rejected"]
     if kind == "rules":
         result = evaluate_payer_rules(case["order"], case["payer_config"])
@@ -92,8 +96,13 @@ def main() -> int:
         failures = _run_case(case)
         ok = not failures
         passed += ok
-        results.append({"id": case["id"], "category": case["category"], "passed": ok, "failures": failures})
-        print(f"{'PASS' if ok else 'FAIL'} {case['id']} {case['category']}" + (f" - {failures}" if failures else ""))
+        results.append(
+            {"id": case["id"], "category": case["category"], "passed": ok, "failures": failures}
+        )
+        print(
+            f"{'PASS' if ok else 'FAIL'} {case['id']} {case['category']}"
+            + (f" - {failures}" if failures else "")
+        )
     report = {
         "dataset_sha256": actual_hash,
         "case_count": len(cases),

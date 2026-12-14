@@ -17,14 +17,36 @@ from agent_ops.deployment import (
 )
 
 FULL = [
-    {"template_id": "crm_source", "config": {"base_url": "https://crm.example.test", "api_key_ref": "vault:crm", "object_map": "accounts"}, "custom_steps": []},
-    {"template_id": "warehouse_load", "config": {"warehouse": "wh", "schema": "s", "table": "t"}, "custom_steps": []},
-    {"template_id": "bi_delivery", "config": {"workspace": "ws", "dataset": "ds"}, "custom_steps": []},
+    {
+        "template_id": "crm_source",
+        "config": {
+            "base_url": "https://crm.example.test",
+            "api_key_ref": "vault:crm",
+            "object_map": "accounts",
+        },
+        "custom_steps": [],
+    },
+    {
+        "template_id": "warehouse_load",
+        "config": {"warehouse": "wh", "schema": "s", "table": "t"},
+        "custom_steps": [],
+    },
+    {
+        "template_id": "bi_delivery",
+        "config": {"workspace": "ws", "dataset": "ds"},
+        "custom_steps": [],
+    },
 ]
 
 
 def _spec(**overrides):
-    base = {"account_id": "acct-1", "account_name": "Test (fictional)", "connectors": FULL, "source_rows": 100, "dropped_rows": 0}
+    base = {
+        "account_id": "acct-1",
+        "account_name": "Test (fictional)",
+        "connectors": FULL,
+        "source_rows": 100,
+        "dropped_rows": 0,
+    }
     base.update(overrides)
     return DeploymentSpec(**base)
 
@@ -46,7 +68,15 @@ def test_custom_steps_lower_reuse_and_raise_ttl():
 
 
 def test_missing_config_blocks_and_names_the_gap():
-    connectors = [FULL[0], {"template_id": "warehouse_load", "config": {"warehouse": "wh", "schema": "s"}, "custom_steps": []}, FULL[2]]
+    connectors = [
+        FULL[0],
+        {
+            "template_id": "warehouse_load",
+            "config": {"warehouse": "wh", "schema": "s"},
+            "custom_steps": [],
+        },
+        FULL[2],
+    ]
     manifest = run_deployment(_spec(connectors=connectors))
     assert manifest["status"] == "BLOCKED"
     assert manifest["missing_config"] == ["warehouse_load:table"]
@@ -82,10 +112,19 @@ def test_security_pack_flags_gaps_never_invents():
 
 
 def test_security_pack_complete():
-    config = {control: "set" for control in [
-        "sso_saml", "mfa_enforced", "encryption_at_rest", "encryption_in_transit",
-        "audit_logging", "data_residency", "ip_allowlist", "soc2_report",
-    ]}
+    config = {
+        control: "set"
+        for control in [
+            "sso_saml",
+            "mfa_enforced",
+            "encryption_at_rest",
+            "encryption_in_transit",
+            "audit_logging",
+            "data_residency",
+            "ip_allowlist",
+            "soc2_report",
+        ]
+    }
     pack = generate_security_pack(config)
     assert pack["gaps"] == []
     assert pack["configured"] == 8
@@ -108,9 +147,17 @@ def test_criteria_missing_metric_is_no_go():
 def test_runbook_contains_sections_and_gap_lines():
     manifest = run_deployment(_spec())
     pack = generate_security_pack({"sso_saml": "Okta"})
-    criteria = evaluate_criteria([{"metric": "ttl", "comparator": "<=", "threshold": 40}], {"ttl": 26})
+    criteria = evaluate_criteria(
+        [{"metric": "ttl", "comparator": "<=", "threshold": 40}], {"ttl": 26}
+    )
     text = generate_runbook(manifest, pack, criteria)
-    for header in ["## Deployment summary", "## Steps", "## Security posture", "## Pilot criteria", "## Operations"]:
+    for header in [
+        "## Deployment summary",
+        "## Steps",
+        "## Security posture",
+        "## Pilot criteria",
+        "## Operations",
+    ]:
         assert header in text
     assert "mfa_enforced: GAP" in text
     assert "Overall: GO" in text
