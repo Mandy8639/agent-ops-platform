@@ -59,6 +59,9 @@ jobs:
       - name: Frozen eval - field deployment (eval_field_deployment/)
         run: python eval_field_deployment/run_eval.py
 
+      - name: Frozen eval — prompt workbench (eval_prompt_workbench/)
+        run: python eval_prompt_workbench/run_eval.py
+
       # EXCLUDED FROM CI — eval_allam/ (ALLaM cell): this suite
       # scores a live ALLaM-7B-Instruct endpoint served with vLLM
       # on Modal GPU infrastructure. A GitHub-hosted runner has no

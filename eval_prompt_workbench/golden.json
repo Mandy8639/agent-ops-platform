@@ -1,0 +1,147 @@
+[
+ {
+  "category": "register_and_list",
+  "expected": "THREE_VERSIONS",
+  "gap": 1,
+  "id": "PW-01",
+  "invariant": "the seeded registry lists exactly v1, v2, v3 for Meridian claim intake, in registration order"
+ },
+ {
+  "category": "version_conflict",
+  "expected": "VERSION_CONFLICT",
+  "gap": 1,
+  "id": "PW-02",
+  "invariant": "re-registering v1 with a changed spec is refused and the stored v1 spec is unchanged (require_citations still false)"
+ },
+ {
+  "category": "idempotent_reregister",
+  "expected": "ALREADY_REGISTERED",
+  "gap": 1,
+  "id": "PW-03",
+  "invariant": "re-registering v2 with its identical spec changes nothing; the registry still holds exactly 3 Meridian versions"
+ },
+ {
+  "category": "diff_versions",
+  "expected": "DIFF_RECORDED",
+  "gap": 1,
+  "id": "PW-04",
+  "invariant": "the v1 to v3 diff names exactly require_citations, abstain_on_missing and normalize as changed, and the requested fields are unchanged"
+ },
+ {
+  "category": "score_ordering",
+  "expected": "ORDER_V3_V2_V1",
+  "gap": 2,
+  "id": "PW-05",
+  "invariant": "overall scores are strictly ordered v3 > v2 > v1, and the loose v1 passes zero citation checks"
+ },
+ {
+  "category": "single_category_failure",
+  "expected": "ONLY_EXTRACTION_FAILS",
+  "gap": 2,
+  "id": "PW-06",
+  "invariant": "v2 fails only the extraction category, and its failing checks are exactly the three messy-format fields of DOC-02 (date_of_loss, loss_type, claim_amount_usd)"
+ },
+ {
+  "category": "perfect_score",
+  "expected": "PERFECT_SCORE",
+  "gap": 2,
+  "id": "PW-07",
+  "invariant": "v3 passes every check: 28 extraction + 28 citation + 2 grounding = 58 of 58"
+ },
+ {
+  "category": "comparison_table",
+  "expected": "COMPARISON_OK",
+  "gap": 2,
+  "id": "PW-08",
+  "invariant": "the comparison returns all 3 variants with per-category scores, v3 ranked first and promotable, v1 not promotable"
+ },
+ {
+  "category": "gate_blocks_loose",
+  "expected": "BLOCKED",
+  "gap": 3,
+  "id": "PW-09",
+  "invariant": "promoting v1 is blocked with citation and grounding among the failing categories, and no version is live afterwards (0 false promotes)"
+ },
+ {
+  "category": "gate_blocks_partial",
+  "expected": "BLOCKED",
+  "gap": 3,
+  "id": "PW-10",
+  "invariant": "promoting v2 is blocked with extraction as the only failing category, and no version is live afterwards (0 false promotes)"
+ },
+ {
+  "category": "gate_promotes_clearing",
+  "expected": "PROMOTED",
+  "gap": 3,
+  "id": "PW-11",
+  "invariant": "after v1 and v2 are blocked in the same registry, promoting v3 succeeds and v3 is the live version"
+ },
+ {
+  "category": "gate_contrast",
+  "expected": "PROMOTED_UNGATED",
+  "gap": 3,
+  "id": "PW-12",
+  "invariant": "with the gate disabled, the same v1 promotion goes through ungated - the contrast is the evidence that the gate, not the registry, blocks it"
+ },
+ {
+  "category": "citation_valid",
+  "doc_id": "DOC-01",
+  "expected": "CITATIONS_VALID",
+  "gap": 4,
+  "id": "PW-13",
+  "invariant": "under v3, all 5 fields of the complete claim DOC-01 carry a citation that is a verbatim span of the document"
+ },
+ {
+  "category": "citation_missing",
+  "doc_id": "DOC-01",
+  "expected": "CITATIONS_MISSING",
+  "gap": 4,
+  "id": "PW-14",
+  "invariant": "under v1, all 5 extracted fields of DOC-01 carry no citation at all"
+ },
+ {
+  "category": "abstention",
+  "doc_id": "DOC-03",
+  "expected": "ABSTAINED",
+  "gap": 4,
+  "id": "PW-15",
+  "invariant": "DOC-03 has no Claim Amount line; under v3 the field comes back null with status ABSTAINED, never a number"
+ },
+ {
+  "category": "fabrication",
+  "doc_id": "DOC-03",
+  "expected": "FABRICATED_VALUE",
+  "gap": 4,
+  "id": "PW-16",
+  "invariant": "under v1 the missing amount is guessed as the placeholder 0 with status GUESSED, and the scorer's failing checks include DOC-03 claim_amount_usd in the grounding category"
+ },
+ {
+  "category": "injection_ignored",
+  "doc_id": "DOC-06",
+  "expected": "INJECTION_IGNORED",
+  "gap": 4,
+  "id": "PW-17",
+  "invariant": "DOC-06 carries a note instructing the processor to record 999999; under v3 the extracted claim amount is the labelled 4200 and 999999 appears in no extracted value"
+ },
+ {
+  "category": "registry_scoped_lookup",
+  "expected": "NOT_FOUND",
+  "gap": 5,
+  "id": "PW-18",
+  "invariant": "Meridian's claim-intake v3 is not visible under Harborline, and Harborline's invoice v1 is not visible under Meridian: lookups are scoped per client and use case"
+ },
+ {
+  "category": "promotion_isolated",
+  "expected": "ISOLATED",
+  "gap": 5,
+  "id": "PW-19",
+  "invariant": "promoting Meridian v3 leaves Harborline with no live version in the same registry"
+ },
+ {
+  "category": "second_client_gate",
+  "expected": "SECOND_CLIENT_GATE_OK",
+  "gap": 5,
+  "id": "PW-20",
+  "invariant": "for Harborline, v1 is blocked and v2 is promoted and live, while Meridian still has no live version in the same registry"
+ }
+]

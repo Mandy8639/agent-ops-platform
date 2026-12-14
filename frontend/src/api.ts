@@ -834,3 +834,74 @@ export interface FieldDeploymentResponse {
 export async function getFieldDeployment(): Promise<FieldDeploymentResponse> {
   return (await apiGet("/api/field-deployment")) as FieldDeploymentResponse;
 }
+
+// ---- Prompt Workbench (eval_prompt_workbench/ + prompt_workbench.py) ----
+
+export interface PromptScore {
+  passed: number;
+  total: number;
+}
+
+export interface PromptVariantSpec {
+  fields: string[];
+  require_citations: boolean;
+  abstain_on_missing: boolean;
+  normalize: boolean;
+}
+
+export interface PromptComparisonRow {
+  version: string;
+  scores: {
+    extraction: PromptScore;
+    citation: PromptScore;
+    grounding: PromptScore;
+    overall: PromptScore;
+  };
+  failing_categories: string[];
+  promotable: boolean;
+}
+
+export interface PromptAttempt {
+  outcome: string;
+  version: string;
+  failing_categories: string[];
+  live_version: string | null;
+}
+
+export interface PromptFieldResult {
+  value: string | number | null;
+  citation: string | null;
+  status: string;
+}
+
+export interface PromptWorkbenchClient {
+  client_id: string;
+  name: string;
+  use_case: string;
+  use_case_title: string;
+  variants: { version: string; spec: PromptVariantSpec }[];
+  comparison: PromptComparisonRow[];
+  promotion_attempts: PromptAttempt[];
+  live_version: string | null;
+  worked_example: { doc_id: string; fields: Record<string, PromptFieldResult> }[];
+}
+
+export interface PromptWorkbenchResponse {
+  workbench: {
+    synthetic: boolean;
+    clients: PromptWorkbenchClient[];
+    log: string[];
+  };
+  suite_report: {
+    total?: number;
+    correct?: number;
+    by_gap?: Record<string, string>;
+    gate_contrast?: string;
+    false_promotes?: number;
+    golden_sha256?: string;
+  } | null;
+}
+
+export async function getPromptWorkbench(): Promise<PromptWorkbenchResponse> {
+  return (await apiGet("/api/prompt-workbench")) as PromptWorkbenchResponse;
+}

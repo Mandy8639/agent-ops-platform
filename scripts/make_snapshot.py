@@ -44,6 +44,7 @@ LIST_PATHS = [
     "/api/order-to-care",
     "/api/revenue-field",
     "/api/field-deployment",
+    "/api/prompt-workbench",
 ]
 
 

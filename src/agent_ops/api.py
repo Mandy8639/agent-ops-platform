@@ -109,6 +109,23 @@ Field Deployment layer (Interface FDE extension):
   ``eval_field_deployment/report.json``. Every record is
   synthetic; nothing here is a real site, historian or CMMS.
 
+Prompt Workbench (Lazarus AI FDE extension):
+
+- ``GET /api/prompt-workbench`` — the Prompt Workbench: the two
+  seeded fictional clients (an insurer's claim intake, a freight
+  company's vendor invoices), each with its per-client prompt
+  registry (versioned variants), the frozen-eval score of every
+  variant per category (extraction / citation / grounding), the
+  side-by-side comparison, the promotion attempts through the
+  gate (blocked variants named with their failing categories),
+  the live version per client, and the worked example — the
+  client's documents extracted under its live variant, every
+  field with its verbatim source citation — plus the frozen
+  prompt-workbench suite report read from
+  ``eval_prompt_workbench/report.json``. Every client, document
+  and value is synthetic; the extractor is a deterministic
+  stand-in for a prompt run, not an LLM.
+
 The dashboard (``frontend/dist``) is served at ``/`` when built.
 
 Run: ``uvicorn agent_ops.api:app --reload`` (from the repo root, after
@@ -143,6 +160,7 @@ from agent_ops.inventory import (
     REQUESTER_BY_ID,
 )
 from agent_ops.field_deployment import seed_workspace as field_seed_workspace
+from agent_ops.prompt_workbench import seeded_view as prompt_workbench_seeded_view
 from agent_ops.proto_sprint import seeded_sprint
 from agent_ops.deployment import seeded_view as deployment_seeded_view
 from agent_ops.order_to_care import seeded_view as order_to_care_seeded_view
@@ -789,6 +807,24 @@ def order_to_care() -> dict:
     return {
         "pack": order_to_care_seeded_view(),
         "suite_report": _eval_report("eval_order_to_care"),
+    }
+
+
+@app.get("/api/prompt-workbench")
+def prompt_workbench() -> dict:
+    """The Prompt Workbench: both fictional clients with their
+    prompt registries (versioned variants and specs), every
+    variant's frozen-eval scores per category, the comparison,
+    the promotion attempts through the gate, the live version per
+    client, and the worked example (each client's documents
+    extracted under its live variant, fields with verbatim source
+    citations) — plus the frozen prompt-workbench suite report
+    from ``eval_prompt_workbench/report.json``. All clients,
+    documents and values are synthetic; the extractor is a
+    deterministic stand-in for a prompt run, not an LLM."""
+    return {
+        "workbench": prompt_workbench_seeded_view(),
+        "suite_report": _eval_report("eval_prompt_workbench"),
     }
 
 

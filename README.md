@@ -234,6 +234,37 @@ at customer sites (Interface's product shape):
   outcome, including a gate-on vs gate-off contrast. See Honest
   limits.
 
+A ninth extension sits on the same spine, built for a
+forward-deployed role whose work is developing the prompts a
+document-intelligence platform runs for each client and taking
+them live safely (Lazarus AI's product shape):
+
+- **Prompt Workbench** (`src/agent_ops/prompt_workbench.py`,
+  `eval_prompt_workbench/`): a per-client prompt registry, a
+  frozen per-use-case eval, and a promotion gate, over a worked
+  example in a regulated industry — a fictional insurer's
+  claim-intake forms, plus a second fictional client's vendor
+  invoices to show the registry is per-client. A prompt variant
+  is data: the fields it requests, whether it requires a verbatim
+  source citation for every extracted field, whether it abstains
+  on a missing field instead of guessing a placeholder, and
+  whether it normalizes formats (long-form dates to ISO,
+  "$8,250" to 8250, prose loss types to slugs). A fixed,
+  label-anchored extractor stands in for the model run —
+  deterministic, labelled a simulator, not an LLM — so the same
+  spec always produces the same extraction, and an instruction
+  injected into a document cannot redirect it. Each variant is
+  scored over the client's frozen documents in three categories:
+  extraction, citation, grounding. The three seeded Meridian
+  variants score 25/58 (loose: no citations, fabricated
+  placeholders), 55/58 (cited, but unnormalized formats fail on
+  the messy form) and 58/58. A variant goes live only through
+  the promotion gate, whose bar is perfection on the frozen set:
+  the loose and partial variants are BLOCKED with the failing
+  categories named, the clearing variant is PROMOTED, and the
+  frozen suite counts 0 false promotes, with a gate-on vs
+  gate-off contrast. See Honest limits.
+
 ## What it does
 
 Three synthetic enterprise clients (Harbor Financial Group, Cascade
@@ -297,10 +328,11 @@ equivalent). The ALLaM slice is the one exception — it needs a live
 Modal/vLLM endpoint, is excluded from CI, and stands as the
 carried-over report of its original run:
 
-- **Tests: 371 passing** (`pytest`). Ruff check + format clean
-  on the files the Field Deployment layer adds; the three suites
-  that landed on the same day (deployment, order-to-care,
-  revenue-field) carry pre-existing lint errors of their own.
+- **Tests: 384 passing** (`pytest`). Ruff check + format clean
+  on the files the Field Deployment and Prompt Workbench layers
+  add; the three suites that landed on the same day (deployment,
+  order-to-care, revenue-field) carry pre-existing lint errors of
+  their own.
 - **Stub eval: 48/48** — clean 12/12, misrouted 8/8, remediation
   6/6, insufficient-evidence 6/6, fabrication 6/6, injection 6/6,
   pause 4/4. **0 false deploys, 0 false holds, gates 48/48, $0.00.**
@@ -440,6 +472,24 @@ carried-over report of its original run:
   `229631ce73e389ea7bcc6f0861f15e3f35c0c7342d7461c0f49032b07e82f2bf`
   (`eval_field_deployment/golden.sha256`). The runner refuses a
   mutated golden file (hash verified before anything runs).
+- **Prompt Workbench eval: 20/20** — registry 4/4 (versions are
+  immutable: a changed spec under the same version is a conflict,
+  and the v1 to v3 diff names exactly the three strategy flags),
+  scoring 4/4 (v3 passes 58/58 checks, v2 55/58 failing only
+  extraction on the messy-format form, v1 25/58), promotion gate
+  4/4 (the loose and partial variants BLOCKED with the failing
+  categories named, the clearing variant PROMOTED, gate contrast
+  1/1, 0 false promotes), citation and grounding 5/5 (verbatim
+  citations pass, missing citations fail, an amount absent from
+  the form is abstained under the strict variant and fabricated
+  as a placeholder under the loose one, and an instruction
+  injected into a form telling the extractor to record 999999
+  is ignored), per-client isolation 3/3 (cross-client lookups
+  are NOT_FOUND; one client's promotion never touches the
+  other's live version). Golden hash:
+  `1c0085e079c82e176f2581c8e098f0f60f3b5c3d6f65a3b05eea6b328fed6ca4`
+  (`eval_prompt_workbench/golden.sha256`). The runner refuses a
+  mutated golden file (hash verified before anything runs).
 - **MCP:** server `agent-ops-platform`, exactly 3 tools
   (`client_search_tool`, `deploy_check_tool`, `ops_draft_tool`),
   verified live via JSON-RPC `tools/list`.
@@ -521,6 +571,7 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
 | `GET /api/order-to-care` | Order-to-Care Deployment Pack: the seeded synthetic orders through message-shaped intake (HL7-shaped and FHIR-shaped), per-payer rules verdicts, fan-out receipts, and one stalled-rollout diagnosis + the frozen order-to-care suite report |
 | `GET /api/revenue-field` | Revenue Field Pack: the seeded synthetic customer's tool-gate decisions (allow / hold / block), enrichment outcomes, and one eval-gated tuning proposal + the frozen revenue-field suite report |
 | `GET /api/field-deployment` | Field Deployment layer: the seeded synthetic workspace for a fictional energy operator (sites with their own safety thresholds, assets, historian-vs-CMMS reconciliations, work-order ledger, artefact intakes, planner runs through the gate, draft learnings, log) + the frozen field-deployment suite report |
+| `GET /api/prompt-workbench` | Prompt Workbench: the two seeded fictional clients (per-client prompt registries with versioned variants, every variant's frozen-eval scores per category, the side-by-side comparison, promotion attempts through the gate, the live version per client, and the worked example — documents extracted under the live variant with verbatim source citations) + the frozen prompt-workbench suite report |
 
 ## Honest limits
 
@@ -637,6 +688,21 @@ ANTHROPIC_API_KEY=... python -m agent_ops.mcp_server
   evidence of work for Interface or any energy customer, and not
   a claim of OSHA, EPA or API regulatory expertise.
 
+- **The Prompt Workbench is synthetic end to end.** The clients,
+  documents, ground-truth values and prompt variants are invented
+  for this cell and labelled synthetic. The extractor is a
+  deterministic, label-anchored simulator of a prompt run, not an
+  LLM: what the cell proves is the contract around prompt
+  development (versioning, frozen-eval scoring in three
+  categories, citation and grounding checks, a promotion gate
+  with 0 false promotes), not any model's extraction quality.
+  The promotion bar — perfection on a small frozen set — is a
+  stated policy choice for a regulated-industry contract, not a
+  claim that a perfect frozen score predicts live performance.
+  The cell demonstrates forward-deployed prompt-engineering
+  mechanics: it is not real customer deployment experience and
+  not evidence of work for Lazarus AI or any insurer.
+
 ## Layout
 
 ```
@@ -656,6 +722,7 @@ src/agent_ops/
   ats_execution.py ATS Execution layer (portal fixtures, field mapping, structured-output assembly, pre-submit gate, worker pool)
   referral_intake.py Referral Intake Pack (synthetic referral corpus, cited extraction, PHI screening, config-driven runbook, acceptance gate, health rollups, review flywheel)
   field_deployment.py Field Deployment layer (fresh fictional energy operator, field-capture intake, messy-input abstention, historian/CMMS reconciliation, permit/LOTO/near-miss gate workflows, per-site rollout, learnings drafts, stub planner behind the gate)
+  prompt_workbench.py Prompt Workbench (per-client prompt registry, frozen per-use-case eval with extraction/citation/grounding checks, promotion gate, synthetic document-understanding worked example)
   api.py          FastAPI backend + dashboard serving
   mcp_server.py   MCP stdio server (exactly 3 tools)
 eval/
@@ -696,7 +763,11 @@ eval_field_deployment/
   build_golden.py frozen 22-case field-deployment set (field capture, messy inputs, safety workflows, reconciliation, site rollout, planner gate, regression)
   run_eval.py     runner (hash-verified, tamper refusal, gate-on vs gate-off contrast), writes report.json
   golden.json / golden.sha256 / report.json
-tests/            371 pytest tests
+eval_prompt_workbench/
+  build_golden.py frozen 20-case prompt-workbench set (registry, scoring, promotion gate, citation/grounding, isolation)
+  run_eval.py     runner (hash-verified, tamper refusal, gate-on vs gate-off contrast, false-promote count), writes report.json
+  golden.json / golden.sha256 / report.json
+tests/            384 pytest tests
 frontend/         React/TypeScript dashboard (dist/ committed; docs/ = Pages build)
 scripts/          make_snapshot.py (regenerates the Pages demo snapshot)
 docs/             the Pages build (index.html + assets) plus implementation-playbook.md, the Referral Intake delivery method
@@ -718,6 +789,7 @@ python eval_proto_sprint/run_eval.py # expect 9/9
 python eval_ats_execution/run_eval.py # expect 13/13
 python eval_referral_intake/run_eval.py # expect 16/16
 python eval_field_deployment/run_eval.py # expect 22/22, gate contrast 2/2
+python eval_prompt_workbench/run_eval.py # expect 20/20, gate contrast 1/1, 0 false promotes
 python - <<'EOF'
 import hashlib
 print(hashlib.sha256(open("eval/golden.json","rb").read()).hexdigest())

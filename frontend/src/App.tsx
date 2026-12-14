@@ -10,6 +10,7 @@ import {
   getOrderToCare,
   getRevenueField,
   getFieldDeployment,
+  getPromptWorkbench,
   getProtoSprint,
   getReferralIntake,
   getRlTasks,
@@ -32,6 +33,7 @@ import {
   type OrderToCareResponse,
   type RevenueFieldResponse,
   type FieldDeploymentResponse,
+  type PromptWorkbenchResponse,
   type CaseSummary,
   type ClientSummary,
   type EngagementDetail,
@@ -59,7 +61,8 @@ type Tab =
   | "deployments"
   | "ordertocare"
   | "revenuefield"
-  | "field";
+  | "field"
+  | "prompts";
 
 function sar(amount: number): string {
   return `SAR ${amount.toLocaleString("en-US")}`;
@@ -112,6 +115,7 @@ export default function App() {
   const [orderToCare, setOrderToCare] = useState<OrderToCareResponse | null>(null);
   const [revenueField, setRevenueField] = useState<RevenueFieldResponse | null>(null);
   const [fieldDeployment, setFieldDeployment] = useState<FieldDeploymentResponse | null>(null);
+  const [promptWorkbench, setPromptWorkbench] = useState<PromptWorkbenchResponse | null>(null);
   const [error, setError] = useState<string>("");
   const [notice, setNotice] = useState<string>("");
 
@@ -123,7 +127,8 @@ export default function App() {
 
   const refresh = useCallback(async () => {
     try {
-      const [c, a, cs, m, e, au, eng, al, rl, sb, ps, ax, ri, dp, oc, rf, fd] = await Promise.all([
+      const [c, a, cs, m, e, au, eng, al, rl, sb, ps, ax, ri, dp, oc, rf, fd, pw] =
+        await Promise.all([
         listClients(),
         listAgents(),
         listCases(),
@@ -141,6 +146,7 @@ export default function App() {
         getOrderToCare(),
         getRevenueField(),
         getFieldDeployment(),
+        getPromptWorkbench(),
       ]);
       setClients(c);
       setAgents(a);
@@ -159,6 +165,7 @@ export default function App() {
       setOrderToCare(oc);
       setRevenueField(rf);
       setFieldDeployment(fd);
+      setPromptWorkbench(pw);
       setError("");
       if (isSnapshotMode()) {
         setNotice(
@@ -304,6 +311,7 @@ export default function App() {
             ["ordertocare", "Order-to-Care"],
             ["revenuefield", "Revenue Field"],
             ["field", "Field Deployment"],
+            ["prompts", "Prompt Workbench"],
           ] as [Tab, string][]
         ).map(([key, label]) => (
           <button
@@ -1928,6 +1936,147 @@ export default function App() {
             </>
           ) : (
             <p>The Field Deployment record is not available in this checkout yet.</p>
+          )}
+        </section>
+      )}
+
+      {tab === "prompts" && (
+        <section>
+          <h2>Prompt Workbench — developing a client&apos;s prompts behind a frozen eval</h2>
+          <p className="muted">
+            The centrepiece of forward deployed work on a document-intelligence platform:
+            developing optimal prompts with each client. Prompt variants are versioned in a
+            per-client registry (a version is immutable — a changed spec under the same
+            version is a conflict). A fixed, label-anchored extractor stands in for the
+            model run — a deterministic simulator, not an LLM — so a variant spec (require
+            verbatim source citations, abstain instead of guessing, normalize formats)
+            always produces the same extraction. Every variant is scored over the
+            client&apos;s frozen document set in three categories: extraction (value equals
+            the ground truth), citation (every extracted value carries a verbatim span of
+            the source), grounding (an absent field comes back null, never fabricated). A
+            variant goes live only through the promotion gate, and the bar is perfection
+            on the frozen set — every category at 1.0. Everything here is synthetic: the
+            insurer, the freight company, and every document and value are invented.
+          </p>
+          {promptWorkbench ? (
+            <>
+              <p>
+                {promptWorkbench.suite_report
+                  ? `Frozen prompt-workbench suite ${promptWorkbench.suite_report.correct}/${promptWorkbench.suite_report.total} cases · false promotes ${promptWorkbench.suite_report.false_promotes ?? "?"} · gate contrast ${promptWorkbench.suite_report.gate_contrast ?? "?"}`
+                  : "Frozen suite report not available."}
+              </p>
+              {promptWorkbench.workbench.clients.map((client) => {
+                const scoreByVersion = Object.fromEntries(
+                  client.comparison.map((row) => [row.version, row]),
+                );
+                return (
+                  <div key={client.client_id}>
+                    <h3>
+                      {client.name} — {client.use_case_title} · live version:{" "}
+                      {client.live_version ?? "none"}
+                    </h3>
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Variant</th>
+                          <th>Citations required</th>
+                          <th>Abstains on missing</th>
+                          <th>Normalizes formats</th>
+                          <th>Extraction</th>
+                          <th>Citation</th>
+                          <th>Grounding</th>
+                          <th>Overall</th>
+                          <th>Gate</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {client.variants.map((variant) => {
+                          const row = scoreByVersion[variant.version];
+                          return (
+                            <tr key={variant.version}>
+                              <td>{variant.version}</td>
+                              <td>{variant.spec.require_citations ? "yes" : "no"}</td>
+                              <td>{variant.spec.abstain_on_missing ? "yes" : "no"}</td>
+                              <td>{variant.spec.normalize ? "yes" : "no"}</td>
+                              <td>
+                                {row
+                                  ? `${row.scores.extraction.passed}/${row.scores.extraction.total}`
+                                  : "—"}
+                              </td>
+                              <td>
+                                {row
+                                  ? `${row.scores.citation.passed}/${row.scores.citation.total}`
+                                  : "—"}
+                              </td>
+                              <td>
+                                {row
+                                  ? `${row.scores.grounding.passed}/${row.scores.grounding.total}`
+                                  : "—"}
+                              </td>
+                              <td>
+                                {row
+                                  ? `${row.scores.overall.passed}/${row.scores.overall.total}`
+                                  : "—"}
+                              </td>
+                              <td>
+                                {row
+                                  ? row.promotable
+                                    ? "clears the bar"
+                                    : `blocked: ${row.failing_categories.join(", ")}`
+                                  : "—"}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                    <p>
+                      Promotion attempts:{" "}
+                      {client.promotion_attempts.map((attempt) => (
+                        <span key={attempt.version}>
+                          {attempt.version} → <strong>{attempt.outcome}</strong>
+                          {attempt.failing_categories.length
+                            ? ` (failing: ${attempt.failing_categories.join(", ")})`
+                            : ""}{" "}
+                          ·{" "}
+                        </span>
+                      ))}
+                    </p>
+                    <h4>Worked example — documents under the live variant</h4>
+                    {client.worked_example.map((doc) => (
+                      <table key={doc.doc_id}>
+                        <thead>
+                          <tr>
+                            <th>{doc.doc_id}</th>
+                            <th>Value</th>
+                            <th>Source citation</th>
+                            <th>Status</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {Object.entries(doc.fields).map(([field, result]) => (
+                            <tr key={field}>
+                              <td>{field}</td>
+                              <td>{result.value === null ? "—" : String(result.value)}</td>
+                              <td>{result.citation ?? "—"}</td>
+                              <td>{result.status}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    ))}
+                  </div>
+                );
+              })}
+              <h3>Seeded run log</h3>
+              <ul>
+                {promptWorkbench.workbench.log.map((line, index) => (
+                  <li key={index}>{line}</li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="muted">Loading the prompt workbench…</p>
           )}
         </section>
       )}

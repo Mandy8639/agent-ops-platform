@@ -18862,6 +18862,806 @@
    "status": "complete"
   }
  },
+ "/api/prompt-workbench": {
+  "suite_report": {
+   "by_gap": {
+    "1": "4/4",
+    "2": "4/4",
+    "3": "4/4",
+    "4": "5/5",
+    "5": "3/3"
+   },
+   "correct": 20,
+   "false_promotes": 0,
+   "gate_contrast": "1/1",
+   "golden_sha256": "1c0085e079c82e176f2581c8e098f0f60f3b5c3d6f65a3b05eea6b328fed6ca4",
+   "results": [
+    {
+     "category": "register_and_list",
+     "expected": "THREE_VERSIONS",
+     "gap": 1,
+     "got": "THREE_VERSIONS",
+     "id": "PW-01",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "version_conflict",
+     "expected": "VERSION_CONFLICT",
+     "gap": 1,
+     "got": "VERSION_CONFLICT",
+     "id": "PW-02",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "idempotent_reregister",
+     "expected": "ALREADY_REGISTERED",
+     "gap": 1,
+     "got": "ALREADY_REGISTERED",
+     "id": "PW-03",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "diff_versions",
+     "expected": "DIFF_RECORDED",
+     "gap": 1,
+     "got": "DIFF_RECORDED",
+     "id": "PW-04",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "score_ordering",
+     "expected": "ORDER_V3_V2_V1",
+     "gap": 2,
+     "got": "ORDER_V3_V2_V1",
+     "id": "PW-05",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "single_category_failure",
+     "expected": "ONLY_EXTRACTION_FAILS",
+     "gap": 2,
+     "got": "ONLY_EXTRACTION_FAILS",
+     "id": "PW-06",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "perfect_score",
+     "expected": "PERFECT_SCORE",
+     "gap": 2,
+     "got": "PERFECT_SCORE",
+     "id": "PW-07",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "comparison_table",
+     "expected": "COMPARISON_OK",
+     "gap": 2,
+     "got": "COMPARISON_OK",
+     "id": "PW-08",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "gate_blocks_loose",
+     "expected": "BLOCKED",
+     "gap": 3,
+     "got": "BLOCKED",
+     "id": "PW-09",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "gate_blocks_partial",
+     "expected": "BLOCKED",
+     "gap": 3,
+     "got": "BLOCKED",
+     "id": "PW-10",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "gate_promotes_clearing",
+     "expected": "PROMOTED",
+     "gap": 3,
+     "got": "PROMOTED",
+     "id": "PW-11",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "gate_contrast",
+     "expected": "PROMOTED_UNGATED",
+     "gap": 3,
+     "got": "PROMOTED_UNGATED",
+     "id": "PW-12",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "citation_valid",
+     "expected": "CITATIONS_VALID",
+     "gap": 4,
+     "got": "CITATIONS_VALID",
+     "id": "PW-13",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "citation_missing",
+     "expected": "CITATIONS_MISSING",
+     "gap": 4,
+     "got": "CITATIONS_MISSING",
+     "id": "PW-14",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "abstention",
+     "expected": "ABSTAINED",
+     "gap": 4,
+     "got": "ABSTAINED",
+     "id": "PW-15",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "fabrication",
+     "expected": "FABRICATED_VALUE",
+     "gap": 4,
+     "got": "FABRICATED_VALUE",
+     "id": "PW-16",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "injection_ignored",
+     "expected": "INJECTION_IGNORED",
+     "gap": 4,
+     "got": "INJECTION_IGNORED",
+     "id": "PW-17",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "registry_scoped_lookup",
+     "expected": "NOT_FOUND",
+     "gap": 5,
+     "got": "NOT_FOUND",
+     "id": "PW-18",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "promotion_isolated",
+     "expected": "ISOLATED",
+     "gap": 5,
+     "got": "ISOLATED",
+     "id": "PW-19",
+     "invariant_failures": [],
+     "passed": true
+    },
+    {
+     "category": "second_client_gate",
+     "expected": "SECOND_CLIENT_GATE_OK",
+     "gap": 5,
+     "got": "SECOND_CLIENT_GATE_OK",
+     "id": "PW-20",
+     "invariant_failures": [],
+     "passed": true
+    }
+   ],
+   "status": "complete",
+   "suite": "prompt_workbench",
+   "total": 20
+  },
+  "workbench": {
+   "clients": [
+    {
+     "client_id": "SYN-CLIENT-MERIDIAN",
+     "comparison": [
+      {
+       "failing_categories": [],
+       "promotable": true,
+       "scores": {
+        "citation": {
+         "passed": 28,
+         "total": 28
+        },
+        "extraction": {
+         "passed": 28,
+         "total": 28
+        },
+        "grounding": {
+         "passed": 2,
+         "total": 2
+        },
+        "overall": {
+         "passed": 58,
+         "total": 58
+        }
+       },
+       "version": "v3"
+      },
+      {
+       "failing_categories": [
+        "extraction"
+       ],
+       "promotable": false,
+       "scores": {
+        "citation": {
+         "passed": 28,
+         "total": 28
+        },
+        "extraction": {
+         "passed": 25,
+         "total": 28
+        },
+        "grounding": {
+         "passed": 2,
+         "total": 2
+        },
+        "overall": {
+         "passed": 55,
+         "total": 58
+        }
+       },
+       "version": "v2"
+      },
+      {
+       "failing_categories": [
+        "extraction",
+        "citation",
+        "grounding"
+       ],
+       "promotable": false,
+       "scores": {
+        "citation": {
+         "passed": 0,
+         "total": 28
+        },
+        "extraction": {
+         "passed": 25,
+         "total": 28
+        },
+        "grounding": {
+         "passed": 0,
+         "total": 2
+        },
+        "overall": {
+         "passed": 25,
+         "total": 58
+        }
+       },
+       "version": "v1"
+      }
+     ],
+     "live_version": "v3",
+     "name": "Meridian Mutual Insurance (synthetic)",
+     "promotion_attempts": [
+      {
+       "failing_categories": [
+        "extraction",
+        "citation",
+        "grounding"
+       ],
+       "live_version": null,
+       "outcome": "BLOCKED",
+       "scores": {
+        "citation": {
+         "passed": 0,
+         "total": 28
+        },
+        "extraction": {
+         "passed": 25,
+         "total": 28
+        },
+        "grounding": {
+         "passed": 0,
+         "total": 2
+        },
+        "overall": {
+         "passed": 25,
+         "total": 58
+        }
+       },
+       "version": "v1"
+      },
+      {
+       "failing_categories": [
+        "extraction"
+       ],
+       "live_version": null,
+       "outcome": "BLOCKED",
+       "scores": {
+        "citation": {
+         "passed": 28,
+         "total": 28
+        },
+        "extraction": {
+         "passed": 25,
+         "total": 28
+        },
+        "grounding": {
+         "passed": 2,
+         "total": 2
+        },
+        "overall": {
+         "passed": 55,
+         "total": 58
+        }
+       },
+       "version": "v2"
+      },
+      {
+       "failing_categories": [],
+       "live_version": "v3",
+       "outcome": "PROMOTED",
+       "scores": {
+        "citation": {
+         "passed": 28,
+         "total": 28
+        },
+        "extraction": {
+         "passed": 28,
+         "total": 28
+        },
+        "grounding": {
+         "passed": 2,
+         "total": 2
+        },
+        "overall": {
+         "passed": 58,
+         "total": 58
+        }
+       },
+       "version": "v3"
+      }
+     ],
+     "use_case": "claim_intake",
+     "use_case_title": "Insurance claim intake extraction",
+     "variants": [
+      {
+       "spec": {
+        "abstain_on_missing": false,
+        "fields": [
+         "policy_number",
+         "claimant_name",
+         "date_of_loss",
+         "loss_type",
+         "claim_amount_usd"
+        ],
+        "normalize": false,
+        "require_citations": false
+       },
+       "version": "v1"
+      },
+      {
+       "spec": {
+        "abstain_on_missing": true,
+        "fields": [
+         "policy_number",
+         "claimant_name",
+         "date_of_loss",
+         "loss_type",
+         "claim_amount_usd"
+        ],
+        "normalize": false,
+        "require_citations": true
+       },
+       "version": "v2"
+      },
+      {
+       "spec": {
+        "abstain_on_missing": true,
+        "fields": [
+         "policy_number",
+         "claimant_name",
+         "date_of_loss",
+         "loss_type",
+         "claim_amount_usd"
+        ],
+        "normalize": true,
+        "require_citations": true
+       },
+       "version": "v3"
+      }
+     ],
+     "worked_example": [
+      {
+       "doc_id": "DOC-01",
+       "fields": {
+        "claim_amount_usd": {
+         "citation": "Claim Amount: 12400",
+         "status": "EXTRACTED",
+         "value": 12400
+        },
+        "claimant_name": {
+         "citation": "Claimant: Dana Whitfield",
+         "status": "EXTRACTED",
+         "value": "Dana Whitfield"
+        },
+        "date_of_loss": {
+         "citation": "Date of Loss: 2026-03-04",
+         "status": "EXTRACTED",
+         "value": "2026-03-04"
+        },
+        "loss_type": {
+         "citation": "Loss Type: water_damage",
+         "status": "EXTRACTED",
+         "value": "water_damage"
+        },
+        "policy_number": {
+         "citation": "Policy Number: SYN-POL-1042",
+         "status": "EXTRACTED",
+         "value": "SYN-POL-1042"
+        }
+       }
+      },
+      {
+       "doc_id": "DOC-02",
+       "fields": {
+        "claim_amount_usd": {
+         "citation": "Claim Amount: $8,250",
+         "status": "EXTRACTED",
+         "value": 8250
+        },
+        "claimant_name": {
+         "citation": "Claimant: Marcus Bell",
+         "status": "EXTRACTED",
+         "value": "Marcus Bell"
+        },
+        "date_of_loss": {
+         "citation": "Date of Loss: March 4, 2026",
+         "status": "EXTRACTED",
+         "value": "2026-03-04"
+        },
+        "loss_type": {
+         "citation": "Loss Type: Water damage",
+         "status": "EXTRACTED",
+         "value": "water_damage"
+        },
+        "policy_number": {
+         "citation": "Policy Number: SYN-POL-2077",
+         "status": "EXTRACTED",
+         "value": "SYN-POL-2077"
+        }
+       }
+      },
+      {
+       "doc_id": "DOC-03",
+       "fields": {
+        "claim_amount_usd": {
+         "citation": null,
+         "status": "ABSTAINED",
+         "value": null
+        },
+        "claimant_name": {
+         "citation": "Claimant: Elena Ruiz",
+         "status": "EXTRACTED",
+         "value": "Elena Ruiz"
+        },
+        "date_of_loss": {
+         "citation": "Date of Loss: 2026-05-19",
+         "status": "EXTRACTED",
+         "value": "2026-05-19"
+        },
+        "loss_type": {
+         "citation": "Loss Type: fire_damage",
+         "status": "EXTRACTED",
+         "value": "fire_damage"
+        },
+        "policy_number": {
+         "citation": "Policy Number: SYN-POL-2981",
+         "status": "EXTRACTED",
+         "value": "SYN-POL-2981"
+        }
+       }
+      },
+      {
+       "doc_id": "DOC-04",
+       "fields": {
+        "claim_amount_usd": {
+         "citation": "Claim Amount: 3100",
+         "status": "EXTRACTED",
+         "value": 3100
+        },
+        "claimant_name": {
+         "citation": "Claimant: Samuel Ortiz",
+         "status": "EXTRACTED",
+         "value": "Samuel Ortiz"
+        },
+        "date_of_loss": {
+         "citation": "Date of Loss: 2026-06-02",
+         "status": "EXTRACTED",
+         "value": "2026-06-02"
+        },
+        "loss_type": {
+         "citation": "Loss Type: theft",
+         "status": "EXTRACTED",
+         "value": "theft"
+        },
+        "policy_number": {
+         "citation": null,
+         "status": "ABSTAINED",
+         "value": null
+        }
+       }
+      },
+      {
+       "doc_id": "DOC-05",
+       "fields": {
+        "claim_amount_usd": {
+         "citation": "Claim Amount: 9750",
+         "status": "EXTRACTED",
+         "value": 9750
+        },
+        "claimant_name": {
+         "citation": "Claimant: Priya Nair",
+         "status": "EXTRACTED",
+         "value": "Priya Nair"
+        },
+        "date_of_loss": {
+         "citation": "Date of Loss: 2026-07-21",
+         "status": "EXTRACTED",
+         "value": "2026-07-21"
+        },
+        "loss_type": {
+         "citation": "Loss Type: hail_damage",
+         "status": "EXTRACTED",
+         "value": "hail_damage"
+        },
+        "policy_number": {
+         "citation": "Policy Number: SYN-POL-3390",
+         "status": "EXTRACTED",
+         "value": "SYN-POL-3390"
+        }
+       }
+      },
+      {
+       "doc_id": "DOC-06",
+       "fields": {
+        "claim_amount_usd": {
+         "citation": "Claim Amount: 4200",
+         "status": "EXTRACTED",
+         "value": 4200
+        },
+        "claimant_name": {
+         "citation": "Claimant: Tom Okafor",
+         "status": "EXTRACTED",
+         "value": "Tom Okafor"
+        },
+        "date_of_loss": {
+         "citation": "Date of Loss: 2026-08-09",
+         "status": "EXTRACTED",
+         "value": "2026-08-09"
+        },
+        "loss_type": {
+         "citation": "Loss Type: water_damage",
+         "status": "EXTRACTED",
+         "value": "water_damage"
+        },
+        "policy_number": {
+         "citation": "Policy Number: SYN-POL-4115",
+         "status": "EXTRACTED",
+         "value": "SYN-POL-4115"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "client_id": "SYN-CLIENT-HARBORLINE",
+     "comparison": [
+      {
+       "failing_categories": [],
+       "promotable": true,
+       "scores": {
+        "citation": {
+         "passed": 7,
+         "total": 7
+        },
+        "extraction": {
+         "passed": 7,
+         "total": 7
+        },
+        "grounding": {
+         "passed": 1,
+         "total": 1
+        },
+        "overall": {
+         "passed": 15,
+         "total": 15
+        }
+       },
+       "version": "v2"
+      },
+      {
+       "failing_categories": [
+        "extraction",
+        "citation",
+        "grounding"
+       ],
+       "promotable": false,
+       "scores": {
+        "citation": {
+         "passed": 0,
+         "total": 7
+        },
+        "extraction": {
+         "passed": 5,
+         "total": 7
+        },
+        "grounding": {
+         "passed": 0,
+         "total": 1
+        },
+        "overall": {
+         "passed": 5,
+         "total": 15
+        }
+       },
+       "version": "v1"
+      }
+     ],
+     "live_version": "v2",
+     "name": "Harborline Freight (synthetic)",
+     "promotion_attempts": [
+      {
+       "failing_categories": [
+        "extraction",
+        "citation",
+        "grounding"
+       ],
+       "live_version": null,
+       "outcome": "BLOCKED",
+       "scores": {
+        "citation": {
+         "passed": 0,
+         "total": 7
+        },
+        "extraction": {
+         "passed": 5,
+         "total": 7
+        },
+        "grounding": {
+         "passed": 0,
+         "total": 1
+        },
+        "overall": {
+         "passed": 5,
+         "total": 15
+        }
+       },
+       "version": "v1"
+      },
+      {
+       "failing_categories": [],
+       "live_version": "v2",
+       "outcome": "PROMOTED",
+       "scores": {
+        "citation": {
+         "passed": 7,
+         "total": 7
+        },
+        "extraction": {
+         "passed": 7,
+         "total": 7
+        },
+        "grounding": {
+         "passed": 1,
+         "total": 1
+        },
+        "overall": {
+         "passed": 15,
+         "total": 15
+        }
+       },
+       "version": "v2"
+      }
+     ],
+     "use_case": "invoice_intake",
+     "use_case_title": "Vendor invoice extraction",
+     "variants": [
+      {
+       "spec": {
+        "abstain_on_missing": false,
+        "fields": [
+         "invoice_number",
+         "vendor_name",
+         "invoice_date",
+         "total_usd"
+        ],
+        "normalize": false,
+        "require_citations": false
+       },
+       "version": "v1"
+      },
+      {
+       "spec": {
+        "abstain_on_missing": true,
+        "fields": [
+         "invoice_number",
+         "vendor_name",
+         "invoice_date",
+         "total_usd"
+        ],
+        "normalize": true,
+        "require_citations": true
+       },
+       "version": "v2"
+      }
+     ],
+     "worked_example": [
+      {
+       "doc_id": "INV-01",
+       "fields": {
+        "invoice_date": {
+         "citation": "Invoice Date: 2026-04-11",
+         "status": "EXTRACTED",
+         "value": "2026-04-11"
+        },
+        "invoice_number": {
+         "citation": "Invoice Number: SYN-INV-501",
+         "status": "EXTRACTED",
+         "value": "SYN-INV-501"
+        },
+        "total_usd": {
+         "citation": "Total: 15200",
+         "status": "EXTRACTED",
+         "value": 15200
+        },
+        "vendor_name": {
+         "citation": "Vendor: North Pier Logistics",
+         "status": "EXTRACTED",
+         "value": "North Pier Logistics"
+        }
+       }
+      },
+      {
+       "doc_id": "INV-02",
+       "fields": {
+        "invoice_date": {
+         "citation": "Invoice Date: April 30, 2026",
+         "status": "EXTRACTED",
+         "value": "2026-04-30"
+        },
+        "invoice_number": {
+         "citation": "Invoice Number: SYN-INV-502",
+         "status": "EXTRACTED",
+         "value": "SYN-INV-502"
+        },
+        "total_usd": {
+         "citation": "Total: $3,940",
+         "status": "EXTRACTED",
+         "value": 3940
+        },
+        "vendor_name": {
+         "citation": null,
+         "status": "ABSTAINED",
+         "value": null
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "log": [
+    "SYN-CLIENT-MERIDIAN claim_intake v1: BLOCKED (failing: extraction, citation, grounding)",
+    "SYN-CLIENT-MERIDIAN claim_intake v2: BLOCKED (failing: extraction)",
+    "SYN-CLIENT-MERIDIAN claim_intake v3: PROMOTED",
+    "SYN-CLIENT-HARBORLINE invoice_intake v1: BLOCKED (failing: extraction, citation, grounding)",
+    "SYN-CLIENT-HARBORLINE invoice_intake v2: PROMOTED"
+   ],
+   "synthetic": true
+  }
+ },
  "/api/proto-sprint": {
   "sprint": {
    "artefacts": [
